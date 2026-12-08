@@ -83,7 +83,8 @@ def test_first_publish_uploads_everything_in_order_with_headers(s3, tmp_path):
     spy = Spy(s3)
     res = pub.publish(out, spy, BUCKET)
     ks = [p["Key"] for p in spy.puts]
-    assert len(ks) == 3 + 3 + 1 and ks[-1] == "current.json" and res.uploaded == ks
+    # PUTs within a phase run in parallel: order is guaranteed only between phases
+    assert len(ks) == 3 + 3 + 1 and ks[-1] == "current.json" and sorted(res.uploaded) == sorted(ks)
     kinds = ["blobs" if k.startswith("blobs/") else "index" if k.startswith("index/") else "ptr" for k in ks]
     assert kinds == ["blobs"] * 3 + ["index"] * 3 + ["ptr"]
     for p in spy.puts:
