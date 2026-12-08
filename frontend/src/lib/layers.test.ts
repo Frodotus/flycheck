@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { expression } from '@maplibre/maplibre-gl-style-spec'
 import {
-  airspaceLayers, announcementLayers, announcementCollection, bboxString, circlePolygon,
+  airspaceLayers, announcementLayers, announcementCollection, DRONE_IMAGE, bboxString, circlePolygon,
   densityLayers, trafficLayers, uasLayers, AIRSPACE_COLOURS, UAS_COLOURS, DENSITY_MIN_ZOOM,
   temporaryLayers, aerialLayers, aerodromeLayers, obstacleLayers, powerlineLayers, allLayers,
   layersToFetch, sourceSpecs, POWERLINES_ATTRIBUTION, SOURCES, LANDUSE_EDGE_COLOUR,
@@ -44,6 +44,11 @@ describe('layer specs', () => {
     const line = l.find((x) => x.type === 'line')!
     expect(line.paint).toMatchObject({ 'line-dasharray': expect.any(Array) })
     expect(json(l)).toContain('#a78bfa')
+  })
+  it('announcement marker is the drone icon, never hidden by collisions', () => {
+    const pt = announcementLayers().find((x) => x.id === 'announcements-point')!
+    expect(pt.type).toBe('symbol')
+    expect(pt.layout).toMatchObject({ 'icon-image': DRONE_IMAGE, 'icon-allow-overlap': true })
   })
   it('traffic rotates by track', () => {
     const l = trafficLayers().find((x) => x.type === 'symbol')!

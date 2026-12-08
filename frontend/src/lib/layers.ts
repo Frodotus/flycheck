@@ -3,10 +3,10 @@
 // Design choices (documented per controller clarifications):
 // - Announcement circles are generated client-side as 64-point polygons from
 //   centre + radius_m (announcementCollection), so a dashed outline is possible.
-// - Glyph fonts of the OpenFreeMap style cannot render emoji, so the 🛸 / ✈︎
-//   symbols are not text fields: announcements get a violet circle marker, and
-//   traffic uses an icon image ('plane', drawn on a canvas by MapView) rotated
-//   by `track`.
+// - Glyph fonts of the OpenFreeMap style cannot render emoji, so markers are
+//   icon images drawn on a canvas by MapView: announcements get a violet
+//   quadcopter ('drone', lib/droneIcon), traffic a plane ('plane') rotated by
+//   `track`.
 // - "Hatch" for UAS prohibiting is approximated by a stronger red fill + outline
 //   (fill-pattern would need a sprite image).
 import type { LayerSpecification } from 'maplibre-gl'
@@ -236,6 +236,8 @@ export function powerlineLayers(): LayerSpecification[] {
   }]
 }
 
+export const DRONE_IMAGE = 'drone'
+
 export function announcementLayers(): LayerSpecification[] {
   return [
     {
@@ -249,12 +251,9 @@ export function announcementLayers(): LayerSpecification[] {
       paint: { 'line-color': ANNOUNCEMENT_COLOUR, 'line-width': 2, 'line-dasharray': [2, 2] },
     },
     {
-      id: 'announcements-point', type: 'circle', source: SOURCES.announcements,
+      id: 'announcements-point', type: 'symbol', source: SOURCES.announcements,
       filter: ['==', ['geometry-type'], 'Point'],
-      paint: {
-        'circle-color': ANNOUNCEMENT_COLOUR, 'circle-radius': 7,
-        'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1.5,
-      },
+      layout: { 'icon-image': DRONE_IMAGE, 'icon-allow-overlap': true, 'icon-ignore-placement': true },
     },
   ]
 }

@@ -1,5 +1,6 @@
 <script lang="ts">
   import Sheet from './Sheet.svelte'
+  import DroneIcon from './DroneIcon.svelte'
   import { getContact } from '../lib/local/app'
   import { formatTimeRange } from '../lib/format'
   import { T } from '../lib/i18n'
@@ -27,7 +28,7 @@
 </script>
 
 <Sheet title={$T('ann.title')} {onClose}>
-  <h2>🛸 {$T('ann.title')}</h2>
+  <h2><DroneIcon /> {$T('ann.title')}</h2>
   <dl class="kv">
     <dt>{$T('ann.time')}</dt><dd>{formatTimeRange(String(a.start ?? ''), String(a.end ?? ''))}</dd>
     <dt>{$T('ann.maxHeight')}</dt><dd>{maxAlt == null ? '–' : `${maxAlt} m`}</dd>

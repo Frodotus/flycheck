@@ -36,4 +36,11 @@ describe('AnnouncementPopup', () => {
     expect(screen.getByText('Yhteystietoja ei saatu')).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Näytä yhteystiedot' })).toBeTruthy() // may retry later
   })
+
+  it('heading shows the drone icon, not the flying saucer', () => {
+    render(AnnouncementPopup, { announcement: ann, onClose: vi.fn() })
+    const h2 = screen.getByRole('heading', { level: 2 })
+    expect(h2.textContent).not.toContain('🛸')
+    expect(h2.querySelector('svg[data-testid="drone-icon"]')).toBeTruthy()
+  })
 })
