@@ -1,5 +1,5 @@
-import { render, screen } from '@testing-library/svelte'
-import { describe, expect, it } from 'vitest'
+import { fireEvent, render, screen } from '@testing-library/svelte'
+import { describe, expect, it, vi } from 'vitest'
 import AltitudeBar from './AltitudeBar.svelte'
 
 describe('AltitudeBar', () => {
@@ -62,5 +62,14 @@ describe('AltitudeBar zones', () => {
     const f = container.querySelector('[data-testid="free"]') as HTMLElement
     expect(parseFloat(f.style.height)).toBeCloseTo(41.4, 1)
     expect(f.style.background).toBe('rgb(74, 222, 128)')
+  })
+  it('a zone on the bar is a button that reports its height band', async () => {
+    const onZoneClick = vi.fn()
+    render(AltitudeBar, {
+      maxAgl: 60, traffic: false, color: '#4ade80', onZoneClick,
+      zones: [{ name: 'EFD 123', kind: 'D', floor_m: 60, ceiling_m: 300 }],
+    })
+    await fireEvent.click(screen.getByRole('button', { name: /EFD 123/ }))
+    expect(onZoneClick).toHaveBeenCalledWith({ from: 60, to: 300 })
   })
 })

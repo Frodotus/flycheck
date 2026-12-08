@@ -45,7 +45,7 @@
   let timer: ReturnType<typeof setTimeout> | undefined
   let centred = false
 
-  const DRONE_PX = 28 // CSS px on the map
+  const DRONE_PX = 20 // CSS px on the map
   const EMPTY = { type: 'FeatureCollection' as const, features: [] }
 
   function planeImage() {

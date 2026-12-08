@@ -45,6 +45,13 @@ export function zoneSegments(zones: ZoneBand[], scale: number): BarSegment[] {
   return out
 }
 
+/** The zones overlapping the height band [from, to), most restrictive first (what a tap on a bar segment shows). */
+export function zonesAt(zones: ZoneBand[], from: number, to: number): ZoneBand[] {
+  return zones
+    .filter((z) => z.floor_m < to && (z.ceiling_m ?? Infinity) > from)
+    .sort((a, b) => rank(a.kind) - rank(b.kind))
+}
+
 /** Heights (m) to label on the bar: zone floors/ceilings strictly inside the scale,
  *  skipping ones closer than 6 % of the bar height to the max marker or to a lower label. */
 export function zoneLabels(zones: ZoneBand[], scale: number, maxAgl: number | null): number[] {

@@ -6,13 +6,15 @@
   import { T } from '../lib/i18n'
   import type { ZoneBand } from '../lib/types'
 
-  let { maxAgl, traffic, color, greyed = false, zones = [], profileMax = 120, height = null, gauge = $bindable() }: {
+  let { maxAgl, traffic, color, greyed = false, zones = [], profileMax = 120, height = null, gauge = $bindable(), onZoneClick }: {
     maxAgl: number | null; traffic: boolean; color: string; greyed?: boolean
     zones?: ZoneBand[]; profileMax?: number
     /** px; null = CSS default; 0 = hidden (no room below the category panel). */
     height?: number | null
     /** Zero-size anchor at the bar's bottom (bound by the app to measure it, also while hidden). */
     gauge?: HTMLElement
+    /** Tap on a zone segment: its height band (m AGL). */
+    onZoneClick?: (band: { from: number; to: number }) => void
   } = $props()
 
   const scale = BAR_SCALE_M
@@ -37,6 +39,11 @@
         <div class="above" data-testid="above-profile" style="bottom: {pctOf(profileMax)}%"></div>
       {/if}
     </div>
+    {#each segs as s (s.from)}
+      <button type="button" class="hit" aria-label={s.name} title={s.name}
+        style="bottom: {pctOf(s.from)}%; height: {pctOf(s.to) - pctOf(s.from)}%"
+        onclick={() => onZoneClick?.({ from: s.from, to: s.to })}></button>
+    {/each}
     {#each labels as v (v)}
       <span class="zl" style="bottom: {pctOf(v)}%">{Math.round(v)}</span>
     {/each}
@@ -74,6 +81,12 @@
     position: absolute; left: 0; right: 0; top: 0;
     background: repeating-linear-gradient(45deg, rgba(154, 164, 178, 0.75) 0 2px, transparent 2px 5px);
   }
+  .hit {
+    /* invisible tap target over a zone segment, the whole gauge width; at least 16 px tall */
+    position: absolute; left: 0; right: 0; min-height: 16px;
+    padding: 0; margin: 0; border: none; background: transparent; cursor: pointer; z-index: 2;
+  }
+  .hit:focus-visible { outline: 2px solid #fff; border-radius: 4px; }
   .zl {
     position: absolute; right: 2px; transform: translateY(50%);
     font-size: 9px; line-height: 1; color: #cbd5e1; text-shadow: 0 1px 2px #000;

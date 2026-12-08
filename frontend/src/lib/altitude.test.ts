@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BAR_SCALE_M, barPct, zoneSegments, zoneLabels, ZONE_BAR_COLOURS } from './altitude'
+import { BAR_SCALE_M, barPct, zoneSegments, zoneLabels, zonesAt, ZONE_BAR_COLOURS } from './altitude'
 import type { ZoneBand } from './types'
 
 const z = (kind: string, floor_m: number, ceiling_m: number | null, name = kind): ZoneBand =>
@@ -53,5 +53,14 @@ describe('zoneLabels', () => {
   })
   it('hides labels too close to each other, keeping the lower', () => {
     expect(zoneLabels([z('D', 400, 420)], 700, null)).toEqual([400])
+  })
+})
+
+describe('zonesAt', () => {
+  it('returns every zone overlapping the band, most restrictive first', () => {
+    const zs = [z('D', 0, 300, 'EFD1'), z('TSA', 150, null, 'TSA9'), z('P', 400, 600, 'EFP')]
+    expect(zonesAt(zs, 150, 300).map((x) => x.name)).toEqual(['TSA9', 'EFD1'])
+    expect(zonesAt(zs, 0, 150).map((x) => x.name)).toEqual(['EFD1'])
+    expect(zonesAt(zs, 300, 400).map((x) => x.name)).toEqual(['TSA9'])
   })
 })

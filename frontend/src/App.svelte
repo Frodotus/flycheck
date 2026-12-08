@@ -6,11 +6,13 @@
   import AltitudeBar from './components/AltitudeBar.svelte'
   import DetailsSheet from './components/DetailsSheet.svelte'
   import AnnouncementPopup from './components/AnnouncementPopup.svelte'
+  import ZonePopup from './components/ZonePopup.svelte'
   import LayerMenu from './components/LayerMenu.svelte'
   import Disclaimer from './components/Disclaimer.svelte'
   import AboutSheet from './components/AboutSheet.svelte'
   import { AppState, detailsStatus, rowColor } from './lib/state.svelte'
-  import { barHeight } from './lib/altitude'
+  import { barHeight, zonesAt } from './lib/altitude'
+  import type { ZoneBand } from './lib/types'
   import { disposeAppChecker } from './lib/local/app'
   import { T } from './lib/i18n'
   import { loadLayerSettings, saveLayerSettings, type LayerSettings } from './lib/layerSettings'
@@ -24,6 +26,7 @@
     saveLayerSettings(s)
   }
   let announcement = $state<Record<string, unknown> | null>(null)
+  let zonePopup = $state<ZoneBand[] | null>(null)
 
   // The altitude bar and the map floor follow the selected row.
   const row = $derived(app.selectedRow)
@@ -66,7 +69,7 @@
   edges={row?.edges ?? []}
   showLanduse={row?.category === 'a3_c3'}
   onTap={(lat, lon) => app.tapPoint(lat, lon)}
-  onAnnouncementClick={(p) => { sheet = null; announcement = p }}
+  onAnnouncementClick={(p) => { sheet = null; zonePopup = null; announcement = p }}
 />
 <CategoryPanel
   view={app.view}
@@ -89,6 +92,7 @@
   {profileMax}
   height={barH}
   bind:gauge
+  onZoneClick={({ from, to }) => { sheet = null; announcement = null; zonePopup = zonesAt(row?.zones ?? [], from, to) }}
 />
 <button class="layers glass" type="button" aria-label={$T('app.layers')} onclick={() => (sheet = 'layers')}>
   <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor"
@@ -110,6 +114,9 @@
 {/if}
 {#if announcement}
   <AnnouncementPopup {announcement} onClose={() => (announcement = null)} />
+{/if}
+{#if zonePopup?.length}
+  <ZonePopup zones={zonePopup} onClose={() => (zonePopup = null)} />
 {/if}
 <Disclaimer />
 
