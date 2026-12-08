@@ -18,7 +18,7 @@ import httpx
 from . import USER_AGENT, layout
 
 DEFAULT_BASE = "https://data.flycheck.fi"
-WORKERS = 8
+WORKERS = 32
 
 
 class PullError(Exception):
@@ -84,7 +84,8 @@ def main(argv=None, client: httpx.Client | None = None) -> int:
     ap.add_argument("--out", required=True, type=Path)
     args = ap.parse_args(argv)
     own = client is None
-    http = client or httpx.Client(timeout=60, follow_redirects=True, headers={"User-Agent": USER_AGENT})
+    http = client or httpx.Client(timeout=60, follow_redirects=True, headers={"User-Agent": USER_AGENT},
+                                   limits=httpx.Limits(max_connections=WORKERS, max_keepalive_connections=WORKERS))
     try:
         n = pull(args.base, args.out, http)
     except PullError as e:
