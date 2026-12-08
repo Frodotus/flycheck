@@ -15,8 +15,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg'],
       manifest: {
-        name: 'Lennätys',
-        short_name: 'Lennätys',
+        name: 'FlyCheck',
+        short_name: 'FlyCheck',
         lang: 'fi',
         theme_color: '#0f1216',
         background_color: '#0f1216',

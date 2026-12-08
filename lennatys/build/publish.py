@@ -21,6 +21,7 @@ import json
 import os
 import sys
 from collections.abc import Mapping
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -30,6 +31,7 @@ from . import LOCK_NAME, BuildRejected, layout
 from .country import MAX_DROP_OTHER, SPECS
 
 DEFAULT_BUCKET = "flycheck-data"
+UPLOAD_WORKERS = 16
 IMMUTABLE = "public, max-age=31536000, immutable"
 NO_CACHE = "no-cache"
 JSON = "application/json"
@@ -84,8 +86,10 @@ def credentials_from_token_file(path: Path, name: str, account_id: str, client: 
 
 def make_client(creds: Credentials):
     import boto3
+    from botocore.config import Config
     return boto3.client("s3", endpoint_url=creds.endpoint, aws_access_key_id=creds.access_key_id,
-                        aws_secret_access_key=creds.secret_access_key, region_name="auto")
+                        aws_secret_access_key=creds.secret_access_key, region_name="auto",
+                        config=Config(max_pool_connections=UPLOAD_WORKERS + 4))
 
 
 @dataclass
@@ -189,11 +193,18 @@ def _publish(out: Path, client, bucket: str, dry_run: bool, only: set[str] | Non
     if dry_run:
         res.would_upload = [k for k, _, _ in plan] + ["current.json"]
         return res
-    for key, path, is_blob in plan:
+    def put(item: tuple[str, Path, bool]) -> str:
+        key, path, is_blob = item
         extra = {"ContentEncoding": "gzip"} if is_blob else {}
         client.put_object(Bucket=bucket, Key=key, Body=path.read_bytes(), ContentType=JSON,
                           CacheControl=IMMUTABLE, **extra)
-        res.uploaded.append(key)
+        return key
+
+    # Parallel PUTs (a first publish is ~20k objects): all blobs, then the indexes naming them;
+    # every one must succeed before the pointer.
+    with ThreadPoolExecutor(max_workers=UPLOAD_WORKERS) as pool:
+        for phase in (True, False):
+            res.uploaded.extend(pool.map(put, [p for p in plan if p[2] is phase]))
     if only:  # whoever published meanwhile keeps their sets
         remote = _remote_pointer(client, bucket)
         if remote is None:

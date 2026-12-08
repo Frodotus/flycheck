@@ -32,12 +32,13 @@ jobs:
         working-directory: engine
       - run: npm ci
         working-directory: frontend
-      - run: npm test
-        working-directory: frontend
       - run: npm run check
         working-directory: frontend
       - name: Production build (data.flycheck.fi, api.flycheck.fi/traffic)
         run: npm run build
+        working-directory: frontend
+      - name: Tests (after the build, pwa.test reads dist/)
+        run: npm test
         working-directory: frontend
       - name: Deploy to Cloudflare Pages
         run: npx --yes wrangler@4.171.1 pages deploy frontend/dist --project-name flycheck --branch main

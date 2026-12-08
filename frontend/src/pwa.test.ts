@@ -20,7 +20,7 @@ describe.skipIf(!built)('PWA build output', () => {
 
   it('manifest has the required fields', () => {
     expect(m).toMatchObject({
-      name: 'Lennätys', short_name: 'Lennätys', theme_color: '#0f1216',
+      name: 'FlyCheck', short_name: 'FlyCheck', theme_color: '#0f1216',
       background_color: '#0f1216', display: 'standalone', start_url: '/',
     })
     const sizes = m.icons.map((i: { sizes: string }) => i.sizes)

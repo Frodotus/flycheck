@@ -69,11 +69,12 @@ jobs:
         working-directory: engine
       - run: npm ci
         working-directory: frontend
-      - run: npm test
-        working-directory: frontend
       - run: npm run check
         working-directory: frontend
       - run: npm run build
+        working-directory: frontend
+      - name: Tests (after the build, pwa.test reads dist/)
+        run: npm test
         working-directory: frontend
 
   worker:
