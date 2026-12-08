@@ -93,9 +93,14 @@ describe('verdict: area table', () => {
     const i = ev([area('R', 'EFR4', { activation: 'inactive' })])
     expect([i.verdict, i.reasons]).toEqual(['voit', [SPARSE]])
   })
-  it('D inside', () => {
+  it('D inside: info only, no verdict effect, no height cap, not an edge', () => {
     const r = ev([area('D', 'EFD1')])
-    expect([r.verdict, r.reasons[0]]).toEqual(['tarkista', 'Vaara-alue EFD1 – lue alueen tiedot'])
+    expect(r.verdict).toBe('voit')
+    expect(r.maxAglM).toBe(ev([]).maxAglM)
+    expect(r.reasons).toContain('Vaara-alue EFD1 – ei rajoita lennättämistä')
+    expect(ev([{ ...area('D', 'EFD9', { activation: 'active' }), temporary: true }]).reasons)
+      .toContain('Väliaikainen vaara-alue EFD9 – ei rajoita lennättämistä')
+    expect(ev([area('D', 'EFD2', { floor: msl(300) })], RC, { terrain: null }).verdict).toBe('voit')
   })
   it('TSA below / above max', () => {
     const r = ev([area('TSA', 'TSA1', { floor: agl(150) })])
@@ -152,9 +157,9 @@ describe('verdict: extras', () => {
   it('worst wins, stable order within rank', () => {
     const r = ev([area('D', 'EFD1'), area('P', 'EFP1')])
     expect(r.verdict).toBe('ei')
-    expect(r.reasons.slice(0, 2)).toEqual(['Kieltoalue EFP1', 'Vaara-alue EFD1 – lue alueen tiedot'])
-    const [, rows] = evaluateRanked(LAT, LON, RC, ctx([area('D', 'EFD1'), area('P', 'EFP1')]))
-    expect(rows.map(([v, x]) => [v, x.code])).toEqual([['ei', 'prohibited'], ['tarkista', 'd_area']])
+    expect(r.reasons[0]).toBe('Kieltoalue EFP1')
+    const [, rows] = evaluateRanked(LAT, LON, RC, ctx([area('R', 'EFR1'), area('P', 'EFP1')]))
+    expect(rows.map(([v, x]) => [v, x.code])).toEqual([['ei', 'r_area'], ['ei', 'prohibited']])
   })
   it('allowing zone does not override P', () => {
     expect(ev([area('UAS_ALLOWING', 'Z3'), area('P', 'EFP1')]).verdict).toBe('ei')
@@ -392,18 +397,19 @@ describe('zones (vertical bands)', () => {
     expect(ev([]).zones).toEqual([])
     expect(ev([area('UAS_RESTRICTIVE', 'C', { floor: agl(120) })], FPV, { density: HOME_DENSE }).zones)
       .toEqual([{ name: 'C', kind: 'UAS_RESTRICTIVE', floorM: 120, ceilingM: null }])
-    expect(ev([area('D', 'EFD507', { ceiling: msl(300) })]).zones)
-      .toEqual([{ name: 'EFD507', kind: 'D', floorM: 0, ceilingM: 200 }])
+    expect(ev([area('R', 'EFR507', { ceiling: msl(300) })]).zones)
+      .toEqual([{ name: 'EFR507', kind: 'R', floorM: 0, ceilingM: 200 }])
+    expect(ev([area('D', 'EFD1')]).zones).toEqual([]) // danger areas are not on the bar
     expect(ev([area('R', 'R1', { floor: agl(400) })]).zones).toEqual([{ name: 'R1', kind: 'R', floorM: 400, ceilingM: null }])
   })
   it('CTR, RMZ, inactive, unknown floor, below ground: not listed', () => {
     expect(ev([area('CTR', 'CTR'), area('RMZ', 'RMZ'), area('R', 'R0', { activation: 'inactive' })]).zones).toEqual([])
-    expect(ev([area('D', 'D1', { floor: msl(300) })], RC, { terrain: null }).zones).toEqual([])
-    expect(ev([area('D', 'D1', { ceiling: msl(50) })], RC, { terrain: 100 }).zones).toEqual([])
+    expect(ev([area('R', 'D1', { floor: msl(300) })], RC, { terrain: null }).zones).toEqual([])
+    expect(ev([area('R', 'D1', { ceiling: msl(50) })], RC, { terrain: 100 }).zones).toEqual([])
   })
   it('unknown ceiling (MSL, no terrain) has no top', () => {
-    expect(ev([area('D', 'D1', { ceiling: msl(300) })], RC, { terrain: null }).zones)
-      .toEqual([{ name: 'D1', kind: 'D', floorM: 0, ceilingM: null }])
+    expect(ev([area('R', 'D1', { ceiling: msl(300) })], RC, { terrain: null }).zones)
+      .toEqual([{ name: 'D1', kind: 'R', floorM: 0, ceilingM: null }])
   })
 })
 
@@ -445,11 +451,13 @@ describe('temporary areas', () => {
     expect(temporaryActivity(temp({ active: null, end: PAST }), NOW)).toBe('unknown')
     expect(temporaryActivity({ ...temp(), activation: 'unreadable' }, NOW)).toBe('unreadable')
   })
-  it('active R ei, D tarkista, Other tarkista, null class no effect, inactive ignored', () => {
+  it('active R ei, D info only, Other tarkista, null class no effect, inactive ignored', () => {
     const r = ev([temp({ cls: 'TEMPO R', name: 'EFR1919' })])
     expect([r.verdict, r.reasons[0]]).toEqual(['ei', 'Väliaikainen rajoitusalue EFR1919'])
     const d = ev([temp({ cls: 'TEMPO D', name: 'EFD1' })])
-    expect([d.verdict, d.reasons[0]]).toEqual(['tarkista', 'Väliaikainen vaara-alue EFD1 – lue alueen tiedot'])
+    expect(d.verdict).toBe('voit')
+    expect(d.reasons).toContain('Väliaikainen vaara-alue EFD1 – ei rajoita lennättämistä')
+    expect(ev([temp({ cls: 'TEMPO D', name: 'Z1', active: null })]).verdict).toBe('voit')
     const o = ev([temp({ cls: 'Other', name: 'LATERAL' })])
     expect([o.verdict, o.reasons[0]]).toEqual(['tarkista', 'Väliaikainen alue LATERAL – tarkista NOTAM'])
     const n = ev([temp({ cls: null })])
@@ -573,6 +581,9 @@ describe('nearestEdges', () => {
     expect(rest).toEqual([])
     expect(Math.abs(e.distanceM - 800)).toBeLessThan(30)
     expect([e.bearing, e.inside, e.point[0] > LON, e.name, e.kind, e.landKind]).toEqual(['E', false, true, 'Z', 'R', null])
+  })
+  it('danger area is not an edge', () => {
+    expect(edges([zoneEast(800, 'D')])).toEqual([])
   })
   it('inside: way out', () => {
     const z = area('R', 'R', { geom: box(LON - lonM(1000), LAT - 0.009, LON + lonM(1000), LAT + 0.009) })

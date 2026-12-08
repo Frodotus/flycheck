@@ -31,9 +31,9 @@ export type Row = [Verdict, Reason]
 const RANK: Record<Verdict, number> = { voit: 0, tarkista: 1, ei: 2 }
 const UAS_KINDS: ReadonlySet<string> = new Set(['UAS_RESTRICTIVE', 'UAS_PROHIBITING', 'UAS_ALLOWING'])
 const UAS_LIMITING_KINDS: ReadonlySet<string> = new Set(['UAS_RESTRICTIVE', 'UAS_PROHIBITING'])
-const BAND_KINDS: ReadonlySet<string> = new Set(['P', 'R', 'D', 'TSA', 'OTHER',
+const BAND_KINDS: ReadonlySet<string> = new Set(['P', 'R', 'TSA', 'OTHER',
   'UAS_RESTRICTIVE', 'UAS_PROHIBITING', 'UAS_ALLOWING'])
-const LIMIT_KINDS: ReadonlySet<string> = new Set(['P', 'R', 'UAS_PROHIBITING', 'UAS_RESTRICTIVE', 'D', 'TSA']) // CTR: info only (§11)
+const LIMIT_KINDS: ReadonlySet<string> = new Set(['P', 'R', 'UAS_PROHIBITING', 'UAS_RESTRICTIVE', 'TSA']) // CTR, D: info only
 
 // --- helpers shared with the feed code -----------------------------------------------------
 
@@ -219,7 +219,7 @@ export function evaluateRanked(lat: number, lon: number, profile: Profile, ctx: 
     }
     if (a.temporary && temporaryActivity(a, ctx.now) === 'becoming') { // not started: info only
       const floor = agl(a.floor, ctx.terrainM)
-      if ((a.kind === 'R' || a.kind === 'D' || a.kind === 'OTHER') && (floor == null || floor <= effMax)) {
+      if ((a.kind === 'R' || a.kind === 'OTHER') && (floor == null || floor <= effMax)) {
         info.push(becomingReason(a))
       }
       continue
@@ -238,6 +238,10 @@ export function evaluateRanked(lat: number, lon: number, profile: Profile, ctx: 
     }
     if (a.kind === 'CTR') { // design §11: no verdict effect, info only
       if (floorOrNull != null && floorOrNull <= effMax) info.push({ code: 'ctr_info', params: { name: a.name } })
+      continue
+    }
+    if (a.kind === 'D') { // danger areas do not restrict unmanned flight: info only
+      if (floorOrNull == null || floorOrNull <= effMax) info.push({ code: a.temporary ? 'temp_d' : 'd_area', params: { name: a.name } })
       continue
     }
     if (ctx.terrainM == null && (a.floor.ref === 'MSL' || a.ceiling.ref === 'MSL')) {
@@ -267,13 +271,11 @@ export function evaluateRanked(lat: number, lon: number, profile: Profile, ctx: 
     if (k === 'P') rows.push(['ei', { code: 'prohibited', params: n }])
     else if (a.temporary && a.activation === 'unknown') rows.push(['tarkista', { code: 'temp_unknown', params: n }])
     else if (a.temporary && k === 'R') rows.push(['ei', { code: 'temp_r', params: n }])
-    else if (a.temporary && k === 'D') rows.push(['tarkista', { code: 'temp_d', params: n }])
     else if (a.temporary && k === 'OTHER') rows.push(['tarkista', { code: 'temp_other', params: n }])
     else if (k === 'R') {
       if (a.activation === 'unknown') rows.push(['tarkista', { code: 'r_unknown', params: n }])
       else rows.push(['ei', { code: 'r_area', params: n }])
-    } else if (k === 'D') rows.push(['tarkista', { code: 'd_area', params: n }])
-    else if (k === 'TSA') {
+    } else if (k === 'TSA') {
       const tsaMax = Math.max(0.0, floor)
       maxAgl = Math.min(maxAgl, tsaMax)
       rows.push(['tarkista', { code: 'tsa_floor', params: { name: a.name, floor_m: floor, max_m: tsaMax } }])

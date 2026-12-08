@@ -166,8 +166,8 @@
     "params": {
       "name": "EFD1"
     },
-    "fi": "Väliaikainen vaara-alue EFD1 – lue alueen tiedot",
-    "en": "Temporary danger area EFD1 – read the area details"
+    "fi": "Väliaikainen vaara-alue EFD1 – ei rajoita lennättämistä",
+    "en": "Temporary danger area EFD1 – does not restrict flying"
   },
   {
     "code": "temp_other",
@@ -198,8 +198,8 @@
     "params": {
       "name": "EFD1"
     },
-    "fi": "Vaara-alue EFD1 – lue alueen tiedot",
-    "en": "Danger area EFD1 – read the area details"
+    "fi": "Vaara-alue EFD1 – ei rajoita lennättämistä",
+    "en": "Danger area EFD1 – does not restrict flying"
   },
   {
     "code": "tsa_floor",

@@ -77,3 +77,7 @@ def test_nearest_edges_inactive_tsa_takes_no_slot():
     c = ctx(tsas + [real])
     c.reservations = {normalise_name(t.name): Reservation(False, False, False) for t in tsas}
     assert [e.name for e in nearest_edges(LAT, LON, c, RC)] == ["R"]
+
+
+def test_danger_area_is_not_an_edge():
+    assert _edges([_zone_east(800, kind=AreaKind.D)]) == []

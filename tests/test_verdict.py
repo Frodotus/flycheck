@@ -94,10 +94,24 @@ def test_area_r_inactive():
     assert r.reasons == [SPARSE]
 
 
-def test_area_d_inside():
+def test_area_d_inside_is_info_only():
+    """Danger areas do not restrict unmanned flight: no verdict effect, no height cap, info line only."""
     r = ev([area(AreaKind.D, "EFD1")])
-    assert r.verdict == "tarkista"
-    assert r.reasons[0] == "Vaara-alue EFD1 – lue alueen tiedot"
+    assert r.verdict == "voit"
+    assert r.max_agl_m == ev([]).max_agl_m
+    assert "Vaara-alue EFD1 – ei rajoita lennättämistä" in r.reasons
+
+
+def test_temporary_d_is_info_only():
+    from dataclasses import replace
+    r = ev([replace(area(AreaKind.D, "EFD9", activation="active"), temporary=True)])
+    assert r.verdict == "voit"
+    assert "Väliaikainen vaara-alue EFD9 – ei rajoita lennättämistä" in r.reasons
+
+
+def test_d_with_msl_bounds_and_no_terrain_is_not_a_check():
+    r = ev([area(AreaKind.D, "EFD2", floor=Alt(300, "MSL"))], terrain=None)
+    assert r.verdict == "voit"
 
 
 def test_area_tsa_below_max():
@@ -172,7 +186,8 @@ def test_area_outside_is_ignored():
 def test_worst_wins():
     r = ev([area(AreaKind.D, "EFD1"), area(AreaKind.P, "EFP1")])
     assert r.verdict == "ei"
-    assert r.reasons[:2] == ["Kieltoalue EFP1", "Vaara-alue EFD1 – lue alueen tiedot"]
+    assert r.reasons[0] == "Kieltoalue EFP1"
+    assert "Vaara-alue EFD1 – ei rajoita lennättämistä" in r.reasons
 
 
 def test_allowing_zone_does_not_override_p():

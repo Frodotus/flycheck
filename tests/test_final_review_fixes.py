@@ -55,7 +55,7 @@ def test_becoming_with_start_passed_is_active():
     assert r.verdict == "ei" and "Väliaikainen rajoitusalue EFR2" in r.reasons
     assert not any("aktivoitumassa" in x for x in r.reasons)
     r = ev(one(cls="TEMPO D", name="EFD2", active=False, becoming=True, start=PAST))
-    assert r.verdict == "tarkista" and "Väliaikainen vaara-alue EFD2 – lue alueen tiedot" in r.reasons
+    assert r.verdict == "voit" and "Väliaikainen vaara-alue EFD2 – ei rajoita lennättämistä" in r.reasons
     r = ev(one(cls="TEMPO R", name="EFR3", active=False, becoming=True, start=PAST, end=PAST))
     assert r.verdict == "voit" and not any("EFR3" in x for x in r.reasons)
     r = ev(one(cls="TEMPO R", name="EFR4", active=False, becoming=True, start=FUTURE))

@@ -643,14 +643,14 @@
         "land_kind": null
        },
        {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 35416.87369998427,
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 84495.57331198239,
         "bearing": "SW",
         "inside": false,
         "point": [
-         24.92,
-         61.95999999999999
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        }
@@ -1000,9 +1000,9 @@
      "dense": false
     },
     "shared": {
-     "verdict": "tarkista",
+     "verdict": "voit",
      "reasons": [
-      "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+      "Väliaikainen vaara-alue EFD951 TESTI – ei rajoita lennättämistä",
       "Haja-asutusalue (asukastiheyden perusteella)"
      ],
      "reason_codes": [
@@ -1023,9 +1023,9 @@
      {
       "category": "fpv_1_5",
       "label": "FPV / monikopteri ≤ 1,5 kg",
-      "verdict": "tarkista",
+      "verdict": "voit",
       "reasons": [
-       "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+       "Väliaikainen vaara-alue EFD951 TESTI – ei rajoita lennättämistä",
        "Haja-asutusalue (asukastiheyden perusteella)"
       ],
       "reason_codes": [
@@ -1040,39 +1040,15 @@
         "params": {}
        }
       ],
-      "reason": "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
-      "reason_code": {
-       "code": "temp_d",
-       "params": {
-        "name": "EFD951 TESTI"
-       }
-      },
+      "reason": null,
+      "reason_code": null,
       "max_agl_m": 120.0,
       "max_kg": 5.0,
       "observer_above_m": 50,
       "line_m": null,
       "nominal_max_m": 120.0,
-      "zones": [
-       {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "floor_m": 0.0,
-        "ceiling_m": 341.72
-       }
-      ],
+      "zones": [],
       "edges": [
-       {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 1049.4178639191095,
-        "bearing": "W",
-        "inside": true,
-        "point": [
-         24.880000032221535,
-         61.95000145123766
-        ],
-        "land_kind": null
-       },
        {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
@@ -1094,6 +1070,18 @@
         "point": [
          25.15,
          62.24999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 37019.82569191021,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
         ],
         "land_kind": null
        }
@@ -1102,9 +1090,9 @@
      {
       "category": "fpv_5",
       "label": "FPV / monikopteri 1,5–5 kg",
-      "verdict": "tarkista",
+      "verdict": "voit",
       "reasons": [
-       "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+       "Väliaikainen vaara-alue EFD951 TESTI – ei rajoita lennättämistä",
        "Haja-asutusalue (asukastiheyden perusteella)"
       ],
       "reason_codes": [
@@ -1119,39 +1107,15 @@
         "params": {}
        }
       ],
-      "reason": "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
-      "reason_code": {
-       "code": "temp_d",
-       "params": {
-        "name": "EFD951 TESTI"
-       }
-      },
+      "reason": null,
+      "reason_code": null,
       "max_agl_m": 120.0,
       "max_kg": 5.0,
       "observer_above_m": 50,
       "line_m": null,
       "nominal_max_m": 120.0,
-      "zones": [
-       {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "floor_m": 0.0,
-        "ceiling_m": 341.72
-       }
-      ],
+      "zones": [],
       "edges": [
-       {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 1049.4178639191095,
-        "bearing": "W",
-        "inside": true,
-        "point": [
-         24.880000032221535,
-         61.95000145123766
-        ],
-        "land_kind": null
-       },
        {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
@@ -1173,6 +1137,18 @@
         "point": [
          25.15,
          62.24999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 37019.82569191021,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
         ],
         "land_kind": null
        }
@@ -1181,9 +1157,9 @@
      {
       "category": "wing_fpv_1_5",
       "label": "Kiinteäsiipinen FPV ≤ 1,5 kg",
-      "verdict": "tarkista",
+      "verdict": "voit",
       "reasons": [
-       "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+       "Väliaikainen vaara-alue EFD951 TESTI – ei rajoita lennättämistä",
        "Haja-asutusalue (asukastiheyden perusteella)"
       ],
       "reason_codes": [
@@ -1198,39 +1174,15 @@
         "params": {}
        }
       ],
-      "reason": "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
-      "reason_code": {
-       "code": "temp_d",
-       "params": {
-        "name": "EFD951 TESTI"
-       }
-      },
+      "reason": null,
+      "reason_code": null,
       "max_agl_m": 120.0,
       "max_kg": 5.0,
       "observer_above_m": 50,
       "line_m": null,
       "nominal_max_m": 120.0,
-      "zones": [
-       {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "floor_m": 0.0,
-        "ceiling_m": 341.72
-       }
-      ],
+      "zones": [],
       "edges": [
-       {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 1049.4178639191095,
-        "bearing": "W",
-        "inside": true,
-        "point": [
-         24.880000032221535,
-         61.95000145123766
-        ],
-        "land_kind": null
-       },
        {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
@@ -1252,6 +1204,18 @@
         "point": [
          25.15,
          62.24999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 37019.82569191021,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
         ],
         "land_kind": null
        }
@@ -1260,9 +1224,9 @@
      {
       "category": "wing_fpv_5",
       "label": "Kiinteäsiipinen FPV 1,5–5 kg",
-      "verdict": "tarkista",
+      "verdict": "voit",
       "reasons": [
-       "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+       "Väliaikainen vaara-alue EFD951 TESTI – ei rajoita lennättämistä",
        "Haja-asutusalue (asukastiheyden perusteella)"
       ],
       "reason_codes": [
@@ -1277,39 +1241,15 @@
         "params": {}
        }
       ],
-      "reason": "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
-      "reason_code": {
-       "code": "temp_d",
-       "params": {
-        "name": "EFD951 TESTI"
-       }
-      },
+      "reason": null,
+      "reason_code": null,
       "max_agl_m": 120.0,
       "max_kg": 5.0,
       "observer_above_m": 50,
       "line_m": null,
       "nominal_max_m": 120.0,
-      "zones": [
-       {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "floor_m": 0.0,
-        "ceiling_m": 341.72
-       }
-      ],
+      "zones": [],
       "edges": [
-       {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 1049.4178639191095,
-        "bearing": "W",
-        "inside": true,
-        "point": [
-         24.880000032221535,
-         61.95000145123766
-        ],
-        "land_kind": null
-       },
        {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
@@ -1331,6 +1271,18 @@
         "point": [
          25.15,
          62.24999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 37019.82569191021,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
         ],
         "land_kind": null
        }
@@ -1339,9 +1291,9 @@
      {
       "category": "rc_1_5",
       "label": "RC-lennokki / helikopteri ≤ 1,5 kg",
-      "verdict": "tarkista",
+      "verdict": "voit",
       "reasons": [
-       "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+       "Väliaikainen vaara-alue EFD951 TESTI – ei rajoita lennättämistä",
        "Haja-asutusalue (asukastiheyden perusteella)"
       ],
       "reason_codes": [
@@ -1356,39 +1308,15 @@
         "params": {}
        }
       ],
-      "reason": "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
-      "reason_code": {
-       "code": "temp_d",
-       "params": {
-        "name": "EFD951 TESTI"
-       }
-      },
+      "reason": null,
+      "reason_code": null,
       "max_agl_m": 300.0,
       "max_kg": 10.0,
       "observer_above_m": null,
       "line_m": null,
       "nominal_max_m": 300.0,
-      "zones": [
-       {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "floor_m": 0.0,
-        "ceiling_m": 341.72
-       }
-      ],
+      "zones": [],
       "edges": [
-       {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 1049.4178639191095,
-        "bearing": "W",
-        "inside": true,
-        "point": [
-         24.880000032221535,
-         61.95000145123766
-        ],
-        "land_kind": null
-       },
        {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
@@ -1410,6 +1338,18 @@
         "point": [
          25.15,
          62.24999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 37019.82569191021,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
         ],
         "land_kind": null
        }
@@ -1418,9 +1358,9 @@
      {
       "category": "rc_10",
       "label": "RC-lennokki / helikopteri 1,5–10 kg",
-      "verdict": "tarkista",
+      "verdict": "voit",
       "reasons": [
-       "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+       "Väliaikainen vaara-alue EFD951 TESTI – ei rajoita lennättämistä",
        "Haja-asutusalue (asukastiheyden perusteella)"
       ],
       "reason_codes": [
@@ -1435,39 +1375,15 @@
         "params": {}
        }
       ],
-      "reason": "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
-      "reason_code": {
-       "code": "temp_d",
-       "params": {
-        "name": "EFD951 TESTI"
-       }
-      },
+      "reason": null,
+      "reason_code": null,
       "max_agl_m": 300.0,
       "max_kg": 10.0,
       "observer_above_m": null,
       "line_m": null,
       "nominal_max_m": 300.0,
-      "zones": [
-       {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "floor_m": 0.0,
-        "ceiling_m": 341.72
-       }
-      ],
+      "zones": [],
       "edges": [
-       {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 1049.4178639191095,
-        "bearing": "W",
-        "inside": true,
-        "point": [
-         24.880000032221535,
-         61.95000145123766
-        ],
-        "land_kind": null
-       },
        {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
@@ -1489,6 +1405,18 @@
         "point": [
          25.15,
          62.24999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 37019.82569191021,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
         ],
         "land_kind": null
        }
@@ -1497,9 +1425,9 @@
      {
       "category": "free_1",
       "label": "Vapaasti lentävä ≤ 1 kg",
-      "verdict": "tarkista",
+      "verdict": "voit",
       "reasons": [
-       "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+       "Väliaikainen vaara-alue EFD951 TESTI – ei rajoita lennättämistä",
        "Haja-asutusalue (asukastiheyden perusteella)"
       ],
       "reason_codes": [
@@ -1514,39 +1442,15 @@
         "params": {}
        }
       ],
-      "reason": "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
-      "reason_code": {
-       "code": "temp_d",
-       "params": {
-        "name": "EFD951 TESTI"
-       }
-      },
+      "reason": null,
+      "reason_code": null,
       "max_agl_m": 300.0,
       "max_kg": 1.0,
       "observer_above_m": null,
       "line_m": null,
       "nominal_max_m": 300.0,
-      "zones": [
-       {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "floor_m": 0.0,
-        "ceiling_m": 341.72
-       }
-      ],
+      "zones": [],
       "edges": [
-       {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 1049.4178639191095,
-        "bearing": "W",
-        "inside": true,
-        "point": [
-         24.880000032221535,
-         61.95000145123766
-        ],
-        "land_kind": null
-       },
        {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
@@ -1570,15 +1474,27 @@
          62.24999999999999
         ],
         "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 37019.82569191021,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
+        ],
+        "land_kind": null
        }
       ]
      },
      {
       "category": "line_3",
       "label": "Siimaohjattava ≤ 3 kg",
-      "verdict": "tarkista",
+      "verdict": "voit",
       "reasons": [
-       "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+       "Väliaikainen vaara-alue EFD951 TESTI – ei rajoita lennättämistä",
        "Haja-asutusalue (asukastiheyden perusteella)"
       ],
       "reason_codes": [
@@ -1593,39 +1509,15 @@
         "params": {}
        }
       ],
-      "reason": "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
-      "reason_code": {
-       "code": "temp_d",
-       "params": {
-        "name": "EFD951 TESTI"
-       }
-      },
+      "reason": null,
+      "reason_code": null,
       "max_agl_m": null,
       "max_kg": 3.0,
       "observer_above_m": null,
       "line_m": 25,
       "nominal_max_m": 25.0,
-      "zones": [
-       {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "floor_m": 0.0,
-        "ceiling_m": 341.72
-       }
-      ],
+      "zones": [],
       "edges": [
-       {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 1049.4178639191095,
-        "bearing": "W",
-        "inside": true,
-        "point": [
-         24.880000032221535,
-         61.95000145123766
-        ],
-        "land_kind": null
-       },
        {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
@@ -1649,15 +1541,27 @@
          62.110000000000014
         ],
         "land_kind": null
+       },
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 47648.424880742066,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         24.1,
+         61.749999999999986
+        ],
+        "land_kind": null
        }
       ]
      },
      {
       "category": "rocket_1",
       "label": "Pienoisraketti ≤ 1 kg",
-      "verdict": "tarkista",
+      "verdict": "voit",
       "reasons": [
-       "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+       "Väliaikainen vaara-alue EFD951 TESTI – ei rajoita lennättämistä",
        "Haja-asutusalue (asukastiheyden perusteella)"
       ],
       "reason_codes": [
@@ -1672,39 +1576,15 @@
         "params": {}
        }
       ],
-      "reason": "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
-      "reason_code": {
-       "code": "temp_d",
-       "params": {
-        "name": "EFD951 TESTI"
-       }
-      },
+      "reason": null,
+      "reason_code": null,
       "max_agl_m": 300.0,
       "max_kg": 1.0,
       "observer_above_m": null,
       "line_m": null,
       "nominal_max_m": 300.0,
-      "zones": [
-       {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "floor_m": 0.0,
-        "ceiling_m": 341.72
-       }
-      ],
+      "zones": [],
       "edges": [
-       {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 1049.4178639191095,
-        "bearing": "W",
-        "inside": true,
-        "point": [
-         24.880000032221535,
-         61.95000145123766
-        ],
-        "land_kind": null
-       },
        {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
@@ -1726,6 +1606,18 @@
         "point": [
          25.15,
          62.24999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 37019.82569191021,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
         ],
         "land_kind": null
        }
@@ -1734,9 +1626,9 @@
      {
       "category": "a1_c0",
       "label": "Avoin A1 · C0 / < 250 g",
-      "verdict": "tarkista",
+      "verdict": "voit",
       "reasons": [
-       "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+       "Väliaikainen vaara-alue EFD951 TESTI – ei rajoita lennättämistä",
        "Haja-asutusalue (asukastiheyden perusteella)"
       ],
       "reason_codes": [
@@ -1751,39 +1643,15 @@
         "params": {}
        }
       ],
-      "reason": "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
-      "reason_code": {
-       "code": "temp_d",
-       "params": {
-        "name": "EFD951 TESTI"
-       }
-      },
+      "reason": null,
+      "reason_code": null,
       "max_agl_m": 120.0,
       "max_kg": 0.25,
       "observer_above_m": null,
       "line_m": null,
       "nominal_max_m": 120.0,
-      "zones": [
-       {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "floor_m": 0.0,
-        "ceiling_m": 341.72
-       }
-      ],
+      "zones": [],
       "edges": [
-       {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 1049.4178639191095,
-        "bearing": "W",
-        "inside": true,
-        "point": [
-         24.880000032221535,
-         61.95000145123766
-        ],
-        "land_kind": null
-       },
        {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
@@ -1805,6 +1673,18 @@
         "point": [
          25.15,
          62.24999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 37019.82569191021,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
         ],
         "land_kind": null
        }
@@ -1813,9 +1693,9 @@
      {
       "category": "a1_c1",
       "label": "Avoin A1 · C1",
-      "verdict": "tarkista",
+      "verdict": "voit",
       "reasons": [
-       "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+       "Väliaikainen vaara-alue EFD951 TESTI – ei rajoita lennättämistä",
        "Haja-asutusalue (asukastiheyden perusteella)"
       ],
       "reason_codes": [
@@ -1830,39 +1710,15 @@
         "params": {}
        }
       ],
-      "reason": "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
-      "reason_code": {
-       "code": "temp_d",
-       "params": {
-        "name": "EFD951 TESTI"
-       }
-      },
+      "reason": null,
+      "reason_code": null,
       "max_agl_m": 120.0,
       "max_kg": 0.9,
       "observer_above_m": null,
       "line_m": null,
       "nominal_max_m": 120.0,
-      "zones": [
-       {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "floor_m": 0.0,
-        "ceiling_m": 341.72
-       }
-      ],
+      "zones": [],
       "edges": [
-       {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 1049.4178639191095,
-        "bearing": "W",
-        "inside": true,
-        "point": [
-         24.880000032221535,
-         61.95000145123766
-        ],
-        "land_kind": null
-       },
        {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
@@ -1886,15 +1742,27 @@
          62.24999999999999
         ],
         "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 37019.82569191021,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
+        ],
+        "land_kind": null
        }
       ]
      },
      {
       "category": "a2_c2",
       "label": "Avoin A2 · C2",
-      "verdict": "tarkista",
+      "verdict": "voit",
       "reasons": [
-       "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+       "Väliaikainen vaara-alue EFD951 TESTI – ei rajoita lennättämistä",
        "Haja-asutusalue (asukastiheyden perusteella)",
        "A2: vähintään 30 m sivullisiin ihmisiin (hidas tila 5 m)"
       ],
@@ -1914,39 +1782,15 @@
         "params": {}
        }
       ],
-      "reason": "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
-      "reason_code": {
-       "code": "temp_d",
-       "params": {
-        "name": "EFD951 TESTI"
-       }
-      },
+      "reason": null,
+      "reason_code": null,
       "max_agl_m": 120.0,
       "max_kg": 4.0,
       "observer_above_m": null,
       "line_m": null,
       "nominal_max_m": 120.0,
-      "zones": [
-       {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "floor_m": 0.0,
-        "ceiling_m": 341.72
-       }
-      ],
+      "zones": [],
       "edges": [
-       {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 1049.4178639191095,
-        "bearing": "W",
-        "inside": true,
-        "point": [
-         24.880000032221535,
-         61.95000145123766
-        ],
-        "land_kind": null
-       },
        {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
@@ -1970,15 +1814,27 @@
          62.24999999999999
         ],
         "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 37019.82569191021,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
+        ],
+        "land_kind": null
        }
       ]
      },
      {
       "category": "a3_c3",
       "label": "Avoin A3 · C3 / C4 / < 25 kg",
-      "verdict": "tarkista",
+      "verdict": "voit",
       "reasons": [
-       "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+       "Väliaikainen vaara-alue EFD951 TESTI – ei rajoita lennättämistä",
        "Haja-asutusalue (asukastiheyden perusteella)",
        "A3: pidä 150 m etäisyys asuin-, liike-, teollisuus- ja virkistysalueisiin"
       ],
@@ -1998,39 +1854,15 @@
         "params": {}
        }
       ],
-      "reason": "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
-      "reason_code": {
-       "code": "temp_d",
-       "params": {
-        "name": "EFD951 TESTI"
-       }
-      },
+      "reason": null,
+      "reason_code": null,
       "max_agl_m": 120.0,
       "max_kg": 25.0,
       "observer_above_m": null,
       "line_m": null,
       "nominal_max_m": 120.0,
-      "zones": [
-       {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "floor_m": 0.0,
-        "ceiling_m": 341.72
-       }
-      ],
+      "zones": [],
       "edges": [
-       {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 1049.4178639191095,
-        "bearing": "W",
-        "inside": true,
-        "point": [
-         24.880000032221535,
-         61.95000145123766
-        ],
-        "land_kind": null
-       },
        {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
@@ -2052,6 +1884,18 @@
         "point": [
          25.15,
          62.24999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 37019.82569191021,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
         ],
         "land_kind": null
        }
@@ -2144,18 +1988,6 @@
         "land_kind": null
        },
        {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 13763.32731486212,
-        "bearing": "SW",
-        "inside": false,
-        "point": [
-         24.92,
-         61.95999999999999
-        ],
-        "land_kind": null
-       },
-       {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
         "distance_m": 22435.191551570897,
@@ -2164,6 +1996,18 @@
         "point": [
          25.15,
          62.24999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 22938.468160754983,
+        "bearing": "E",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
         ],
         "land_kind": null
        }
@@ -2209,18 +2053,6 @@
         "land_kind": null
        },
        {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 13763.32731486212,
-        "bearing": "SW",
-        "inside": false,
-        "point": [
-         24.92,
-         61.95999999999999
-        ],
-        "land_kind": null
-       },
-       {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
         "distance_m": 22435.191551570897,
@@ -2229,6 +2061,18 @@
         "point": [
          25.15,
          62.24999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 22938.468160754983,
+        "bearing": "E",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
         ],
         "land_kind": null
        }
@@ -2274,18 +2118,6 @@
         "land_kind": null
        },
        {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 13763.32731486212,
-        "bearing": "SW",
-        "inside": false,
-        "point": [
-         24.92,
-         61.95999999999999
-        ],
-        "land_kind": null
-       },
-       {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
         "distance_m": 22435.191551570897,
@@ -2294,6 +2126,18 @@
         "point": [
          25.15,
          62.24999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 22938.468160754983,
+        "bearing": "E",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
         ],
         "land_kind": null
        }
@@ -2339,18 +2183,6 @@
         "land_kind": null
        },
        {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 13763.32731486212,
-        "bearing": "SW",
-        "inside": false,
-        "point": [
-         24.92,
-         61.95999999999999
-        ],
-        "land_kind": null
-       },
-       {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
         "distance_m": 22435.191551570897,
@@ -2359,6 +2191,18 @@
         "point": [
          25.15,
          62.24999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 22938.468160754983,
+        "bearing": "E",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
         ],
         "land_kind": null
        }
@@ -2399,18 +2243,6 @@
         "land_kind": null
        },
        {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 13763.32731486212,
-        "bearing": "SW",
-        "inside": false,
-        "point": [
-         24.92,
-         61.95999999999999
-        ],
-        "land_kind": null
-       },
-       {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
         "distance_m": 22435.191551570897,
@@ -2419,6 +2251,18 @@
         "point": [
          25.15,
          62.24999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 22938.468160754983,
+        "bearing": "E",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
         ],
         "land_kind": null
        }
@@ -2459,18 +2303,6 @@
         "land_kind": null
        },
        {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 13763.32731486212,
-        "bearing": "SW",
-        "inside": false,
-        "point": [
-         24.92,
-         61.95999999999999
-        ],
-        "land_kind": null
-       },
-       {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
         "distance_m": 22435.191551570897,
@@ -2479,6 +2311,18 @@
         "point": [
          25.15,
          62.24999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 22938.468160754983,
+        "bearing": "E",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
         ],
         "land_kind": null
        }
@@ -2519,18 +2363,6 @@
         "land_kind": null
        },
        {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 13763.32731486212,
-        "bearing": "SW",
-        "inside": false,
-        "point": [
-         24.92,
-         61.95999999999999
-        ],
-        "land_kind": null
-       },
-       {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
         "distance_m": 22435.191551570897,
@@ -2539,6 +2371,18 @@
         "point": [
          25.15,
          62.24999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 22938.468160754983,
+        "bearing": "E",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
         ],
         "land_kind": null
        }
@@ -2579,18 +2423,6 @@
         "land_kind": null
        },
        {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 13763.32731486212,
-        "bearing": "SW",
-        "inside": false,
-        "point": [
-         24.92,
-         61.95999999999999
-        ],
-        "land_kind": null
-       },
-       {
         "name": "EFR950 TESTI",
         "kind": "R",
         "distance_m": 22938.468160754983,
@@ -2599,6 +2431,18 @@
         "point": [
          25.52,
          62.110000000000014
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 62287.06409977856,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        }
@@ -2639,18 +2483,6 @@
         "land_kind": null
        },
        {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 13763.32731486212,
-        "bearing": "SW",
-        "inside": false,
-        "point": [
-         24.92,
-         61.95999999999999
-        ],
-        "land_kind": null
-       },
-       {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
         "distance_m": 22435.191551570897,
@@ -2659,6 +2491,18 @@
         "point": [
          25.15,
          62.24999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 22938.468160754983,
+        "bearing": "E",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
         ],
         "land_kind": null
        }
@@ -2699,18 +2543,6 @@
         "land_kind": null
        },
        {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 13763.32731486212,
-        "bearing": "SW",
-        "inside": false,
-        "point": [
-         24.92,
-         61.95999999999999
-        ],
-        "land_kind": null
-       },
-       {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
         "distance_m": 22435.191551570897,
@@ -2719,6 +2551,18 @@
         "point": [
          25.15,
          62.24999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 22938.468160754983,
+        "bearing": "E",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
         ],
         "land_kind": null
        }
@@ -2759,18 +2603,6 @@
         "land_kind": null
        },
        {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 13763.32731486212,
-        "bearing": "SW",
-        "inside": false,
-        "point": [
-         24.92,
-         61.95999999999999
-        ],
-        "land_kind": null
-       },
-       {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
         "distance_m": 22435.191551570897,
@@ -2779,6 +2611,18 @@
         "point": [
          25.15,
          62.24999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 22938.468160754983,
+        "bearing": "E",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
         ],
         "land_kind": null
        }
@@ -2824,18 +2668,6 @@
         "land_kind": null
        },
        {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 13763.32731486212,
-        "bearing": "SW",
-        "inside": false,
-        "point": [
-         24.92,
-         61.95999999999999
-        ],
-        "land_kind": null
-       },
-       {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
         "distance_m": 22435.191551570897,
@@ -2844,6 +2676,18 @@
         "point": [
          25.15,
          62.24999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 22938.468160754983,
+        "bearing": "E",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
         ],
         "land_kind": null
        }
@@ -2889,18 +2733,6 @@
         "land_kind": null
        },
        {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 13763.32731486212,
-        "bearing": "SW",
-        "inside": false,
-        "point": [
-         24.92,
-         61.95999999999999
-        ],
-        "land_kind": null
-       },
-       {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
         "distance_m": 22435.191551570897,
@@ -2909,6 +2741,18 @@
         "point": [
          25.15,
          62.24999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 22938.468160754983,
+        "bearing": "E",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
         ],
         "land_kind": null
        }
@@ -3566,14 +3410,14 @@
         "land_kind": null
        },
        {
-        "name": "EFD951 TESTI",
-        "kind": "D",
-        "distance_m": 40945.24998937174,
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 84565.62033004448,
         "bearing": "SW",
         "inside": false,
         "point": [
-         24.92,
-         61.95999999999999
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        }

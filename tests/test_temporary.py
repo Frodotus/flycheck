@@ -83,7 +83,7 @@ def test_times_and_flags():
     assert a.activation == "unknown" and a.becoming_active is False
 
 
-@pytest.mark.parametrize("cls,kind", [("TEMPO R", "Rajoitus"), ("TEMPO D", "Vaara"), ("Other", "x")])
+@pytest.mark.parametrize("cls,kind", [("TEMPO R", "Rajoitus"), ("Other", "x")])
 def test_missing_active_flag_tarkista(cls, kind):
     f = feat(cls=cls, name="Z1")
     del f["properties"]["active"]
@@ -152,10 +152,19 @@ def test_active_r_ei():
     assert r.reasons[0] == "Väliaikainen rajoitusalue EFR1919"
 
 
-def test_active_d_tarkista():
+def test_active_d_info_only():
     r = ev(one(cls="TEMPO D", name="EFD1"))
-    assert r.verdict == "tarkista"
-    assert r.reasons[0] == "Väliaikainen vaara-alue EFD1 – lue alueen tiedot"
+    assert r.verdict == "voit"
+    assert "Väliaikainen vaara-alue EFD1 – ei rajoita lennättämistä" in r.reasons
+
+
+def test_d_with_unknown_activity_info_only():
+    f = feat(cls="TEMPO D", name="Z1")
+    del f["properties"]["active"]
+    (a,) = parse_temporary(fc(f))
+    r = ev(a)
+    assert r.verdict == "voit"
+    assert "Väliaikainen vaara-alue Z1 – ei rajoita lennättämistä" in r.reasons
 
 
 def test_other_active_tarkista():

@@ -43,10 +43,10 @@ HELSINKI = ZoneInfo("Europe/Helsinki")
 _RANK = {"voit": 0, "tarkista": 1, "ei": 2}
 _UAS_KINDS = {AreaKind.UAS_RESTRICTIVE, AreaKind.UAS_PROHIBITING, AreaKind.UAS_ALLOWING}
 _UAS_LIMITING_KINDS = {AreaKind.UAS_RESTRICTIVE, AreaKind.UAS_PROHIBITING}
-_BAND_KINDS = {AreaKind.P, AreaKind.R, AreaKind.D, AreaKind.TSA, AreaKind.OTHER,
+_BAND_KINDS = {AreaKind.P, AreaKind.R, AreaKind.TSA, AreaKind.OTHER,
                AreaKind.UAS_RESTRICTIVE, AreaKind.UAS_PROHIBITING, AreaKind.UAS_ALLOWING}
 _LIMIT_KINDS = {AreaKind.P, AreaKind.R, AreaKind.UAS_PROHIBITING,
-                AreaKind.UAS_RESTRICTIVE, AreaKind.D, AreaKind.TSA}  # CTR: info only (§11)
+                AreaKind.UAS_RESTRICTIVE, AreaKind.TSA}  # CTR, D: info only
 
 
 def _agl(alt: Alt, terrain_m: float | None) -> float | None:
@@ -173,7 +173,7 @@ def evaluate_ranked(lat: float, lon: float, profile: Profile,
             continue
         if a.temporary and temporary_activity(a, ctx.now) == "becoming":  # not started: info only
             floor = _agl(a.floor, ctx.terrain_m)
-            if a.kind in (AreaKind.R, AreaKind.D, AreaKind.OTHER) and (
+            if a.kind in (AreaKind.R, AreaKind.OTHER) and (
                     floor is None or floor <= eff_max):
                 info.append(_becoming_reason(a))
             continue
@@ -189,6 +189,10 @@ def evaluate_ranked(lat: float, lon: float, profile: Profile,
         if a.kind == AreaKind.CTR:  # design §11: no verdict effect, info only
             if floor is not None and floor <= eff_max:
                 info.append(Reason("ctr_info", {"name": a.name}))
+            continue
+        if a.kind == AreaKind.D:  # danger areas do not restrict unmanned flight: info only
+            if floor is None or floor <= eff_max:
+                info.append(Reason("temp_d" if a.temporary else "d_area", {"name": a.name}))
             continue
         if ctx.terrain_m is None and "MSL" in (a.floor.ref, a.ceiling.ref):
             rows.append(("tarkista", Reason("terrain_missing", {"name": a.name})))
@@ -221,8 +225,6 @@ def evaluate_ranked(lat: float, lon: float, profile: Profile,
             rows.append(("tarkista", Reason("temp_unknown", {"name": a.name})))
         elif a.temporary and k == AreaKind.R:
             rows.append(("ei", Reason("temp_r", {"name": a.name})))
-        elif a.temporary and k == AreaKind.D:
-            rows.append(("tarkista", Reason("temp_d", {"name": a.name})))
         elif a.temporary and k == AreaKind.OTHER:
             rows.append(("tarkista", Reason("temp_other", {"name": a.name})))
         elif k == AreaKind.R:
@@ -230,8 +232,6 @@ def evaluate_ranked(lat: float, lon: float, profile: Profile,
                 rows.append(("tarkista", Reason("r_unknown", {"name": a.name})))
             else:
                 rows.append(("ei", Reason("r_area", {"name": a.name})))
-        elif k == AreaKind.D:
-            rows.append(("tarkista", Reason("d_area", {"name": a.name})))
         elif k == AreaKind.TSA:
             tsa_max = max(0.0, floor)
             max_agl = min(max_agl, tsa_max)

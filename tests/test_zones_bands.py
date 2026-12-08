@@ -13,8 +13,12 @@ def test_raised_floor_uas_zone_band():
 
 
 def test_msl_bounds_converted_with_terrain():
-    r = ev([area(AreaKind.D, "EFD507", ceiling=Alt(300, "MSL"))], terrain=100.0)
-    assert r.zones == [ZoneBand("EFD507", "D", 0.0, 200.0)]
+    r = ev([area(AreaKind.R, "EFR507", ceiling=Alt(300, "MSL"))], terrain=100.0)
+    assert r.zones == [ZoneBand("EFR507", "R", 0.0, 200.0)]
+
+
+def test_danger_area_not_on_the_bar():
+    assert ev([area(AreaKind.D, "EFD1")]).zones == []
 
 
 def test_zone_above_profile_max_still_listed():
@@ -29,10 +33,10 @@ def test_ctr_rmz_inactive_not_listed():
 
 
 def test_unknown_floor_not_listed():
-    r = ev([area(AreaKind.D, "D1", floor=Alt(300, "MSL"))], terrain=None)
+    r = ev([area(AreaKind.R, "D1", floor=Alt(300, "MSL"))], terrain=None)
     assert r.zones == []
 
 
 def test_ceiling_below_ground_not_listed():
-    r = ev([area(AreaKind.D, "D1", ceiling=Alt(50, "MSL"))], terrain=100.0)
+    r = ev([area(AreaKind.R, "D1", ceiling=Alt(50, "MSL"))], terrain=100.0)
     assert r.zones == []

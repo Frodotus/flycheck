@@ -137,7 +137,7 @@ Rules:
   |---|---|
   | P | "Ei" |
   | R | "Ei" if known active; "Tarkista" if activation unknown (phase 1) |
-  | D | "Tarkista" – read area details |
+  | D | Info only – danger areas do not restrict unmanned flight (no verdict effect, no height cap, not on the altitude bar, not an edge) |
   | TSA | ignored if floor (AGL at position) > profile max; else "Tarkista" and max = floor (no margin, user decision 2026-12-07) |
   | CTR | governed by the restrictive UAS zone covering it; with no zone → "Ei" (SIL16 only allows uncontrolled airspace) |
   | RMZ | allowed, reason line "aktiivista liikennettä – erityistä varovaisuutta" |
@@ -311,8 +311,8 @@ Temporary activity (one rule for verdict and map)
   unknown after its end: conservative).
 
 Verdict
-- Temporary R: active → "ei"; temporary D: active → "tarkista"; Other active → "tarkista";
-  unknown activity (R/D/Other) → "tarkista" ("… aktiivisuus ei tiedossa, tarkista NOTAM");
+- Temporary R: active → "ei"; temporary D: info only (any activity); Other active → "tarkista";
+  unknown activity (R/Other) → "tarkista" ("… aktiivisuus ei tiedossa, tarkista NOTAM");
   becoming → info reason "Väliaikainen alue {name} aktivoitumassa {start}"; inactive or
   expired → ignored. Same floor rule as other areas.
 - Aerial-photo restriction containing the point → info reason
