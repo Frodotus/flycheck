@@ -28,6 +28,7 @@ import {
   loadCategories, loadSpotter, normalizeCategories, saveCategories, saveSpotter,
 } from './categories'
 import { verdictColor, verdictLabel } from './format'
+import { currentPosition, watchPosition, type GeoErrorKind, type GeoFix } from './geo'
 import { FI, lang as langStore, t, type Lang } from './i18n'
 import { fromStore } from 'svelte/store'
 import type { Aircraft, CategoryRow, MultiResult, Verdict } from './types'
@@ -269,8 +270,9 @@ export class AppState {
   private hiddenAt: number | null = null
   /** After a resume, fixes with a timestamp ≤ this are pre-sleep and ignored. */
   private staleBefore: number | null = null
-  private geo: Geolocation | undefined
   private cleanup: (() => void) | null = null
+  private denied = false
+  private stopWatch: () => void = () => {}
 
   /** The current GPS fix may be used: not invalidated, not too old, not from the future. */
   fixFresh(now: number): boolean {
@@ -324,12 +326,13 @@ export class AppState {
     }
   }
 
-  gpsError(code: number) {
-    // 1 = PERMISSION_DENIED: position is gone for good; other errors keep a last fix
-    if (code === 1) this.gps = null
-    if (code === 1 || !this.gps) this.gpsStatus = 'unavailable'
-    // 2 = POSITION_UNAVAILABLE: the last fix can no longer be trusted
-    if (code === 2) {
+  gpsError(kind: GeoErrorKind) {
+    // denied: position is gone for good; unavailable keeps a last fix
+    this.denied = kind === 'denied'
+    if (kind === 'denied') this.gps = null
+    if (kind === 'denied' || !this.gps) this.gpsStatus = 'unavailable'
+    // unavailable: the last fix can no longer be trusted; a timeout keeps it (it ages out by itself)
+    if (kind === 'unavailable') {
       this.gpsStale = true
       this.lastChecked = null
     }
@@ -337,15 +340,11 @@ export class AppState {
 
   /** Ask the device for a fresh fix (watchPosition may be quiet while stationary or after resume). */
   private requestFix() {
-    this.geo?.getCurrentPosition(
-      (p) => this.onPosition(p),
-      () => {}, // the watch reports errors
-      { enableHighAccuracy: true, maximumAge: 0, timeout: 30_000 },
-    )
+    currentPosition(this.onPosition) // the watch reports errors
   }
 
-  private onPosition = (p: GeolocationPosition) =>
-    this.setGps(p.coords.latitude, p.coords.longitude, p.coords.accuracy ?? null, p.timestamp)
+  private onPosition = (p: GeoFix) =>
+    this.setGps(p.lat, p.lon, Number.isFinite(p.accuracy) ? p.accuracy : null, p.timestamp ?? Date.now())
 
   /** Advance the clock; drop aircraft with no successful traffic response for too long. */
   private tick() {
@@ -361,6 +360,12 @@ export class AppState {
   }
 
   locate() {
+    // after a denial no watch is running: a user-initiated locate asks for permission again
+    if (this.denied && this.cleanup) {
+      this.denied = false
+      this.stopWatch()
+      this.stopWatch = watchPosition(this.onPosition, (k) => this.gpsError(k))
+    }
     this.mode = 'gps'
     this.point = null
     this.lastChecked = null
@@ -404,20 +409,13 @@ export class AppState {
 
   start() {
     this.stop()
-    let watch: number | null = null
-    const geo = typeof navigator !== 'undefined' ? navigator.geolocation : undefined
-    this.geo = geo
-    if (geo) {
-      watch = geo.watchPosition(
-        this.onPosition,
-        (e) => this.gpsError(e.code),
-        { enableHighAccuracy: true, maximumAge: 10_000 },
-      )
-    } else {
-      this.gpsStatus = 'unavailable'
-    }
+    this.denied = false
+    this.stopWatch = watchPosition(this.onPosition, (k) => this.gpsError(k))
     const timers = [
       setInterval(() => {
+        // hidden: no check (it would send the point to the relay / Open-Meteo) and no fix request;
+        // the visibilitychange handler re-checks when the app is shown again
+        if (typeof document !== 'undefined' && document.visibilityState !== 'visible') return
         if (this.mode === 'gps' && this.gpsAt != null && Date.now() - this.gpsAt > FIX_REFRESH_AGE_MS) this.requestFix()
         void this.check()
       }, CHECK_INTERVAL_MS),
@@ -458,7 +456,7 @@ export class AppState {
     window.addEventListener('online', onOnline)
     window.addEventListener('offline', onOffline)
     this.cleanup = () => {
-      if (watch !== null) geo?.clearWatch(watch)
+      this.stopWatch()
       timers.forEach(clearInterval)
       offData()
       document.removeEventListener('visibilitychange', onVis)

@@ -427,6 +427,40 @@ describe('AppState', () => {
     }
   })
 
+  it('the 60 s check timer does nothing while hidden: no check (relay/terrain) and no position request', async () => {
+    let vis = 'visible'
+    const spy = vi.spyOn(document, 'visibilityState', 'get').mockImplementation(() => vis as DocumentVisibilityState)
+    const getCur = vi.fn()
+    Object.defineProperty(navigator, 'geolocation', {
+      value: { watchPosition: vi.fn(() => 1), clearWatch: vi.fn(), getCurrentPosition: getCur }, configurable: true,
+    })
+    try {
+      s.start()
+      s.setGps(P0.lat, P0.lon); await flush()
+      s.tapPoint(61, 25); await flush()
+      vis = 'hidden'
+      document.dispatchEvent(new Event('visibilitychange'))
+      const n = vi.mocked(checkMulti).mock.calls.length
+      await vi.advanceTimersByTimeAsync(CHECK_INTERVAL_MS * 3)
+      expect(checkMulti).toHaveBeenCalledTimes(n)
+      expect(getCur).not.toHaveBeenCalled()
+      s.setGps(P0.lat, P0.lon) // GPS mode, stale fix: still no request while hidden
+      s.mode = 'gps'
+      const m = vi.mocked(checkMulti).mock.calls.length
+      await vi.advanceTimersByTimeAsync(CHECK_INTERVAL_MS * 5)
+      expect(checkMulti).toHaveBeenCalledTimes(m)
+      expect(getCur).not.toHaveBeenCalled()
+      s.mode = 'point'
+      vis = 'visible'
+      document.dispatchEvent(new Event('visibilitychange')); await flush()
+      expect(vi.mocked(checkMulti).mock.calls.length).toBe(m + 1)
+    } finally {
+      spy.mockRestore()
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      delete (navigator as any).geolocation
+    }
+  })
+
   it('traffic in point mode polls around the point', async () => {
     s.setGps(P0.lat, P0.lon); await flush()
     s.tapPoint(61, 25); await flush()

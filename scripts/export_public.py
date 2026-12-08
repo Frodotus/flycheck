@@ -31,17 +31,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-ALLOW_DIRS = ("engine", "frontend", "lennatys", "tests", "worker", "scripts", ".github", "docs")
+ALLOW_DIRS = ("engine", "frontend", "lennatys", "tests", "worker", "scripts", ".github", "docs", "apps", "store")
 ALLOW_FILES = ("pyproject.toml", "config.example.toml", "README.md", ".gitignore")
-EXCLUDE_PREFIXES = ("docs/superpowers", "docs/plans", "docs/mockups", "scripts/public")
+EXCLUDE_PREFIXES = ("docs/superpowers", "docs/plans", "docs/mockups", "scripts/public",
+                    "apps/tauri/src-tauri/target", "apps/tauri/src-tauri/gen/android/app/build", "apps/tauri/src-tauri/gen/android/build",
+                    "apps/tauri/src-tauri/gen/apple/build")
 # Public aviation data (Traficom obstacle/aerial open data) kept as fixtures: a point of it near
 # home is reported as a warning, not a failure. Home coordinates and deny-list hits stay fatal.
 PUBLIC_DATA_FIXTURES = ("engine/test/fixtures/build/obstacles.json", "engine/test/fixtures/build-v2/blobs/",
                         "tests/fixtures/obstacles_sample.zip", "tests/fixtures/aerial_sample.kmz")
 EXCLUDE_PARTS = {"node_modules", "dist", "__pycache__", ".wrangler", ".pytest_cache", ".cache", ".venv",
-                 ".svelte-kit", ".git"}
+                 ".svelte-kit", ".git", ".gradle"}
 FORBIDDEN_NAMES = {"config.toml", ".export-denylist", ".cloudflare", ".env"}
-FORBIDDEN_SUFFIXES = (".pem", ".key", ".p12")
+FORBIDDEN_SUFFIXES = (".pem", ".key", ".p12", ".pfx", ".p8", ".jks", ".keystore", ".mobileprovision")
 
 NEAR_KM = 5.0   # a coordinate pair this close to home is a finding
 WARN_KM = 30.0  # ... and this close a (non-fatal) warning

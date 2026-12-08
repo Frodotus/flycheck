@@ -50,10 +50,15 @@ describe('AboutSheet', () => {
     const p = screen.getByRole('region', { name: 'Yksityisyys' }).textContent ?? ''
     expect(p).toMatch(/Ei käyttäjätiliä|ei käyttäjätilejä/i)
     expect(p).toContain('analytiikka')
-    expect(p).toMatch(/Tarkka sijaintisi lähtee laitteelta vain kahteen paikkaan: Open-Meteo/)
+    expect(p).toMatch(/Tarkka sijaintisi \(.*\) lähtee laitteelta vain kahteen paikkaan: Open-Meteo/)
+    expect(p).toMatch(/FlyCheck itse ei tallenna.*kolmannen osapuolen palvelut.*voivat säilyttää palvelinlokeja/s)
+    expect(p).toMatch(/30 vuorokautta.*poistaa ne/s)
+    expect(p).not.toMatch(/ei tallenna sijaintiasi millekään/)
     expect(p).toContain('api.flycheck.fi')
     expect(p).toMatch(/Välittäjä ei kirjaa sijaintiasi/)
-    expect(p).toMatch(/ei ole omaa palvelinta.*data\.flycheck\.fi.*Cloudflare.*flycheck\.fi.*Cloudflare Pages/s)
+    expect(p).not.toMatch(/ei ole omaa palvelinta/)
+    expect(p).toMatch(/ei ole käyttäjätilejä eikä tietokantaa.*flycheck\.fi.*data\.flycheck\.fi.*Cloudflare.*välittäjä.*api\.flycheck\.fi.*kirjaamatta/s)
+    expect(p).toMatch(/adsb\.lolille vain pyöristetyn pisteen, ei IP-osoitettasi/)
     expect(p).toMatch(/data\.flycheck\.fi, Cloudflare\) näkee suunnilleen/)
     expect(p).toMatch(/karttatiil.*näkee suunnilleen, mitä aluetta/s)
     expect(p).toMatch(/Aineistopalvelin.*näkee suunnilleen.*katsomasi alueen.*tarkistamiesi paikkojen alueen.*GPS-sijaintisi/s)
@@ -68,16 +73,40 @@ describe('AboutSheet', () => {
     const p = screen.getByRole('region', { name: 'Privacy' }).textContent ?? ''
     expect(p).toMatch(/no accounts/i)
     expect(p).toContain('analytics')
-    expect(p).toMatch(/Your exact position leaves the device only to two places: Open-Meteo/)
+    expect(p).toMatch(/Your exact position \(.*\) leaves the device only to two places: Open-Meteo/)
+    expect(p).toMatch(/FlyCheck itself stores your position on no server, but third-party services.*may keep server logs/s)
+    expect(p).toMatch(/up to 30 days.*removes them/s)
     expect(p).toContain('api.flycheck.fi')
     expect(p).toMatch(/relay does not log your position/)
-    expect(p).toMatch(/no server of its own.*data\.flycheck\.fi.*Cloudflare.*flycheck\.fi.*Cloudflare Pages/s)
+    expect(p).not.toMatch(/no server of its own/)
+    expect(p).toMatch(/no user accounts and no database.*flycheck\.fi.*data\.flycheck\.fi.*served from Cloudflare.*relay.*api\.flycheck\.fi.*without logging/s)
+    expect(p).toMatch(/adsb\.lol only the rounded point, never your IP address/)
     expect(p).toMatch(/data server \(data\.flycheck\.fi, Cloudflare\) sees roughly/)
     expect(p).toMatch(/map tile.*sees roughly which area/s)
     expect(p).toMatch(/data server.*sees roughly.*the area you are viewing.*the area of the places you check.*GPS position/s)
     expect(p).toMatch(/Flyk.*without your position/s)
     expect(p).toMatch(/contact details.*never stored/s)
     expect(p).not.toMatch(/cookie|club link/i)
+  })
+
+  it('links to the privacy policy: relative on the web, absolute in the app', () => {
+    open()
+    const a = screen.getByRole('link', { name: /Tietosuojaseloste|Privacy policy/ }) as HTMLAnchorElement
+    expect(a.getAttribute('href')).toBe('/privacy/')
+    cleanup()
+    vi.stubEnv('VITE_APP', '1')
+    try {
+      open()
+      const b = screen.getByRole('link', { name: /Tietosuojaseloste|Privacy policy/ }) as HTMLAnchorElement
+      expect(b.getAttribute('href')).toBe('https://flycheck.fi/privacy/')
+      expect(b.rel).toContain('noopener')
+    } finally { vi.unstubAllEnvs() }
+  })
+
+  it('privacy link text follows the language', () => {
+    lang.set('en')
+    open()
+    expect(screen.getByRole('link', { name: 'Privacy policy' })).toBeTruthy()
   })
 
   it('switching the language re-renders the sheet', async () => {

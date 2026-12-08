@@ -1,0 +1,11 @@
+# Location permission justification
+
+For the Play Console permission declaration and App Store review notes. Foreground location only (no background location).
+
+## Suomi
+
+FlyCheck on droonilentäjän tarkistustyökalu. Sovellus käyttää sijaintia vain etualalla, kun se on auki ja käyttäjän sijaintitila on päällä; sijaintia seurataan vain sovelluksen ollessa näkyvissä. Sijaintia (GPS-sijainti tai kartalta napautettu piste) käytetään tarkistamaan, saako kyseisessä paikassa lentää (ilmatila, rajoitusalueet, väliaikaiset alueet), hakemaan pisteen maaston korkeus Open-Meteosta ja näyttämään lähellä oleva lentoliikenne FlyCheck-välittäjän (api.flycheck.fi, joka hakee tiedot adsb.lolista) kautta, jolloin sijainti pyöristetään 0,01 asteeseen; adsb.lol saa vain pyöristetyn pisteen, ei IP-osoitettasi. Sijaintia ei käytetä taustalla, mainontaan, analytiikkaan tai seurantaan, eikä sitä lähetetä Flykille. FlyCheck itse ei tallenna sijaintia millekään palvelimelle; Open-Meteo ja muut kolmannen osapuolen palvelut voivat säilyttää palvelinlokeja omien käytäntöjensä mukaan. Sovellus toimii myös ilman sijaintilupaa valitsemalla paikka kartalta. Tietosuojaseloste: https://flycheck.fi/privacy/
+
+## English
+
+FlyCheck is a drone pilot's check tool. The app uses location only in the foreground, while it is open and the user's position mode is on; the position is followed only while the app is visible. The location (the GPS position or a point tapped on the map) is used to check whether flying is allowed at that place (airspace, restricted areas, temporary areas), to fetch the terrain height of the point from Open-Meteo and to show air traffic nearby through the FlyCheck relay (api.flycheck.fi, which fetches the data from adsb.lol), where the position is rounded to 0.01 degrees; adsb.lol receives only the rounded point, never your IP address. The location is not used in the background, for advertising, analytics or tracking, and is never sent to Flyk. FlyCheck itself stores no position on any server; Open-Meteo and the other third-party services may keep server logs under their own policies. The app also works without the location permission by choosing a place on the map. Privacy policy: https://flycheck.fi/privacy/

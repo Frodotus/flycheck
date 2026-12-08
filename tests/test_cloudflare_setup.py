@@ -79,7 +79,7 @@ def test_plan_empty_account_lists_all_creates_and_writes_nothing(tokfile, capsys
     f = FakeCf(False)
     rc, out, _ = run(f, tokfile, capsys)
     assert rc == 0 and f.writes == []
-    for s in ("create flycheck-data", "attach data.flycheck.fi", "5 origins", "create flycheck (", "attach flycheck.fi"):
+    for s in ("create flycheck-data", "attach data.flycheck.fi", "6 origins", "create flycheck (", "attach flycheck.fi"):
         assert s in out
     assert "planned changes: 6" in out
 
@@ -106,7 +106,7 @@ def test_apply_sends_expected_writes_in_order(tokfile, capsys):
     ]
     o = cs.CORS_RULES[0]
     assert o["allowed"]["methods"] == ["GET", "HEAD"] and o["maxAgeSeconds"] == 3600
-    assert set(o["allowed"]["origins"]) == {"https://flycheck.fi", "https://flycheck.pages.dev", "tauri://localhost", "http://tauri.localhost", "http://localhost:5173"}
+    assert set(o["allowed"]["origins"]) == {"https://flycheck.fi", "https://flycheck.pages.dev", "tauri://localhost", "http://tauri.localhost", "https://tauri.localhost", "http://localhost:5173"}
 
 
 def test_apply_on_configured_account_is_idempotent(tokfile, capsys):

@@ -149,7 +149,7 @@ describe("traffic", () => {
 })
 
 describe("CORS", () => {
-  it.each(["https://flycheck.fi", "https://flycheck.pages.dev", "tauri://localhost", "http://tauri.localhost", "http://localhost:5173"])(
+  it.each(["https://flycheck.fi", "https://flycheck.pages.dev", "tauri://localhost", "http://tauri.localhost", "https://tauri.localhost", "http://localhost:5173"])(
     "echoes allowed origin %s",
     async (o) => {
       const res = await call("/traffic?lat=60&lon=24", { headers: { Origin: o } })

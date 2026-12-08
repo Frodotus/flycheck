@@ -217,6 +217,25 @@ describe('AppState: resume, GPS staleness, accuracy, clock, traffic', () => {
     expect(s.status.verdict).toBe('voit')
   })
 
+  it('GPS timeout (code 3) after a fix keeps the fix and the verdict', async () => {
+    g.fix(A); await flush()
+    const n = calls()
+    g.error(3); await flush()
+    expect(s.status.verdict).toBe('voit')
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    expect((s as any).lastChecked).not.toBeNull()
+  })
+
+  it('after a denial a user-initiated locate restarts the watch (permission asked again)', async () => {
+    g.error(1); await flush()
+    expect(g.geo.watchPosition).toHaveBeenCalledTimes(1)
+    s.locate(); await flush()
+    expect(g.geo.watchPosition).toHaveBeenCalledTimes(2)
+    expect(g.geo.clearWatch).toHaveBeenCalledTimes(1)
+    s.locate(); await flush() // no denial in between: no restart
+    expect(g.geo.watchPosition).toHaveBeenCalledTimes(2)
+  })
+
   it('a fix older than 120 s is stale: not checked, neutral', async () => {
     g.fix(A, { timestamp: Date.now() - 121_000 }); await flush()
     expect(calls()).toBe(0)

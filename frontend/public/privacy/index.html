@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlyCheck – Tietosuojaseloste / Privacy policy</title>
+<meta name="description" content="FlyCheck: tietosuojaseloste / privacy policy">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0f1216; color: #e6e9ed; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 24px 18px 48px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 28px 0 6px; }
+  p, li { margin: 0 0 10px; }
+  nav { margin: 8px 0 20px; }
+  a { color: #60a5fa; }
+  section + section { margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+  .updated { opacity: 0.7; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="#fi">Suomeksi</a> · <a href="#en">In English</a></nav>
+
+<section id="fi" lang="fi">
+<h1>FlyCheck – tietosuojaseloste</h1>
+<p class="updated">Päivitetty 8.12.2026.</p>
+
+<h2>Rekisterinpitäjä</h2>
+<p>FlyCheck. Tietosuoja-asiat: <a href="mailto:privacy@flycheck.fi">privacy@flycheck.fi</a>. Muut asiat: <a href="https://github.com/Frodotus/flycheck/issues">https://github.com/Frodotus/flycheck/issues</a>.</p>
+
+<h2>Lyhyesti</h2>
+<p>Ei käyttäjätiliä, ei analytiikkaa eikä mainoksia. Tarkistus tehdään puhelimessa. Sovellus on ilmainen eikä sisällä ostoja. FlyCheck itse ei tallenna sijaintiasi tai muita käyttäjätietoja millekään palvelimelle.</p>
+
+<h2>Käsittelyn tarkoitus ja oikeusperuste</h2>
+<p>Käsittelyn tarkoitus: sovelluksen toiminta, eli ilmatilan ja rajoitusten tarkistus valitussa pisteessä, pisteen maaston korkeus ja lähellä oleva lentoliikenne. Oikeusperuste: pyytämäsi palvelun tarjoaminen (sopimus) sekä oikeutettu etu sovelluksen toimivuuteen. Sijaintilupa on vapaaehtoinen; ilman sitä voit tarkistaa kartalta napauttamasi pisteen.</p>
+
+<h2>Sijaintisi ja vastaanottajat</h2>
+<p>Jokaisen tarkistamasi pisteen (GPS-sijaintisi tai napauttamasi paikka) tarkka sijainti lähtee laitteelta vain kahteen paikkaan:</p>
+<ul>
+<li>Open-Meteolle (api.open-meteo.com): maaston korkeus pisteessä. Open-Meteo voi säilyttää palvelinlokeja, joissa on koordinaatit ja IP-osoite, enintään 90 vuorokautta (<a href="https://open-meteo.com/en/terms">Open-Meteon ehdot</a>).</li>
+<li>FlyCheck-välittäjälle api.flycheck.fi, joka hakee lähellä olevan lentoliikenteen adsb.lolista. Jokaisessa tarkistuksessa ja liikenteen päivityksessä välittäjälle lähtevä piste pyöristetään 0,01 asteen tarkkuuteen (noin 1 km). FlyCheck ei kirjaa sijainteja välittäjässä; adsb.lol saa välittäjältä vain pyöristetyn pisteen, ei IP-osoitettasi (<a href="https://adsb.lol/">adsb.lol</a>).</li>
+</ul>
+<p>Sijaintiasi ei lähetetä Flykille. Sijaintia käytetään vain, kun sovellus on auki, ei taustalla.</p>
+
+<h2>Palvelimet ja palvelinlokit</h2>
+<p>Kolmannen osapuolen palvelut (Open-Meteo, OpenFreeMap, Cloudflare) saavat pyynnön mukana IP-osoitteesi ja voivat säilyttää palvelinlokeja omien käytäntöjensä mukaan. FlyCheck ei hallitse niitä: <a href="https://open-meteo.com/en/terms">Open-Meteo</a>, <a href="https://openfreemap.org/privacy/">OpenFreeMap</a>, <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> (tarjoaa flycheck.fi:n, data.flycheck.fi:n ja välittäjän). Lentoliikennepalvelu adsb.lol ei saa IP-osoitettasi eikä pyyntöäsi suoraan: välittäjä (Cloudflare) näkee IP-osoitteesi ja välittää adsb.lolille vain pyöristetyn pisteen.</p>
+<p>Taustakartan karttatiilien palvelin (OpenFreeMap) näkee suunnilleen, mitä aluetta kartalla katsot. Aineistopalvelin (data.flycheck.fi, Cloudflare) näkee suunnilleen sekä katsomasi alueen että tarkistamiesi paikkojen alueen (noin 10–15 km:n tarkkuudella), myös GPS-sijaintisi ympäristön, koska se lähettää vain näiden alueiden tiedot. Tarkkaa sijaintiasi kumpikaan ei saa. Verkkosovellus tulee osoitteesta flycheck.fi (Cloudflare Pages).</p>
+
+<h2>Flyk</h2>
+<p>Flyk-ilmoitukset, varaukset ja väliaikaiset alueet haetaan suoraan Flykistä ilman sijaintiasi. Ilmoitusten yhteystiedot näytetään vain napautuksesta; niitä ei tallenneta laitteelle.</p>
+
+<h2>Tallennus laitteella ja säilytysaika</h2>
+<p>Laitteen paikalliseen tallennustilaan (IndexedDB) tallentuvat: ladatut ilmatila-, este- ja väestöaineistot, viimeisimmät tilatiedot, väliaikaisten alueiden tila sekä tarkistamiesi pisteiden maaston korkeudet ruutuina (noin 100 m) aikaleimoineen. Korkeudet säilyvät enintään 30 vuorokauden ajan, ja vanhat poistetaan sovelluksen käynnistyessä. Tiedot poistuvat, kun poistat sovelluksen tai tyhjennät sen tiedot. Sovellus ei käytä evästeitä seurantaan. Palvelinlokien säilytysaika on kolmansien osapuolten määrittämä: Open-Meteo säilyttää lokeja enintään 90 vuorokautta.</p>
+
+<h2>Oikeutesi</h2>
+<p>Sinulla on oikeus saada pääsy tietoihisi, pyytää niiden oikaisua tai poistoa, rajoittaa käsittelyä ja vastustaa sitä sekä tehdä valitus valvontaviranomaiselle: Tietosuojavaltuutetun toimisto (<a href="https://tietosuoja.fi">tietosuoja.fi</a>). FlyCheck ei pysty yhdistämään tietoja sinuun, koska tilejä ei ole; kolmansien osapuolten lokeihin liittyvät pyynnöt osoitetaan kyseiselle palveluntarjoajalle.</p>
+
+<h2>Ei virallinen lupa</h2>
+<p>FlyCheck ei ole virallinen lupa tai hyväksyntä lennolle. Se on apuväline, eikä sen tieto ole operatiiviseen käyttöön. Vastuu lennosta ja viranomaisten ohjeiden noudattamisesta on aina lennättäjällä: tarkista viralliset lähteet ennen lentoa.</p>
+
+<h2>Aineistot</h2>
+<p>OpenAIP (CC BY-NC 4.0), Traficom, Fintraffic / ANS Finland, Puolustusvoimat, Flyk, OpenStreetMap (ODbL 1.0), Tilastokeskus (CC BY 4.0), Open-Meteo (CC BY 4.0) ja adsb.lol (ODbL 1.0). Lisenssit on lueteltu sovelluksen Tietoja-näkymässä.</p>
+
+<h2>Yhteystiedot</h2>
+<p>Kysymykset ja palaute: <a href="https://github.com/Frodotus/flycheck/issues">https://github.com/Frodotus/flycheck/issues</a>. Sovellus on avointa lähdekoodia, ja tämä seloste vastaa sen toimintaa.</p>
+</section>
+
+<section id="en" lang="en">
+<h1>FlyCheck – privacy policy</h1>
+<p class="updated">Updated 8 December 2026.</p>
+
+<h2>Controller</h2>
+<p>FlyCheck. Privacy matters: <a href="mailto:privacy@flycheck.fi">privacy@flycheck.fi</a>. Other matters: <a href="https://github.com/Frodotus/flycheck/issues">https://github.com/Frodotus/flycheck/issues</a>.</p>
+
+<h2>In short</h2>
+<p>No accounts, no analytics, no ads. The check runs on your phone. The app is free and has no purchases. FlyCheck itself stores your position or other user data on no server.</p>
+
+<h2>Purpose and legal basis</h2>
+<p>Purpose: running the app, that is checking the airspace and restrictions at a chosen point, the terrain height of the point and air traffic nearby. Legal basis: providing the service you request (contract) and the legitimate interest of keeping the app working. The location permission is optional; without it you can check a point you tap on the map.</p>
+
+<h2>Your position and recipients</h2>
+<p>The exact position of every point you check (your GPS position or a place you tap) leaves the device only to two places:</p>
+<ul>
+<li>Open-Meteo (api.open-meteo.com): the terrain elevation at the point. Open-Meteo may keep server logs containing coordinates and your IP address for up to 90 days (<a href="https://open-meteo.com/en/terms">Open-Meteo terms</a>).</li>
+<li>The FlyCheck relay at api.flycheck.fi, which fetches air traffic nearby from adsb.lol. With every check and every traffic refresh the point sent to the relay is rounded to 0.01 degrees (about 1 km). The relay does not log positions; adsb.lol receives only the rounded point from the relay, never your IP address (<a href="https://adsb.lol/">adsb.lol</a>).</li>
+</ul>
+<p>Your position is never sent to Flyk. The position is used only while the app is open, not in the background.</p>
+
+<h2>Servers and server logs</h2>
+<p>The third-party services (Open-Meteo, OpenFreeMap, Cloudflare) receive your IP address with the request and may keep server logs under their own policies. FlyCheck does not control them: <a href="https://open-meteo.com/en/terms">Open-Meteo</a>, <a href="https://openfreemap.org/privacy/">OpenFreeMap</a>, <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> (which serves flycheck.fi, data.flycheck.fi and the relay). The air traffic service adsb.lol receives neither your IP address nor your request directly: the relay (Cloudflare) sees your IP address and forwards only the rounded point to adsb.lol.</p>
+<p>The background map tile server (OpenFreeMap) sees roughly which area you are viewing on the map. The data server (data.flycheck.fi, Cloudflare) sees roughly both the area you are viewing and the area of the places you check (to about 10–15 km), including the surroundings of your GPS position, because it sends only those areas' data. Neither gets your exact position. The web app is served from flycheck.fi (Cloudflare Pages).</p>
+
+<h2>Flyk</h2>
+<p>Flyk announcements, reservations and temporary areas are fetched straight from Flyk without your position. The contact details of announcements are shown only when you tap, and never stored on the device.</p>
+
+<h2>Storage on your device and retention</h2>
+<p>The local storage of the device (IndexedDB) holds: downloaded airspace, obstacle and population data, the latest status, the state of temporary areas, and the terrain heights of the places you checked, as squares of about 100 m with a timestamp. The heights are kept up to 30 days, and older ones are deleted when the app starts. All of it is removed when you uninstall the app or clear its data. The app uses no cookies for tracking. Retention of server logs is set by the third parties: Open-Meteo keeps logs for up to 90 days.</p>
+
+<h2>Your rights</h2>
+<p>You have the right to access your data, to have it corrected or erased, to restrict or object to processing, and to complain to the supervisory authority: the Finnish Data Protection Ombudsman (Tietosuojavaltuutetun toimisto, <a href="https://tietosuoja.fi">tietosuoja.fi</a>). FlyCheck cannot link data to you, because there are no accounts; requests about third-party logs go to that provider.</p>
+
+<h2>Not an official authorisation</h2>
+<p>FlyCheck is not an official authorisation or approval for a flight. It is an aid and its information is not for operational use. The pilot is responsible for the flight and for following the authorities' rules: check the official sources before flying.</p>
+
+<h2>Data sources</h2>
+<p>OpenAIP (CC BY-NC 4.0), Traficom, Fintraffic / ANS Finland, the Finnish Defence Forces, Flyk, OpenStreetMap (ODbL 1.0), Statistics Finland (CC BY 4.0), Open-Meteo (CC BY 4.0) and adsb.lol (ODbL 1.0). The licences are listed in the app's About view.</p>
+
+<h2>Contact</h2>
+<p>Questions and feedback: <a href="https://github.com/Frodotus/flycheck/issues">https://github.com/Frodotus/flycheck/issues</a>. The app is open source, and this policy describes how it works.</p>
+</section>
+</main>
+</body>
+</html>

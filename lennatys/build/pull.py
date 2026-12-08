@@ -52,8 +52,9 @@ def _blob(http: httpx.Client, base: str, out: Path, sha: str) -> bool:
     return layout.write_blob(out, sha, data)
 
 
-def pull(base: str, out: Path, http: httpx.Client) -> int:
-    """Mirror the published tree into `out`; returns the number of objects written."""
+def pull(base: str, out: Path, http: httpx.Client, sets: set[str] | None = None) -> int:
+    """Mirror the published tree into `out`; returns the number of objects written. With `sets`,
+    only those sets' blobs are downloaded (every index and current.json are still written)."""
     out = Path(out)
     ptr_bytes = _get(http, base, "current.json")
     try:
@@ -71,7 +72,8 @@ def pull(base: str, out: Path, http: httpx.Client) -> int:
         except layout.LayoutError as err:
             raise PullError(str(err)) from None
         written += layout.write_index(out, name, data)[1]
-        blobs |= set(info.sha256.values())
+        if sets is None or name in sets:
+            blobs |= set(info.sha256.values())
     with ThreadPoolExecutor(WORKERS) as pool:
         written += sum(pool.map(lambda s: _blob(http, base, out, s), sorted(blobs)))
     layout._write_new(out / "current.json", ptr_bytes)  # pointer last

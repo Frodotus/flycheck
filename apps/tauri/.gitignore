@@ -1,0 +1,17 @@
+node_modules/
+src-tauri/target/
+src-tauri/gen/schemas/
+# Android / Apple build outputs (the Android project's own .gitignore covers build/, .gradle/, local.properties)
+src-tauri/gen/android/build/
+src-tauri/gen/android/app/build/
+src-tauri/gen/android/.gradle/
+src-tauri/gen/apple/build/
+src-tauri/gen/apple/Externals/
+# Signing material never lives in the tree (CI decodes it into $RUNNER_TEMP)
+*.p12
+*.jks
+*.keystore
+*.p8
+*.mobileprovision
+key.properties
+keystore.properties

@@ -60,12 +60,24 @@ loaded and the last-good live state in IndexedDB and answers from them. When a r
 source (Flyk temporary areas) is stale the answer is never green. Flyk responses are
 network-only and never cached.
 
+### Bundled data snapshot (Tauri apps)
+
+The store apps work offline from the first start. After `npm run build:app` (which empties
+`frontend/dist-app/`), run `npm run snapshot:app` (needs the Python venv active, python3 on PATH; reads the public
+`https://data.flycheck.fi`, override with `--base`). It writes `frontend/dist-app/snapshot/`:
+`current.json`, every `index/<set>/<sha>.json`, and the blobs of the country sets only (airspace,
+uas, aerial, aerodromes, obstacles), uncompressed and sha256-verified; the grid sets (landuse,
+powerlines, population) load on demand and read as unavailable (never green) until fetched. The
+command fails over 25 MB of blobs (APK size guard). The snapshot is a build output, never
+committed. In the app the client asks the network first and reads `./snapshot` only when the
+network fails; a stored version at least as new as the snapshot is never replaced by it.
+
 ## Deploy (Cloudflare + GitHub Actions)
 
 Production has no server of ours:
 
 - **App**: `frontend/dist` (production build) on Cloudflare Pages, project `flycheck`, at `https://flycheck.fi`.
-- **Data**: R2 bucket `flycheck-data` (public at `https://data.flycheck.fi`, CORS for flycheck.fi and flycheck.pages.dev, the Tauri origins and localhost:5173). Layout: `blobs/<sha256>` (gzip, immutable), `index/<set>/<sha256>.json`, `current.json` (no-cache, uploaded last).
+- **Data**: R2 bucket `flycheck-data` (public at `https://data.flycheck.fi`, CORS for flycheck.fi and flycheck.pages.dev, the Tauri app origins (`tauri://localhost`, `http://tauri.localhost`, `https://tauri.localhost`) and localhost:5173). Layout: `blobs/<sha256>` (gzip, immutable), `index/<set>/<sha256>.json`, `current.json` (no-cache, uploaded last).
 - **Worker** (`worker/`): `https://api.flycheck.fi/traffic?lat&lon` relays adsb.lol (edge cache 15 s, positions never logged); an optional `/flyk/*` fallback is off by default.
 - **GitHub Actions** (`.github/workflows/`) build the data and publish it to R2 (only changed blobs are uploaded), and deploy the app and the Worker. Cloudflare resources are created by `scripts/cloudflare_setup.py` (dry run by default, `--apply` to create); the Cloudflare token and the R2 keys live only in GitHub secrets (and the maintainer's local files), never in the repo.
 
@@ -119,6 +131,40 @@ Follow this order; the workflows deploy as soon as they can, so the data must ex
 Warning: pushing to `main` with the secrets already set, before step 3, runs `deploy-app.yml`
 at once and puts an app live that has no data (every check reports stale or unavailable data),
 while the hourly, daily and monthly data workflows fail until a `current.json` exists.
+
+## Store apps (Tauri, `apps/tauri`)
+
+The app `fi.flycheck.app` (Android and iOS) wraps the same frontend (`npm run build:app`, with the bundled
+data snapshot). Mobile builds run only in GitHub Actions (`.github/workflows/apps.yml`), never locally:
+
+| Job | Trigger | Result |
+| --- | --- | --- |
+| `app-android` | push/PR touching `apps/**`, `frontend/**`, `engine/**`, `lennatys/**`, `pyproject.toml` | debug APK (aarch64) as artifact; signed with the FlyCheck key when the secrets exist |
+| `play-android` | manual dispatch on `main` | signed AAB (aarch64 + x86_64), uploaded to Google Play's internal track |
+| `testflight-ios` | manual dispatch on `main` | signed IPA, uploaded to TestFlight |
+
+Android versionCode and iOS bundleVersion are `100000 + run number`; a rerun reuses the number and the
+stores refuse it, so start a new run. A missing upload secret skips only the upload (the artifact is still built).
+Until the first data publish exists, builds fail at the `data.flycheck.fi/current.json` check.
+Secrets (repository settings, never in the repo):
+
+| Secret | Used by |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` | Android upload keystore (PKCS12, key alias `flycheck`), base64 of the file |
+| `PLAY_SERVICE_ACCOUNT_JSON` | Play upload (service account with access to the app) |
+| `IOS_CERTIFICATE`, `IOS_CERTIFICATE_PASSWORD`, `IOS_MOBILE_PROVISION` | App Store distribution certificate (base64 .p12) and provisioning profile (base64) |
+| `APPLE_API_KEY_P8`, `APPLE_API_KEY_ID`, `APPLE_API_ISSUER` | App Store Connect API key, for the TestFlight upload |
+
+Owner steps (each is an outward action):
+
+1. Re-apply `scripts/cloudflare_setup.py --apply` (new CORS origin) and redeploy the Worker; push the public export.
+2. Create the Play Console app `FlyCheck` (`fi.flycheck.app`) and grant the existing service account access; create the
+   Apple App ID `fi.flycheck.app`, an App Store provisioning profile and the App Store Connect app record. Generate an
+   Android upload keystore locally (`keytool`, never committed) and set the nine secrets.
+3. Run `play-android` and `testflight-ios`; install from internal testing / TestFlight and check location, offline
+   first start and traffic.
+4. Submit the listings (texts, screenshots, privacy URL `https://flycheck.fi/privacy/`, data safety, privacy labels). If the
+   Play account requires closed testing (12 testers, 14 days), run it before production.
 
 ## Data sources and licences
 

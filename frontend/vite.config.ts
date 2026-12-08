@@ -6,12 +6,17 @@ import { VitePWA } from 'vite-plugin-pwa'
 import { devProxy } from './dev-proxy.ts'
 
 // https://vite.dev/config/
-export default defineConfig({
+// `--mode app` (npm run build:app): the Tauri webview build. Relative base (assets load from the
+// app origin), its own output dir, and no service worker / manifest (the app bundles its assets).
+export default defineConfig(({ mode }) => {
+  const app = mode === 'app'
+  return {
+  ...(app ? { base: './', build: { outDir: 'dist-app' } } : {}),
   server: { proxy: devProxy() },
   plugins: [
     svelte(),
     svelteTesting(),
-    VitePWA({
+    ...(app ? [] : [VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg'],
       manifest: {
@@ -36,14 +41,17 @@ export default defineConfig({
         // no-store, never on disk.
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest,mjs}'],
         navigateFallback: '/index.html',
+        // the standalone privacy page is a real page, not an app route
+        navigateFallbackDenylist: [/^\/privacy(\/|$)/],
         runtimeCaching: [{
           urlPattern: ({ url }) => url.hostname === 'flyk.com' || url.hostname.endsWith('.flyk.com'),
           handler: 'NetworkOnly',
           options: { fetchOptions: { cache: 'no-store' } },
         }],
       },
-    }),
+    })]),
   ],
   // tests run against same-origin /data and no traffic relay (as `npm run dev` / `build:local`)
-  test: { env: { VITE_DATA_BASE: '/data', VITE_TRAFFIC_URL: 'off' }, environment: 'jsdom', setupFiles: ['src/test/setup.ts'], include: ['src/**/*.test.ts', 'dev-proxy.test.ts'] },
+  test: { env: { VITE_DATA_BASE: '/data', VITE_TRAFFIC_URL: 'off' }, environment: 'jsdom', setupFiles: ['src/test/setup.ts'], include: ['src/**/*.test.ts', 'dev-proxy.test.ts', 'vite-config.test.ts'] },
+}
 })

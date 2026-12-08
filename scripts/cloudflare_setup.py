@@ -32,7 +32,7 @@ PAGES_DOMAIN = "flycheck.fi"
 MIN_TLS = "1.2"
 DEFAULT_MIN_TLS = "1.0"  # Cloudflare default when minTLS is unset
 PAGES_TARGET = f"{PAGES_PROJECT}.pages.dev"
-ORIGINS = ["https://flycheck.fi", "https://flycheck.pages.dev", "tauri://localhost", "http://tauri.localhost", "http://localhost:5173"]
+ORIGINS = ["https://flycheck.fi", "https://flycheck.pages.dev", "tauri://localhost", "http://tauri.localhost", "https://tauri.localhost", "http://localhost:5173"]
 CORS_RULES = [{
     "allowed": {"methods": ["GET", "HEAD"], "origins": ORIGINS, "headers": []},
     "exposeHeaders": ["ETag", "Content-Encoding"],

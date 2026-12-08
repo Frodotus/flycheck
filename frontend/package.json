@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "build:local": "vite build --mode selfhost",
+    "build:app": "vite build --mode app",
+    "snapshot:app": "cd .. && ${PYTHON:-python3} -m lennatys.build.snapshot --out frontend/dist-app/snapshot",
     "preview": "vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json",
     "test": "vitest run"
@@ -29,6 +31,8 @@
   },
   "dependencies": {
     "@flycheck/engine": "file:../engine",
+    "@tauri-apps/plugin-geolocation": "^2.5.0",
+    "@tauri-apps/plugin-opener": "^2.5.0",
     "maplibre-gl": "^6.21.0"
   }
 }

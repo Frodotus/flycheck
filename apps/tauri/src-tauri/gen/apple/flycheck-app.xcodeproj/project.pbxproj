@@ -1,0 +1,460 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		17480E8DCA10BA5A3A8E4DAE /* libapp.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 8C36C4C33DBF159FC3FCABF8 /* libapp.a */; };
+		42F7409BAA6E3AB87D86CC13 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BA666BD4F964C1A3425A2F3C /* UIKit.framework */; };
+		517F840DEDA6C77DEB00FE4D /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B79AA77D8C51704B9A11B2B9 /* QuartzCore.framework */; };
+		672C2CD086C729E84CE5FACE /* MetalKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 618E9C22F986323B2F4A778E /* MetalKit.framework */; };
+		6BEA93BA9ED0E47DFE957D4F /* main.mm in Sources */ = {isa = PBXBuildFile; fileRef = 91BDE2C98C1ED49624D96893 /* main.mm */; };
+		872EDBA355F691058890EBB2 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9BBAEF283D321A9DB6E0B0E9 /* WebKit.framework */; };
+		8A3683BFF4660E1E6154015E /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = BCF12E267502F2AE32F00D09 /* LaunchScreen.storyboard */; };
+		9AFF2150635DAC9D99B6D9F4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6B35B8EC1FA3D234C43DC20D /* Assets.xcassets */; };
+		B1CF677BAEF00B65D0597C89 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2E48D222D6CB6B10B552F5BE /* Security.framework */; };
+		B97414F1ECC772ACA185ED68 /* assets in Resources */ = {isa = PBXBuildFile; fileRef = C763D49320BBB45EC064CD74 /* assets */; };
+		C4FECB746C45C933B5CB74F5 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6C8CC4F0BC1AABB410B5F054 /* CoreGraphics.framework */; };
+		EE903DAC79236EED950BBFCE /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E029F0F7CD279D223D3EECB3 /* Metal.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		132592B6BA61840B20A1C02A /* flycheck-app_iOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "flycheck-app_iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		2D88021D082BFA3288629F9E /* main.rs */ = {isa = PBXFileReference; path = main.rs; sourceTree = "<group>"; };
+		2E48D222D6CB6B10B552F5BE /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+		4FEE9A0C1D39157A813FD868 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		618E9C22F986323B2F4A778E /* MetalKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MetalKit.framework; path = System/Library/Frameworks/MetalKit.framework; sourceTree = SDKROOT; };
+		6B35B8EC1FA3D234C43DC20D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		6C8CC4F0BC1AABB410B5F054 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
+		8C36C4C33DBF159FC3FCABF8 /* libapp.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libapp.a; sourceTree = "<group>"; };
+		8C7F57655D1E45614862288E /* bindings.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bindings.h; sourceTree = "<group>"; };
+		8CB3DC774326A63EAA3C6348 /* lib.rs */ = {isa = PBXFileReference; path = lib.rs; sourceTree = "<group>"; };
+		91BDE2C98C1ED49624D96893 /* main.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = main.mm; sourceTree = "<group>"; };
+		9BBAEF283D321A9DB6E0B0E9 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+		B79AA77D8C51704B9A11B2B9 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+		BA666BD4F964C1A3425A2F3C /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		BCF12E267502F2AE32F00D09 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		C763D49320BBB45EC064CD74 /* assets */ = {isa = PBXFileReference; lastKnownFileType = folder; path = assets; sourceTree = SOURCE_ROOT; };
+		D0A9E0F7A5B416729698FEE8 /* flycheck-app_iOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "flycheck-app_iOS.entitlements"; sourceTree = "<group>"; };
+		E029F0F7CD279D223D3EECB3 /* Metal.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Metal.framework; path = System/Library/Frameworks/Metal.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		68444E90DA0CF863FCADCEA6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				17480E8DCA10BA5A3A8E4DAE /* libapp.a in Frameworks */,
+				C4FECB746C45C933B5CB74F5 /* CoreGraphics.framework in Frameworks */,
+				EE903DAC79236EED950BBFCE /* Metal.framework in Frameworks */,
+				672C2CD086C729E84CE5FACE /* MetalKit.framework in Frameworks */,
+				517F840DEDA6C77DEB00FE4D /* QuartzCore.framework in Frameworks */,
+				B1CF677BAEF00B65D0597C89 /* Security.framework in Frameworks */,
+				42F7409BAA6E3AB87D86CC13 /* UIKit.framework in Frameworks */,
+				872EDBA355F691058890EBB2 /* WebKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1A650769BEEECAC81978F0D2 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				627F087095488CC06EEF05D3 /* flycheck-app */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		22F80343BBC8406720620C5A /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				6C8CC4F0BC1AABB410B5F054 /* CoreGraphics.framework */,
+				8C36C4C33DBF159FC3FCABF8 /* libapp.a */,
+				E029F0F7CD279D223D3EECB3 /* Metal.framework */,
+				618E9C22F986323B2F4A778E /* MetalKit.framework */,
+				B79AA77D8C51704B9A11B2B9 /* QuartzCore.framework */,
+				2E48D222D6CB6B10B552F5BE /* Security.framework */,
+				BA666BD4F964C1A3425A2F3C /* UIKit.framework */,
+				9BBAEF283D321A9DB6E0B0E9 /* WebKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		39212069ADB1DB9602C51920 /* flycheck-app_iOS */ = {
+			isa = PBXGroup;
+			children = (
+				4FEE9A0C1D39157A813FD868 /* Info.plist */,
+				D0A9E0F7A5B416729698FEE8 /* flycheck-app_iOS.entitlements */,
+			);
+			path = "flycheck-app_iOS";
+			sourceTree = "<group>";
+		};
+		4C92F2A3717FECDDE4BED8CE /* Externals */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Externals;
+			sourceTree = "<group>";
+		};
+		60058ACD0B91D9761D986787 /* src */ = {
+			isa = PBXGroup;
+			children = (
+				8CB3DC774326A63EAA3C6348 /* lib.rs */,
+				2D88021D082BFA3288629F9E /* main.rs */,
+			);
+			name = src;
+			path = ../../src;
+			sourceTree = "<group>";
+		};
+		627F087095488CC06EEF05D3 /* flycheck-app */ = {
+			isa = PBXGroup;
+			children = (
+				91BDE2C98C1ED49624D96893 /* main.mm */,
+				62959B618E114A7CEA0C19AF /* bindings */,
+			);
+			path = "flycheck-app";
+			sourceTree = "<group>";
+		};
+		62959B618E114A7CEA0C19AF /* bindings */ = {
+			isa = PBXGroup;
+			children = (
+				8C7F57655D1E45614862288E /* bindings.h */,
+			);
+			path = bindings;
+			sourceTree = "<group>";
+		};
+		83C953ABBE463D79AFE71560 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				132592B6BA61840B20A1C02A /* flycheck-app_iOS.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		DEE9AF7702F5B0EA6CECE3D7 = {
+			isa = PBXGroup;
+			children = (
+				C763D49320BBB45EC064CD74 /* assets */,
+				6B35B8EC1FA3D234C43DC20D /* Assets.xcassets */,
+				BCF12E267502F2AE32F00D09 /* LaunchScreen.storyboard */,
+				4C92F2A3717FECDDE4BED8CE /* Externals */,
+				1A650769BEEECAC81978F0D2 /* Sources */,
+				60058ACD0B91D9761D986787 /* src */,
+				39212069ADB1DB9602C51920 /* flycheck-app_iOS */,
+				22F80343BBC8406720620C5A /* Frameworks */,
+				83C953ABBE463D79AFE71560 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		085704F387C25CCFEA030328 /* flycheck-app_iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5FC2E6AE5CCEBA2C5391937A /* Build configuration list for PBXNativeTarget "flycheck-app_iOS" */;
+			buildPhases = (
+				FDC21FDE17BE7C8A931AF956 /* Build Rust Code */,
+				2AB3ACB4EF459A35E2DD320C /* Sources */,
+				9DF35746C7AD1EDA1BF60FB5 /* Resources */,
+				68444E90DA0CF863FCADCEA6 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "flycheck-app_iOS";
+			packageProductDependencies = (
+			);
+			productName = "flycheck-app_iOS";
+			productReference = 132592B6BA61840B20A1C02A /* flycheck-app_iOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		380E3465C083C211E458C7CC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 2D497C24FD95E0D082633BCD /* Build configuration list for PBXProject "flycheck-app" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = DEE9AF7702F5B0EA6CECE3D7;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 83C953ABBE463D79AFE71560 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				085704F387C25CCFEA030328 /* flycheck-app_iOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9DF35746C7AD1EDA1BF60FB5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9AFF2150635DAC9D99B6D9F4 /* Assets.xcassets in Resources */,
+				8A3683BFF4660E1E6154015E /* LaunchScreen.storyboard in Resources */,
+				B97414F1ECC772ACA185ED68 /* assets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		FDC21FDE17BE7C8A931AF956 /* Build Rust Code */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build Rust Code";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(SRCROOT)/Externals/x86_64/${CONFIGURATION}/libapp.a",
+				"$(SRCROOT)/Externals/arm64/${CONFIGURATION}/libapp.a",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "npm run -- tauri ios xcode-script -v --platform \"${PLATFORM_DISPLAY_NAME:?}\" --sdk-root \"${SDKROOT:?}\" --framework-search-paths \"${FRAMEWORK_SEARCH_PATHS:?}\" --header-search-paths \"${HEADER_SEARCH_PATHS:?}\" --gcc-preprocessor-definitions \"${GCC_PREPROCESSOR_DEFINITIONS:-}\" --configuration \"${CONFIGURATION:?}\" ${FORCE_COLOR} ${ARCHS:?}\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2AB3ACB4EF459A35E2DD320C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6BEA93BA9ED0E47DFE957D4F /* main.mm in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0F317EA3D0220C714AF9F5FD /* release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = release;
+		};
+		1A8C60B2875F2997B6BE641B /* debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ARCHS = (
+					arm64,
+				);
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "flycheck-app_iOS/flycheck-app_iOS.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_BITCODE = NO;
+				"EXCLUDED_ARCHS[sdk=iphoneos*]" = x86_64;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\".\"",
+				);
+				INFOPLIST_FILE = "flycheck-app_iOS/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"LIBRARY_SEARCH_PATHS[arch=arm64]" = "$(inherited) $(PROJECT_DIR)/Externals/arm64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/$(PLATFORM_NAME) $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.0/$(PLATFORM_NAME)";
+				"LIBRARY_SEARCH_PATHS[arch=x86_64]" = "$(inherited) $(PROJECT_DIR)/Externals/x86_64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/$(PLATFORM_NAME) $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.0/$(PLATFORM_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = fi.flycheck.app;
+				PRODUCT_NAME = FlyCheck;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALID_ARCHS = arm64;
+			};
+			name = debug;
+		};
+		708F94B51DCAE2161B9C8B8F /* debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = debug;
+		};
+		7E754B9B470721BE72818830 /* release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ARCHS = (
+					arm64,
+				);
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "flycheck-app_iOS/flycheck-app_iOS.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_BITCODE = NO;
+				"EXCLUDED_ARCHS[sdk=iphoneos*]" = x86_64;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\".\"",
+				);
+				INFOPLIST_FILE = "flycheck-app_iOS/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"LIBRARY_SEARCH_PATHS[arch=arm64]" = "$(inherited) $(PROJECT_DIR)/Externals/arm64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/$(PLATFORM_NAME) $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.0/$(PLATFORM_NAME)";
+				"LIBRARY_SEARCH_PATHS[arch=x86_64]" = "$(inherited) $(PROJECT_DIR)/Externals/x86_64/$(CONFIGURATION) $(SDKROOT)/usr/lib/swift $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/$(PLATFORM_NAME) $(DEVELOPER_DIR)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-5.0/$(PLATFORM_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = fi.flycheck.app;
+				PRODUCT_NAME = FlyCheck;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALID_ARCHS = arm64;
+			};
+			name = release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2D497C24FD95E0D082633BCD /* Build configuration list for PBXProject "flycheck-app" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				708F94B51DCAE2161B9C8B8F /* debug */,
+				0F317EA3D0220C714AF9F5FD /* release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = debug;
+		};
+		5FC2E6AE5CCEBA2C5391937A /* Build configuration list for PBXNativeTarget "flycheck-app_iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1A8C60B2875F2997B6BE641B /* debug */,
+				7E754B9B470721BE72818830 /* release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 380E3465C083C211E458C7CC /* Project object */;
+}

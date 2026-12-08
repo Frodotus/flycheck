@@ -1,0 +1,23 @@
+[package]
+name = "flycheck-app"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "flycheck_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+# Device location on Android and iOS (the web build uses the browser API). A plain dependency so the
+# capability's geolocation permissions resolve on any host (a desktop `cargo check` too); lib.rs registers
+# the plugin on mobile only.
+tauri-plugin-geolocation = "2"
+
+# Opens external links in the system browser / dialer / mail app; the capability scopes it to https, tel, mailto.
+tauri-plugin-opener = "2.7"

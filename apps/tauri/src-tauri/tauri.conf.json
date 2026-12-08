@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "FlyCheck",
+  "version": "0.1.0",
+  "identifier": "fi.flycheck.app",
+  "build": {
+    "frontendDist": "../../../frontend/dist-app",
+    "beforeBuildCommand": { "script": "npm run build:app && npm run snapshot:app", "cwd": "../../../frontend" },
+    "beforeDevCommand": { "script": "npm run build:app && npm run snapshot:app", "cwd": "../../../frontend" }
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "title": "FlyCheck",
+        "width": 480,
+        "height": 900,
+        "minWidth": 320,
+        "minHeight": 480,
+        "useHttpsScheme": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://tiles.openfreemap.org; worker-src 'self' blob:; child-src blob:; connect-src 'self' https://data.flycheck.fi https://api.flycheck.fi https://api.open-meteo.com https://flyk.com https://tiles.openfreemap.org ipc: https://ipc.localhost; manifest-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'",
+      "capabilities": ["main"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "iOS": {
+      "developmentTeam": "FD3HR66A69",
+      "minimumSystemVersion": "15.0"
+    }
+  }
+}

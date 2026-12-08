@@ -35,6 +35,7 @@ const ALLOWED_ORIGINS = new Set([
   "https://flycheck.pages.dev",
   "tauri://localhost",
   "http://tauri.localhost",
+  "https://tauri.localhost",
   "http://localhost:5173",
 ])
 

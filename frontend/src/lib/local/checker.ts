@@ -13,12 +13,14 @@ import {
   type LiveData, type MultiResult as EngineMultiResult, type Reservation,
 } from '@flycheck/engine'
 import {
-  DEFAULT_WAIT_MS, FEED_INTERVAL_S, STATIC_RECHECK_S, STATIC_RETRY_S, configFromEnv, getOk, readBytes, readText,
+  DEFAULT_WAIT_MS, FEED_INTERVAL_S, FETCH_TIMEOUT_MS, STATIC_RECHECK_S, STATIC_RETRY_S, configFromEnv, getOk, readBytes, readText,
   type LocalConfig,
 } from './config'
 import { Feeds } from './feeds'
 import { openDb, type LocalDb } from './idb'
+import { withSnapshot } from './snapshot'
 import { Terrain } from './terrain'
+import { isApp } from '../geo'
 import type {
   Aircraft, Announcement, Contact, FeatureCollection, LayerName, MultiResult, TrafficResponse,
 } from '../types'
@@ -27,6 +29,13 @@ export interface CheckerOptions {
   /** Overrides of the endpoints (default: Vite env, then DEFAULTS). */
   config?: Partial<LocalConfig>
   fetch?: typeof fetch
+  /**
+   * Base URL of the bundled data snapshot (same tree as the data host). Default: './snapshot' in
+   * the Tauri app build, none on the web. Read only when the network cannot answer.
+   */
+  snapshot?: string | null
+  /** Longest one network read of the data host gets (default FETCH_TIMEOUT_MS); the snapshot is read after it. */
+  networkTimeoutMs?: number
   /** IndexedDB factory; null = unavailable (memory only). Default: globalThis.indexedDB. */
   indexedDB?: IDBFactory | null
   clock?: () => Date
@@ -89,10 +98,22 @@ const INDEX_PATH = /\/index\/[a-z][a-z0-9_-]*\/([0-9a-f]{64})\.json$/
 const STATIC_KEY = 'static'
 const REPORTED_STATIC = ['airspace', 'uas', 'aerial', 'aerodromes', 'population']
 
+/** A pointer's generated_at as a time (NaN when it has none, which never compares newer). */
+function generatedAt(pointer: string): number {
+  try {
+    return Date.parse((JSON.parse(pointer) as { generated_at?: string }).generated_at ?? '')
+  } catch {
+    return NaN
+  }
+}
+
 export function createChecker(opts: CheckerOptions = {}): Checker {
   const cfg: LocalConfig = { ...configFromEnv(import.meta.env ?? {}), ...opts.config }
   const base = cfg.dataBase.replace(/\/+$/, '')
-  const fetchFn = opts.fetch ?? ((...a: Parameters<typeof fetch>) => fetch(...a))
+  const rawFetch = opts.fetch ?? ((...a: Parameters<typeof fetch>) => fetch(...a))
+  const netMs = opts.networkTimeoutMs ?? FETCH_TIMEOUT_MS
+  const snapshotBase = opts.snapshot === undefined ? (isApp() ? './snapshot' : null) : opts.snapshot
+  const fetchFn = snapshotBase ? withSnapshot(rawFetch, base, snapshotBase, { timeoutMs: netMs }) : rawFetch
   const clock = opts.clock ?? (() => new Date())
   const waitMs = opts.waitMs ?? DEFAULT_WAIT_MS
 
@@ -108,20 +129,35 @@ export function createChecker(opts: CheckerOptions = {}): Checker {
     db = await openDb(opts.indexedDB === undefined ? (globalThis as { indexedDB?: IDBFactory }).indexedDB : opts.indexedDB)
     feeds = new Feeds({ config: cfg, fetch: fetchFn, db, clock })
     terrain = new Terrain({ url: cfg.elevationUrl, fetch: fetchFn, db, clock })
+    void terrain.prune().catch(() => {})
     store = await StaticData.open(() => Promise.reject(new Error('not loaded')), base, { lazyGrid: true, clock })
     await feeds.load()
   })()
 
   // --- static data ------------------------------------------------------------------------------
   /** Reads a /data/ file. */
-  const dataGet = <T>(path: string, read: (r: Response) => Promise<T>): Promise<T> => getOk(fetchFn, path, read)
+  const dataGet = <T>(path: string, read: (r: Response) => Promise<T>): Promise<T> => getOk(fetchFn, path, read, snapshotBase ? 2 * netMs + 2000 : netMs)
 
-  /** current.json from the network; rejects when unreachable, absent or unparseable. */
+  /**
+   * current.json from the network only (never the snapshot: whether the bundled pointer may be
+   * used is decided by openStatic against the stored version); rejects when unreachable, absent
+   * or unparseable.
+   */
   async function networkPointer(): Promise<{ text: string; version: string }> {
-    const text = await dataGet(`${base}/current.json`, readText)
+    const text = await getOk(rawFetch, `${base}/current.json`, readText, netMs)
     const version = await currentVersion(async () => text, base)
     if (version === null) throw new Error('bad pointer')
     return { text, version }
+  }
+
+  /** The bundled snapshot's current.json (valid, schema 2), else null. */
+  async function snapshotPointer(): Promise<string | null> {
+    try {
+      const text = await getOk(rawFetch, `${snapshotBase}/current.json`, readText)
+      return (await currentVersion(async () => text, base)) === null ? null : text
+    } catch {
+      return null
+    }
   }
 
   /** An index from the offline record when it is there and intact (else undefined: fetch it). */
@@ -152,6 +188,12 @@ export function createChecker(opts: CheckerOptions = {}): Checker {
         try {
           return (seen.current = (await networkPointer()).text)
         } catch (e) {
+          // offline: the stored version, unless the bundled snapshot is strictly newer (it never
+          // replaces a stored version that is as new or newer)
+          const bundled = snapshotBase ? await snapshotPointer() : null
+          if (bundled !== null && (!last || generatedAt(bundled) > generatedAt(last.current))) {
+            return (seen.current = bundled)
+          }
           if (last) return last.current
           throw e
         }

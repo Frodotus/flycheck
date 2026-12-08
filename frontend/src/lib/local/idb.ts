@@ -19,6 +19,8 @@ export interface LocalDb {
   pruneFiles(keep: Set<string>): Promise<void>
   terrainGet(key: string): Promise<TerrainEntry | undefined>
   terrainPut(key: string, value: TerrainEntry): Promise<void>
+  /** Delete every terrain entry fetched before `cutoffMs` (epoch ms); never rejects. */
+  terrainPrune(cutoffMs: number): Promise<void>
 }
 
 export interface TerrainEntry {
@@ -50,6 +52,9 @@ export function memoryDb(): LocalDb {
     },
     terrainGet: (k) => get<TerrainEntry>('terrain', k),
     terrainPut: async (k, v) => { await put('terrain', k, v) },
+    terrainPrune: async (cutoff) => {
+      for (const [k, v] of [...maps.terrain]) if ((v as TerrainEntry).at < cutoff) maps.terrain.delete(k)
+    },
   }
 }
 
@@ -136,6 +141,26 @@ export async function openDb(
       // storage trouble: try again after the next accepted version
     }
   }
+  const terrainPrune = async (cutoff: number): Promise<void> => {
+    for (const [k, v] of [...fallback.terrain]) if ((v as TerrainEntry).at < cutoff) fallback.terrain.delete(k)
+    try {
+      const tx = conn.transaction('terrain', 'readwrite')
+      const req = tx.objectStore('terrain').openCursor()
+      req.onsuccess = () => {
+        const cur = req.result
+        if (!cur) return
+        if ((cur.value as TerrainEntry).at < cutoff) cur.delete()
+        cur.continue()
+      }
+      await new Promise<void>((resolve, reject) => {
+        tx.oncomplete = () => resolve()
+        tx.onerror = () => reject(tx.error)
+        tx.onabort = () => reject(tx.error)
+      })
+    } catch {
+      // storage trouble: try again at the next start
+    }
+  }
   return {
     persistent: true,
     files: { get: (sha) => get<Uint8Array>('files', sha), put: async (sha, b) => { await put('files', sha, b) } },
@@ -144,5 +169,6 @@ export async function openDb(
     pruneFiles,
     terrainGet: (k) => get<TerrainEntry>('terrain', k),
     terrainPut: async (k, v) => { await put('terrain', k, v) },
+    terrainPrune,
   }
 }

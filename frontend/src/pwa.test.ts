@@ -18,6 +18,12 @@ describe.skipIf(!built)('PWA build output', () => {
     return [...src.matchAll(/\/((?:\\\/|[^/])+)\//g)].map((x) => new RegExp(x[1]))
   }
 
+  it('the web build carries no Tauri plugin code (app-only)', () => {
+    const files = readdirSync('dist/assets').filter((f) => f.endsWith('.js'))
+    for (const f of files) expect(readFileSync(`dist/assets/${f}`, 'utf8')).not.toContain('plugin:geolocation')
+    expect(sw).not.toContain('plugin-geolocation')
+  })
+
   it('manifest has the required fields', () => {
     expect(m).toMatchObject({
       name: 'FlyCheck', short_name: 'FlyCheck', theme_color: '#0f1216',

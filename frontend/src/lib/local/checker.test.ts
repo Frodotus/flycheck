@@ -7,6 +7,7 @@ import { IDBFactory } from 'fake-indexeddb'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { LayerUnavailable, createChecker, type Checker } from './checker'
 import { openDb } from './idb'
+import { TERRAIN_TTL_S } from './config'
 import { BUILD_DIR, FILE_SHA, NOW, dumpDb, fixture, hang, json, mockNet, tick, type MockNet } from './testkit'
 import type { MultiResult } from '../types'
 
@@ -164,6 +165,21 @@ describe('Review Focus 3: phone suspended for 30 min', () => {
     expect(c.status().stale).toContain('temporary')
     expect(c.status().stale).not.toContain('flyk')
     noGreen(await c.checkMulti(FAR.lat, FAR.lon, ALL, true))
+  })
+})
+
+describe('terrain history', () => {
+  it('startup prunes terrain entries older than the TTL and keeps fresh ones', async () => {
+    const factory = new IDBFactory()
+    const db = await openDb(factory)
+    await db.terrainPut('old', { elevationM: 1, at: NOW.getTime() - (TERRAIN_TTL_S + 60) * 1000 })
+    await db.terrainPut('fresh', { elevationM: 2, at: NOW.getTime() - 3600 * 1000 })
+    const { c } = make(mockNet(), { indexedDB: factory })
+    await c.ready()
+    await new Promise((r) => setTimeout(r, 20))
+    const again = await openDb(factory)
+    expect(await again.terrainGet('old')).toBeUndefined()
+    expect(await again.terrainGet('fresh')).toBeDefined()
   })
 })
 

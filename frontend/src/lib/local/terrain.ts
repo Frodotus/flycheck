@@ -35,6 +35,11 @@ export class Terrain {
     return e !== undefined && this.o.clock().getTime() - e.at <= TERRAIN_TTL_S * 1000
   }
 
+  /** Drop stored heights older than the TTL (the history of checked points is not kept). */
+  prune(): Promise<void> {
+    return this.o.db.terrainPrune(this.o.clock().getTime() - TERRAIN_TTL_S * 1000)
+  }
+
   /** Elevation (m MSL) at the point's 100 m square; null when unavailable. Never rejects. */
   async elevation(lat: number, lon: number): Promise<number | null> {
     const key = terrainKey(lat, lon)

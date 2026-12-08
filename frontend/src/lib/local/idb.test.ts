@@ -40,6 +40,16 @@ describe('local db', () => {
     }
   })
 
+  it('terrainPrune deletes entries older than the cutoff (IndexedDB and memory)', async () => {
+    for (const db of [await openDb(new IDBFactory()), memoryDb()]) {
+      await db.terrainPut('old', { elevationM: 1, at: 1000 })
+      await db.terrainPut('new', { elevationM: 2, at: 9000 })
+      await db.terrainPrune(5000)
+      expect(await db.terrainGet('old')).toBeUndefined()
+      expect(await db.terrainGet('new')).toEqual({ elevationM: 2, at: 9000 })
+    }
+  })
+
   it('put reports whether the value was stored', async () => {
     expect(await (await openDb(new IDBFactory())).put('k', 1)).toBe(true)
     expect(await memoryDb().put('k', 1)).toBe(true)

@@ -2,10 +2,13 @@
   import Sheet from './Sheet.svelte'
   import { T } from '../lib/i18n'
   import { SOURCES } from '../lib/about'
+  import { isApp } from '../lib/geo'
 
   let { onClose }: { onClose: () => void } = $props()
 
   const PRIVACY = [1, 2, 3, 4, 5]
+  // the app has no web origin of its own: the absolute policy URL (opened via the system browser)
+  const POLICY_URL = isApp() ? 'https://flycheck.fi/privacy/' : '/privacy/'
 </script>
 
 <Sheet title={$T('about.title')} {onClose}>
@@ -17,6 +20,7 @@
     {#each PRIVACY as n (n)}
       <p>{$T(`about.privacy.${n}`)}</p>
     {/each}
+    <p><a href={POLICY_URL} target="_blank" rel="noopener noreferrer">{$T('about.policy')}</a></p>
   </section>
 
   <section aria-labelledby="about-sources">

@@ -271,3 +271,30 @@ def test_extra_config_from_git_ignored_local_file(tmp_path, monkeypatch):
     assert ex.default_denylist(repo).homes == [(61.12345, 24.54321)]
     monkeypatch.setenv("EXPORT_EXTRA_CONFIG", str(tmp_path / "missing.toml"))
     assert ex.default_denylist(repo).homes == []  # env wins
+
+
+def test_apps_exported_without_build_output():
+    assert ex.allowed("apps/tauri/src-tauri/tauri.conf.json") and ex.allowed("apps/tauri/package.json")
+    assert ex.allowed("apps/tauri/src-tauri/gen/android/app/build.gradle.kts")
+    assert not ex.allowed("apps/tauri/node_modules/x/index.js")
+    assert not ex.allowed("apps/tauri/src-tauri/target/debug/x")
+    assert not ex.allowed("apps/tauri/src-tauri/gen/android/app/build/outputs/apk/x.apk")
+    assert not ex.allowed("apps/tauri/src-tauri/gen/apple/build/x.ipa")
+
+
+@pytest.mark.parametrize("suffix", [".jks", ".keystore", ".mobileprovision", ".p8", ".p12", ".pfx", ".pem", ".key"])
+def test_signing_files_fail_the_scan(tmp_path, suffix):
+    (tmp_path / "apps").mkdir()
+    (tmp_path / "apps" / ("upload" + suffix)).write_bytes(b"\x00\x01 not text")
+    rep = ex.scan(tmp_path, deny())
+    assert [(f.path, f.category) for f in rep.findings] == [(f"apps/upload{suffix}", "forbidden-file")]
+
+
+def test_signing_suffixes_in_root_gitignore():
+    gi = (Path(__file__).parent.parent / ".gitignore").read_text().split()
+    for suffix in ("jks", "keystore", "mobileprovision", "p8", "p12", "pfx"):
+        assert "*." + suffix in gi
+
+
+def test_gradle_top_level_build_not_exported():
+    assert not ex.allowed("apps/tauri/src-tauri/gen/android/build/x")

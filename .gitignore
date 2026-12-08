@@ -12,3 +12,10 @@ engine/test/fixtures/golden-real.json
 worker/node_modules/
 .export-denylist
 .export-local.toml
+.wrangler/
+*.jks
+*.keystore
+*.mobileprovision
+*.p8
+*.p12
+*.pfx
