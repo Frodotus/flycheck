@@ -1,0 +1,329 @@
+import type { Mock } from 'vitest'
+/* eslint-disable */
+import { render, cleanup } from '@testing-library/svelte'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+const h = vi.hoisted(() => ({
+  handlers: {} as Record<string, (e?: unknown) => void>,
+  bounds: <{ getWest: () => number; getSouth: () => number; getEast: () => number; getNorth: () => number }>{ getWest: () => 24, getSouth: () => 60, getEast: () => 24.2, getNorth: () => 60.1 },
+  zoom: 12,
+  sources: {} as Record<string, { setData: Mock<(...a: any[]) => any> }>,
+  mapRemove: null as unknown as Mock<(...a: any[]) => any>,
+  easeTo: null as unknown as Mock<(...a: any[]) => any>,
+  query: [] as unknown[],
+  markers: [] as { lngLat?: number[]; removed: boolean }[],
+  constructed: 0,
+  hasLayer: true,
+  workerUrl: undefined as string | undefined,
+  workerSetBeforeMap: false,
+  filters: {} as Record<string, unknown>,
+  layout: {} as Record<string, unknown>,
+  attrOpts: undefined as unknown,
+}))
+
+vi.mock('maplibre-gl', () => {
+  class Map {
+    constructor() { h.workerSetBeforeMap = h.workerUrl !== undefined; h.handlers = {}; h.sources = {}; h.markers = []; h.constructed++; h.mapRemove = vi.fn(); h.easeTo = vi.fn() }
+    on(ev: string, fn: (e?: unknown) => void) { h.handlers[ev] = fn }
+    getContainer() { return document.createElement("div") }
+    off() {}
+    addControl() {}
+    addSource(id: string) { h.sources[id] = { setData: vi.fn() } }
+    getSource(id: string) { return h.sources[id] }
+    addLayer() {}
+    setFilter(id: string, f: unknown) { h.filters[id] = f }
+    setLayoutProperty(id: string, k: string, v: unknown) { h.layout[id + ':' + k] = v }
+    addImage() {}
+    hasImage() { return false }
+    getBounds() { return h.bounds }
+    getZoom() { return h.zoom }
+    getCanvas() { return { style: {} } }
+    getLayer() { return h.hasLayer ? { id: 'announcements-point' } : undefined }
+    queryRenderedFeatures() { return h.query }
+    easeTo(o: unknown) { h.easeTo(o) }
+    remove() { h.mapRemove() }
+  }
+  class Marker {
+    rec = { lngLat: undefined as number[] | undefined, removed: false }
+    constructor() { h.markers.push(this.rec) }
+    setLngLat(l: number[]) { this.rec.lngLat = l; return this }
+    addTo() { return this }
+    remove() { this.rec.removed = true }
+  }
+  class AttributionControl { constructor(o: unknown) { h.attrOpts = o } }
+  const setWorkerUrl = (u: string) => { h.workerUrl = u }
+  return { Map, Marker, AttributionControl, setWorkerUrl }
+})
+
+const dataChange = vi.hoisted(() => ({ cbs: new Set<(what?: string) => void>() }))
+vi.mock('../lib/local/app', () => ({
+  getLayer: vi.fn(async () => ({ type: 'FeatureCollection', features: [] })),
+  onDataChange: vi.fn((cb: (what?: string) => void) => {
+    dataChange.cbs.add(cb)
+    return () => dataChange.cbs.delete(cb)
+  }),
+}))
+
+import MapView from './MapView.svelte'
+import { getLayer } from '../lib/local/app'
+import { tick } from 'svelte'
+import { DEFAULT_LAYER_SETTINGS } from '../lib/layerSettings'
+
+const B = (e: number) => ({ getWest: () => 24, getSouth: () => 60, getEast: () => e, getNorth: () => 60.1 })
+
+describe('MapView', () => {
+  beforeEach(() => { vi.useFakeTimers(); vi.mocked(getLayer).mockClear(); h.zoom = 12; h.bounds = B(24.2); h.query = []; h.constructed = 0; h.hasLayer = true; h.workerUrl = undefined; h.workerSetBeforeMap = false })
+  afterEach(() => { cleanup(); vi.useRealTimers() })
+
+  const props = () => ({
+    position: { lat: 60, lon: 24 }, checkPoint: null, aircraft: [],
+    onTap: vi.fn(), onBoundsChange: vi.fn(), onAnnouncementClick: vi.fn(),
+  })
+
+  it('calls onTap with lat/lon from map click', () => {
+    const p = props()
+    render(MapView, p)
+    h.handlers.click({ lngLat: { lat: 60.5, lng: 24.5 }, point: { x: 1, y: 1 } })
+    expect(p.onTap).toHaveBeenCalledWith(60.5, 24.5)
+  })
+
+  it('sets the MapLibre worker URL (.mjs) before creating the map', () => {
+    render(MapView, props())
+    expect(h.workerUrl).toMatch(/\.mjs/)
+    expect(h.workerSetBeforeMap).toBe(true)
+  })
+
+  it('treats a click as a plain tap when the announcements layer does not exist yet', () => {
+    h.hasLayer = false
+    h.query = [{ properties: { a: 1 } }]
+    const p = props()
+    render(MapView, p)
+    expect(() => h.handlers.click({ lngLat: { lat: 60.5, lng: 24.5 }, point: { x: 1, y: 1 } })).not.toThrow()
+    expect(p.onTap).toHaveBeenCalledWith(60.5, 24.5)
+    expect(p.onAnnouncementClick).not.toHaveBeenCalled()
+  })
+
+  it('debounces moveend 400 ms and fetches layers with bbox', () => {
+    const p = props()
+    render(MapView, p)
+    h.handlers.load()
+    h.handlers.moveend(); h.handlers.moveend()
+    vi.advanceTimersByTime(399)
+    expect(p.onBoundsChange).not.toHaveBeenCalled()
+    vi.advanceTimersByTime(1)
+    expect(p.onBoundsChange).toHaveBeenCalledTimes(1)
+    expect(p.onBoundsChange).toHaveBeenCalledWith([24, 60, 24.2, 60.1], 12)
+    const names = vi.mocked(getLayer).mock.calls.map((c) => c[0]).sort()
+    expect(names).toEqual(['aerial', 'aerodromes', 'airspace', 'announcements', 'density', 'obstacles', 'powerlines', 'temporary', 'uas'])
+    expect(vi.mocked(getLayer).mock.calls[0][1]).toEqual([24, 60, 24.2, 60.1])
+  })
+
+  it('skips density below zoom 11', () => {
+    h.zoom = 10
+    render(MapView, props())
+    h.handlers.load(); h.handlers.moveend()
+    vi.advanceTimersByTime(400)
+    expect(vi.mocked(getLayer).mock.calls.map((c) => c[0])).not.toContain('density')
+  })
+
+  it('skips density when bbox larger than 0.5 deg', () => {
+    h.bounds = B(24.8)
+    render(MapView, props())
+    h.handlers.load(); h.handlers.moveend()
+    vi.advanceTimersByTime(400)
+    expect(vi.mocked(getLayer).mock.calls.map((c) => c[0])).not.toContain('density')
+  })
+
+  const fc = (n: string) => ({ type: 'FeatureCollection' as const, features: [{ type: 'Feature' as const, geometry: null, properties: { n } }] })
+
+  it('a layer that cannot be drawn keeps what the map shows (no error surfaces)', async () => {
+    vi.mocked(getLayer).mockRejectedValue(new Error('layer not available: landuse'))
+    render(MapView, props())
+    h.handlers.load()
+    vi.advanceTimersByTime(400)
+    await vi.advanceTimersByTimeAsync(0)
+    expect(getLayer).toHaveBeenCalled()
+    for (const n of ['airspace', 'uas', 'temporary', 'announcements']) expect(h.sources[n].setData).not.toHaveBeenCalled()
+    vi.mocked(getLayer).mockResolvedValue({ type: 'FeatureCollection', features: [] })
+  })
+
+  it('layers that failed for want of data are fetched again when the data arrives, without panning', async () => {
+    vi.mocked(getLayer).mockRejectedValue(new Error('layer not available: airspace'))
+    const r = render(MapView, props())
+    h.handlers.load()
+    vi.advanceTimersByTime(400)
+    await vi.advanceTimersByTimeAsync(0)
+    expect(h.sources.airspace.setData).not.toHaveBeenCalled() // keeps what it shows
+    vi.mocked(getLayer).mockClear()
+    vi.mocked(getLayer).mockResolvedValue({ type: 'FeatureCollection', features: [] })
+    dataChange.cbs.forEach((cb) => cb())
+    vi.advanceTimersByTime(400)
+    await vi.advanceTimersByTimeAsync(0)
+    expect(vi.mocked(getLayer).mock.calls.map((c) => c[0])).toContain('airspace')
+    expect(h.sources.airspace.setData).toHaveBeenCalled()
+    r.unmount()
+    expect(dataChange.cbs.size).toBe(0) // unsubscribed on teardown
+  })
+
+  it("a feed change re-draws temporary, announcements and airspace (and layers that failed), not the rest", async () => {
+    vi.mocked(getLayer).mockImplementation(async (n) => {
+      if (n === 'obstacles') throw new Error('layer not available: obstacles')
+      return { type: 'FeatureCollection', features: [] }
+    })
+    render(MapView, props())
+    h.handlers.load()
+    vi.advanceTimersByTime(400)
+    await vi.advanceTimersByTimeAsync(0)
+    vi.mocked(getLayer).mockClear()
+    dataChange.cbs.forEach((cb) => cb('feeds'))
+    vi.advanceTimersByTime(400)
+    await vi.advanceTimersByTimeAsync(0)
+    expect(vi.mocked(getLayer).mock.calls.map((c) => c[0]).sort()).toEqual(['airspace', 'announcements', 'obstacles', 'temporary'])
+    expect(h.sources.temporary.setData).toHaveBeenCalledTimes(2)
+    vi.mocked(getLayer).mockClear()
+    dataChange.cbs.forEach((cb) => cb('static'))
+    vi.advanceTimersByTime(400)
+    await vi.advanceTimersByTimeAsync(0)
+    expect(vi.mocked(getLayer).mock.calls.map((c) => c[0])).toContain('uas')
+    vi.mocked(getLayer).mockReset().mockResolvedValue({ type: 'FeatureCollection', features: [] })
+  })
+
+  it('centres once on first non-null position, not on later moves', async () => {
+    const r = render(MapView, { ...props(), position: null })
+    await tick()
+    expect(h.easeTo).not.toHaveBeenCalled()
+    await r.rerender({ position: { lat: 61, lon: 25 } })
+    expect(h.easeTo).toHaveBeenCalledTimes(1)
+    expect(h.easeTo).toHaveBeenCalledWith({ center: [25, 61] })
+    await r.rerender({ position: { lat: 62, lon: 26 } })
+    expect(h.easeTo).toHaveBeenCalledTimes(1)
+  })
+
+  it('announcement click calls onAnnouncementClick and not onTap', () => {
+    const p = props()
+    h.query = [{ properties: { id: 'a1' } }]
+    render(MapView, p)
+    h.handlers.click({ lngLat: { lat: 1, lng: 2 }, point: { x: 1, y: 1 } })
+    expect(p.onAnnouncementClick).toHaveBeenCalledWith({ id: 'a1' })
+    expect(p.onTap).not.toHaveBeenCalled()
+  })
+
+  it('prop updates reach markers and traffic source without recreating map', async () => {
+    const r = render(MapView, { ...props(), position: null })
+    h.handlers.load()
+    await r.rerender({ position: { lat: 60, lon: 24 }, checkPoint: { lat: 61, lon: 25 } })
+    expect(h.markers.filter((m) => !m.removed).map((m) => m.lngLat)).toEqual(
+      expect.arrayContaining([[24, 60], [25, 61]]))
+    await r.rerender({ checkPoint: { lat: 62, lon: 26 } })
+    expect(h.markers.filter((m) => !m.removed).map((m) => m.lngLat)).toContainEqual([26, 62])
+    expect(h.markers.filter((m) => !m.removed).map((m) => m.lngLat)).not.toContainEqual([25, 61])
+    const ac = { hex: 'x', callsign: 'c', lat: 60.1, lon: 24.1, alt_ft: 1, gs_kt: 1, track: 90, seen_s: 1 }
+    await r.rerender({ aircraft: [ac] })
+    const last = h.sources.traffic.setData.mock.calls.at(-1)![0]
+    expect(last.features[0].geometry.coordinates).toEqual([24.1, 60.1])
+    expect(h.constructed).toBe(1)
+  })
+
+  it('drops stale responses', async () => {
+    let r1!: (v: unknown) => void, r2!: (v: unknown) => void
+    vi.mocked(getLayer).mockImplementation(((name: string) =>
+      name === 'airspace'
+        ? new Promise((res) => { if (!r1) r1 = res; else r2 = res })
+        : Promise.resolve({ type: 'FeatureCollection', features: [] })) as never)
+    render(MapView, props())
+    h.handlers.load()
+    vi.advanceTimersByTime(400)
+    h.handlers.moveend()
+    vi.advanceTimersByTime(400)
+    r2(fc('new')); await vi.advanceTimersByTimeAsync(0)
+    r1(fc('old')); await vi.advanceTimersByTimeAsync(0)
+    const calls = h.sources.airspace.setData.mock.calls.map((c) => c[0].features[0]?.properties.n)
+    expect(calls).toEqual(['new'])
+    vi.mocked(getLayer).mockImplementation((async () => ({ type: 'FeatureCollection', features: [] })) as never)
+  })
+
+  it('cleanup removes map and clears pending timer', () => {
+    const p = props()
+    const r = render(MapView, p)
+    h.handlers.load()
+    h.handlers.moveend()
+    const remove = h.mapRemove
+    r.unmount()
+    expect(remove).toHaveBeenCalled()
+    vi.advanceTimersByTime(1000)
+    expect(p.onBoundsChange).not.toHaveBeenCalled()
+  })
+
+  it('clears density source when density is skipped', () => {
+    h.zoom = 10
+    render(MapView, props())
+    h.handlers.load(); h.handlers.moveend()
+    vi.advanceTimersByTime(400)
+    expect(h.sources.density.setData).toHaveBeenCalledWith({ type: 'FeatureCollection', features: [] })
+  })
+
+  it('applies filters on load and updates them on profileMax/settings change without re-creating the map', async () => {
+    const p = props()
+    const { rerender } = render(MapView, p)
+    h.handlers.load()
+    await tick()
+    const created = h.constructed
+    expect(JSON.stringify(h.filters['airspace-line'])).not.toContain('floor_m') // max null: no floor hiding
+    await rerender({ ...p, profileMax: 120 })
+    await tick()
+    expect(JSON.stringify(h.filters['airspace-line'])).toContain('"<=",["coalesce",["get","floor_m"],0],120')
+    await rerender({ ...p, profileMax: 25 })
+    await tick()
+    expect(JSON.stringify(h.filters['airspace-line'])).toContain('"<=",["coalesce",["get","floor_m"],0],25')
+    await rerender({ ...p, profileMax: 120 })
+    await tick()
+    await rerender({ ...p, profileMax: 120, settings: { ...DEFAULT_LAYER_SETTINGS, traffic: false } })
+    await tick()
+    expect(h.layout['traffic-plane:visibility']).toBe('none')
+    expect(h.constructed).toBe(created)
+  })
+
+  it('flattens floor props on airspace data', async () => {
+    vi.mocked(getLayer).mockImplementation(async (n: string) => ({
+      type: 'FeatureCollection',
+      features: n === 'airspace' ? [{ type: 'Feature', geometry: null, properties: { kind: 'CTR', floor: { value_m: 50, ref: 'AGL' } } }] : [],
+    }) as never)
+    render(MapView, props())
+    h.handlers.load()
+    await vi.advanceTimersByTimeAsync(400)
+    const arg = h.sources.airspace.setData.mock.calls.at(-1)![0]
+    expect(arg.features[0].properties).toMatchObject({ floor_m: 50, floor_ref: 'AGL' })
+  })
+
+  it('attribution control is compact', () => {
+    render(MapView, props())
+    expect(h.attrOpts).toEqual({ compact: true })
+  })
+
+  it('updates the edges source from origin + edges', async () => {
+    const e = { name: 'Z', kind: 'P', distance_m: 850, bearing: 'N', inside: false, point: [25.1, 60.3] as [number, number] }
+    const r = render(MapView, { ...props(), edgeOrigin: { lat: 60.2, lon: 25 }, edges: [e] })
+    h.handlers.load(); await tick()
+    const calls = h.sources.edges.setData.mock.calls
+    expect(calls.at(-1)![0].features[0].properties.label).toBe('850 m')
+    await r.rerender({ ...props(), edgeOrigin: { lat: 60.2, lon: 25 }, edges: [] })
+    expect(h.sources.edges.setData.mock.calls.at(-1)![0].features).toEqual([])
+  })
+
+  // --- A3 areas ---
+  it('fetches the landuse layer only while showLanduse is on', async () => {
+    const p = { ...props(), showLanduse: true }
+    render(MapView, p)
+    h.handlers.load()
+    h.handlers.moveend()
+    vi.advanceTimersByTime(400)
+    expect(vi.mocked(getLayer).mock.calls.map((c) => c[0])).toContain('landuse')
+  })
+  it('not fetched without it', () => {
+    render(MapView, props())
+    h.handlers.load()
+    h.handlers.moveend()
+    vi.advanceTimersByTime(400)
+    expect(vi.mocked(getLayer).mock.calls.map((c) => c[0])).not.toContain('landuse')
+  })
+})

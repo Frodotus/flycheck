@@ -1,0 +1,73 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "vaki2025_1km.49465",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.77608637,
+              61.49230427
+            ],
+            [
+              23.77573773,
+              61.50127867
+            ],
+            [
+              23.75650078,
+              61.50111463
+            ],
+            [
+              23.75685514,
+              61.4921403
+            ],
+            [
+              23.77608637,
+              61.49230427
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "geom",
+      "properties": {
+        "oid": 49465,
+        "grd_id": "1kmN6822E0327",
+        "id_nro": 202879,
+        "xkoord": 327000,
+        "ykoord": 6822000,
+        "kunta": "179",
+        "vaesto": 1200,
+        "miehet": 683,
+        "naiset": 670,
+        "ika_0_14": 219,
+        "ika_15_64": 946,
+        "ika_65_": 188
+      },
+      "bbox": [
+        23.75650078,
+        61.4921403,
+        23.77608637,
+        61.50127867
+      ]
+    }
+  ],
+  "totalFeatures": 1,
+  "numberMatched": 1,
+  "numberReturned": 1,
+  "timeStamp": "2026-12-07T14:43:49.729Z",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::4326"
+    }
+  },
+  "bbox": [
+    23.75650078,
+    61.4921403,
+    23.77608637,
+    61.50127867
+  ]
+}

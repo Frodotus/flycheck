@@ -1,0 +1,54 @@
+<script lang="ts">
+  import Sheet from './Sheet.svelte'
+  import { T } from '../lib/i18n'
+  import { SOURCES } from '../lib/about'
+
+  let { onClose }: { onClose: () => void } = $props()
+
+  const PRIVACY = [1, 2, 3, 4, 5]
+</script>
+
+<Sheet title={$T('about.title')} {onClose}>
+  <h2>{$T('about.title')}</h2>
+  <p class="lead">{$T('disclaimer')}</p>
+
+  <section aria-labelledby="about-privacy">
+    <h3 id="about-privacy">{$T('about.privacy')}</h3>
+    {#each PRIVACY as n (n)}
+      <p>{$T(`about.privacy.${n}`)}</p>
+    {/each}
+  </section>
+
+  <section aria-labelledby="about-sources">
+    <h3 id="about-sources">{$T('about.sources')}</h3>
+    <ul aria-labelledby="about-sources">
+      {#each SOURCES as s (s.id)}
+        <li>
+          <a class="name" href={s.url} target="_blank" rel="noopener noreferrer">
+            {typeof s.provider === 'string' ? s.provider : $T(s.provider.key)}</a>
+          <span class="use">{$T(`about.src.${s.id}`)}</span>
+          <span class="licence">
+            {#if s.licence}
+              {$T('about.licence')}: <a href={s.licence.url} target="_blank" rel="noopener noreferrer">{s.licence.name}</a>
+            {:else}
+              {$T('about.terms')}
+            {/if}
+          </span>
+        </li>
+      {/each}
+    </ul>
+  </section>
+</Sheet>
+
+<style>
+  h2 { margin: 4px 0 8px; font-size: 18px; }
+  h3 { margin: 16px 0 6px; font-size: 15px; }
+  p { margin: 0 0 8px; line-height: 1.45; font-size: 14px; }
+  .lead { opacity: 0.8; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 14px; }
+  a { color: #60a5fa; }
+  .name { font-weight: 700; }
+  .use, .licence { opacity: 0.8; }
+</style>

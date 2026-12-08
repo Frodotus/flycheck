@@ -1,0 +1,5902 @@
+{
+ "now": "2026-12-08T11:42:04Z",
+ "elevation_m": 85.0,
+ "feeds": {
+  "supplements": {
+   "type": "FeatureCollection",
+   "features": [
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         25.52,
+         62.11
+        ],
+        [
+         25.55,
+         62.11
+        ],
+        [
+         25.55,
+         62.13
+        ],
+        [
+         25.52,
+         62.13
+        ],
+        [
+         25.52,
+         62.11
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "code": "EFR950",
+      "name": "EFR950 TESTI",
+      "airspaceclass": "TEMPO R",
+      "lower": "GND",
+      "upper": "2000 FT MSL",
+      "start": "2026-12-08T06:00:00Z",
+      "end": "2026-12-09T18:00:00Z",
+      "active": true,
+      "becomingActive": false
+     }
+    },
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         24.88,
+         61.94
+        ],
+        [
+         24.92,
+         61.94
+        ],
+        [
+         24.92,
+         61.96
+        ],
+        [
+         24.88,
+         61.96
+        ],
+        [
+         24.88,
+         61.94
+        ]
+       ]
+      ]
+     },
+     "properties": {
+      "code": "EFD951",
+      "name": "EFD951 TESTI",
+      "airspaceclass": "TEMPO D",
+      "lower": "GND",
+      "upper": "1400 FT MSL",
+      "start": "2026-12-08T06:00:00Z",
+      "end": "2026-12-09T18:00:00Z",
+      "active": true,
+      "becomingActive": false
+     }
+    }
+   ]
+  },
+  "announcements": {
+   "type": "FeatureCollection",
+   "features": [
+    {
+     "type": "Feature",
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       25.12,
+       62.06
+      ]
+     },
+     "properties": {
+      "_id": "ann-1",
+      "start": "2026-12-08T10:00:00.000Z",
+      "end": "2026-12-08T15:00:00.000Z",
+      "latitude": 62.06,
+      "longitude": 25.12,
+      "maxAltitude": 120,
+      "radius": 500,
+      "type": "rpas",
+      "name": "Testi Lentäjä",
+      "phonenumber": "0400000009",
+      "description": "kuvaus"
+     }
+    }
+   ]
+  },
+  "reservations": {
+   "type": "FeatureCollection",
+   "features": [
+    {
+     "type": "Feature",
+     "geometry": null,
+     "properties": {
+      "name": "EFTSA9 TESTI",
+      "airspaceclass": "TSA",
+      "active": true,
+      "becomingActive": false,
+      "alwaysActive": false
+     }
+    }
+   ]
+  }
+ },
+ "cases": [
+  {
+   "lat": 62.12,
+   "lon": 25.505,
+   "categories": [
+    "fpv_1_5",
+    "fpv_5",
+    "wing_fpv_1_5",
+    "wing_fpv_5",
+    "rc_1_5",
+    "rc_10",
+    "free_1",
+    "line_3",
+    "rocket_1",
+    "a1_c0",
+    "a1_c1",
+    "a2_c2",
+    "a3_c3"
+   ],
+   "spotter": true,
+   "expect": {
+    "place": {
+     "density": {
+      "grid_id": "1kmN6888E0422",
+      "residents": 0
+     },
+     "dense": false
+    },
+    "shared": {
+     "verdict": "voit",
+     "reasons": [
+      "Haja-asutusalue (asukastiheyden perusteella)"
+     ],
+     "reason_codes": [
+      {
+       "code": "sparse",
+       "params": {}
+      }
+     ],
+     "stale": []
+    },
+    "rows": [
+     {
+      "category": "fpv_1_5",
+      "label": "FPV / monikopteri ≤ 1,5 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 5.0,
+      "observer_above_m": 50,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 782.62634882469,
+        "bearing": "E",
+        "inside": false,
+        "point": [
+         25.520000022501723,
+         62.1200008129166
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 1114.0211207479713,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         25.50500002272224,
+         62.110000813110574
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 17991.471540384005,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         25.3,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "fpv_5",
+      "label": "FPV / monikopteri 1,5–5 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 5.0,
+      "observer_above_m": 50,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 782.62634882469,
+        "bearing": "E",
+        "inside": false,
+        "point": [
+         25.520000022501723,
+         62.1200008129166
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 1114.0211207479713,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         25.50500002272224,
+         62.110000813110574
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 17991.471540384005,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         25.3,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "wing_fpv_1_5",
+      "label": "Kiinteäsiipinen FPV ≤ 1,5 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 5.0,
+      "observer_above_m": 50,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 782.62634882469,
+        "bearing": "E",
+        "inside": false,
+        "point": [
+         25.520000022501723,
+         62.1200008129166
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 1114.0211207479713,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         25.50500002272224,
+         62.110000813110574
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 17991.471540384005,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         25.3,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "wing_fpv_5",
+      "label": "Kiinteäsiipinen FPV 1,5–5 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 5.0,
+      "observer_above_m": 50,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 782.62634882469,
+        "bearing": "E",
+        "inside": false,
+        "point": [
+         25.520000022501723,
+         62.1200008129166
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 1114.0211207479713,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         25.50500002272224,
+         62.110000813110574
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 17991.471540384005,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         25.3,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "rc_1_5",
+      "label": "RC-lennokki / helikopteri ≤ 1,5 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 300.0,
+      "max_kg": 10.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 300.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 782.62634882469,
+        "bearing": "E",
+        "inside": false,
+        "point": [
+         25.520000022501723,
+         62.1200008129166
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 1114.0211207479713,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         25.50500002272224,
+         62.110000813110574
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 17991.471540384005,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         25.3,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "rc_10",
+      "label": "RC-lennokki / helikopteri 1,5–10 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 300.0,
+      "max_kg": 10.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 300.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 782.62634882469,
+        "bearing": "E",
+        "inside": false,
+        "point": [
+         25.520000022501723,
+         62.1200008129166
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 1114.0211207479713,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         25.50500002272224,
+         62.110000813110574
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 17991.471540384005,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         25.3,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "free_1",
+      "label": "Vapaasti lentävä ≤ 1 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 300.0,
+      "max_kg": 1.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 300.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 782.62634882469,
+        "bearing": "E",
+        "inside": false,
+        "point": [
+         25.520000022501723,
+         62.1200008129166
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 1114.0211207479713,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         25.50500002272224,
+         62.110000813110574
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 17991.471540384005,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         25.3,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "line_3",
+      "label": "Siimaohjattava ≤ 3 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": null,
+      "max_kg": 3.0,
+      "observer_above_m": null,
+      "line_m": 25,
+      "nominal_max_m": 25.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 782.62634882469,
+        "bearing": "E",
+        "inside": false,
+        "point": [
+         25.520000022501723,
+         62.1200008129166
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 1114.0211207479713,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         25.50500002272224,
+         62.110000813110574
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 35416.87369998427,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         24.92,
+         61.95999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "rocket_1",
+      "label": "Pienoisraketti ≤ 1 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 300.0,
+      "max_kg": 1.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 300.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 782.62634882469,
+        "bearing": "E",
+        "inside": false,
+        "point": [
+         25.520000022501723,
+         62.1200008129166
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 1114.0211207479713,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         25.50500002272224,
+         62.110000813110574
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 17991.471540384005,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         25.3,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "a1_c0",
+      "label": "Avoin A1 · C0 / < 250 g",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 0.25,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 782.62634882469,
+        "bearing": "E",
+        "inside": false,
+        "point": [
+         25.520000022501723,
+         62.1200008129166
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 1114.0211207479713,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         25.50500002272224,
+         62.110000813110574
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 17991.471540384005,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         25.3,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "a1_c1",
+      "label": "Avoin A1 · C1",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 0.9,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 782.62634882469,
+        "bearing": "E",
+        "inside": false,
+        "point": [
+         25.520000022501723,
+         62.1200008129166
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 1114.0211207479713,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         25.50500002272224,
+         62.110000813110574
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 17991.471540384005,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         25.3,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "a2_c2",
+      "label": "Avoin A2 · C2",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)",
+       "A2: vähintään 30 m sivullisiin ihmisiin (hidas tila 5 m)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       },
+       {
+        "code": "a2_note",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 4.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 782.62634882469,
+        "bearing": "E",
+        "inside": false,
+        "point": [
+         25.520000022501723,
+         62.1200008129166
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 1114.0211207479713,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         25.50500002272224,
+         62.110000813110574
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 17991.471540384005,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         25.3,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "a3_c3",
+      "label": "Avoin A3 · C3 / C4 / < 25 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)",
+       "A3: pidä 150 m etäisyys asuin-, liike-, teollisuus- ja virkistysalueisiin"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       },
+       {
+        "code": "a3_note",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 25.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 782.62634882469,
+        "bearing": "E",
+        "inside": false,
+        "point": [
+         25.520000022501723,
+         62.1200008129166
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 1114.0211207479713,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         25.50500002272224,
+         62.110000813110574
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Virkistysalue",
+        "kind": "LANDUSE",
+        "distance_m": 1521.2,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         25.505,
+         62.106346
+        ],
+        "land_kind": "recreational"
+       }
+      ]
+     }
+    ],
+    "announcements_near": [],
+    "traffic_near": [],
+    "traffic_available": false
+   }
+  },
+  {
+   "lat": 61.95,
+   "lon": 24.9,
+   "categories": [
+    "fpv_1_5",
+    "fpv_5",
+    "wing_fpv_1_5",
+    "wing_fpv_5",
+    "rc_1_5",
+    "rc_10",
+    "free_1",
+    "line_3",
+    "rocket_1",
+    "a1_c0",
+    "a1_c1",
+    "a2_c2",
+    "a3_c3"
+   ],
+   "spotter": true,
+   "expect": {
+    "place": {
+     "density": {
+      "grid_id": "1kmN6870E0389",
+      "residents": 0
+     },
+     "dense": false
+    },
+    "shared": {
+     "verdict": "tarkista",
+     "reasons": [
+      "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+      "Haja-asutusalue (asukastiheyden perusteella)"
+     ],
+     "reason_codes": [
+      {
+       "code": "temp_d",
+       "params": {
+        "name": "EFD951 TESTI"
+       }
+      },
+      {
+       "code": "sparse",
+       "params": {}
+      }
+     ],
+     "stale": []
+    },
+    "rows": [
+     {
+      "category": "fpv_1_5",
+      "label": "FPV / monikopteri ≤ 1,5 kg",
+      "verdict": "tarkista",
+      "reasons": [
+       "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "temp_d",
+        "params": {
+         "name": "EFD951 TESTI"
+        }
+       },
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+      "reason_code": {
+       "code": "temp_d",
+       "params": {
+        "name": "EFD951 TESTI"
+       }
+      },
+      "max_agl_m": 120.0,
+      "max_kg": 5.0,
+      "observer_above_m": 50,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "floor_m": 0.0,
+        "ceiling_m": 341.72
+       }
+      ],
+      "edges": [
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 1049.4178639191095,
+        "bearing": "W",
+        "inside": true,
+        "point": [
+         24.880000032221535,
+         61.95000145123766
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 6120.3746383487605,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         24.98,
+         61.98999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 35883.406189541405,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         25.15,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "fpv_5",
+      "label": "FPV / monikopteri 1,5–5 kg",
+      "verdict": "tarkista",
+      "reasons": [
+       "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "temp_d",
+        "params": {
+         "name": "EFD951 TESTI"
+        }
+       },
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+      "reason_code": {
+       "code": "temp_d",
+       "params": {
+        "name": "EFD951 TESTI"
+       }
+      },
+      "max_agl_m": 120.0,
+      "max_kg": 5.0,
+      "observer_above_m": 50,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "floor_m": 0.0,
+        "ceiling_m": 341.72
+       }
+      ],
+      "edges": [
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 1049.4178639191095,
+        "bearing": "W",
+        "inside": true,
+        "point": [
+         24.880000032221535,
+         61.95000145123766
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 6120.3746383487605,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         24.98,
+         61.98999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 35883.406189541405,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         25.15,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "wing_fpv_1_5",
+      "label": "Kiinteäsiipinen FPV ≤ 1,5 kg",
+      "verdict": "tarkista",
+      "reasons": [
+       "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "temp_d",
+        "params": {
+         "name": "EFD951 TESTI"
+        }
+       },
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+      "reason_code": {
+       "code": "temp_d",
+       "params": {
+        "name": "EFD951 TESTI"
+       }
+      },
+      "max_agl_m": 120.0,
+      "max_kg": 5.0,
+      "observer_above_m": 50,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "floor_m": 0.0,
+        "ceiling_m": 341.72
+       }
+      ],
+      "edges": [
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 1049.4178639191095,
+        "bearing": "W",
+        "inside": true,
+        "point": [
+         24.880000032221535,
+         61.95000145123766
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 6120.3746383487605,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         24.98,
+         61.98999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 35883.406189541405,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         25.15,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "wing_fpv_5",
+      "label": "Kiinteäsiipinen FPV 1,5–5 kg",
+      "verdict": "tarkista",
+      "reasons": [
+       "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "temp_d",
+        "params": {
+         "name": "EFD951 TESTI"
+        }
+       },
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+      "reason_code": {
+       "code": "temp_d",
+       "params": {
+        "name": "EFD951 TESTI"
+       }
+      },
+      "max_agl_m": 120.0,
+      "max_kg": 5.0,
+      "observer_above_m": 50,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "floor_m": 0.0,
+        "ceiling_m": 341.72
+       }
+      ],
+      "edges": [
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 1049.4178639191095,
+        "bearing": "W",
+        "inside": true,
+        "point": [
+         24.880000032221535,
+         61.95000145123766
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 6120.3746383487605,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         24.98,
+         61.98999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 35883.406189541405,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         25.15,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "rc_1_5",
+      "label": "RC-lennokki / helikopteri ≤ 1,5 kg",
+      "verdict": "tarkista",
+      "reasons": [
+       "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "temp_d",
+        "params": {
+         "name": "EFD951 TESTI"
+        }
+       },
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+      "reason_code": {
+       "code": "temp_d",
+       "params": {
+        "name": "EFD951 TESTI"
+       }
+      },
+      "max_agl_m": 300.0,
+      "max_kg": 10.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 300.0,
+      "zones": [
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "floor_m": 0.0,
+        "ceiling_m": 341.72
+       }
+      ],
+      "edges": [
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 1049.4178639191095,
+        "bearing": "W",
+        "inside": true,
+        "point": [
+         24.880000032221535,
+         61.95000145123766
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 6120.3746383487605,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         24.98,
+         61.98999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 35883.406189541405,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         25.15,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "rc_10",
+      "label": "RC-lennokki / helikopteri 1,5–10 kg",
+      "verdict": "tarkista",
+      "reasons": [
+       "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "temp_d",
+        "params": {
+         "name": "EFD951 TESTI"
+        }
+       },
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+      "reason_code": {
+       "code": "temp_d",
+       "params": {
+        "name": "EFD951 TESTI"
+       }
+      },
+      "max_agl_m": 300.0,
+      "max_kg": 10.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 300.0,
+      "zones": [
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "floor_m": 0.0,
+        "ceiling_m": 341.72
+       }
+      ],
+      "edges": [
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 1049.4178639191095,
+        "bearing": "W",
+        "inside": true,
+        "point": [
+         24.880000032221535,
+         61.95000145123766
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 6120.3746383487605,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         24.98,
+         61.98999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 35883.406189541405,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         25.15,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "free_1",
+      "label": "Vapaasti lentävä ≤ 1 kg",
+      "verdict": "tarkista",
+      "reasons": [
+       "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "temp_d",
+        "params": {
+         "name": "EFD951 TESTI"
+        }
+       },
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+      "reason_code": {
+       "code": "temp_d",
+       "params": {
+        "name": "EFD951 TESTI"
+       }
+      },
+      "max_agl_m": 300.0,
+      "max_kg": 1.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 300.0,
+      "zones": [
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "floor_m": 0.0,
+        "ceiling_m": 341.72
+       }
+      ],
+      "edges": [
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 1049.4178639191095,
+        "bearing": "W",
+        "inside": true,
+        "point": [
+         24.880000032221535,
+         61.95000145123766
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 6120.3746383487605,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         24.98,
+         61.98999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 35883.406189541405,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         25.15,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "line_3",
+      "label": "Siimaohjattava ≤ 3 kg",
+      "verdict": "tarkista",
+      "reasons": [
+       "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "temp_d",
+        "params": {
+         "name": "EFD951 TESTI"
+        }
+       },
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+      "reason_code": {
+       "code": "temp_d",
+       "params": {
+        "name": "EFD951 TESTI"
+       }
+      },
+      "max_agl_m": null,
+      "max_kg": 3.0,
+      "observer_above_m": null,
+      "line_m": 25,
+      "nominal_max_m": 25.0,
+      "zones": [
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "floor_m": 0.0,
+        "ceiling_m": 341.72
+       }
+      ],
+      "edges": [
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 1049.4178639191095,
+        "bearing": "W",
+        "inside": true,
+        "point": [
+         24.880000032221535,
+         61.95000145123766
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 6120.3746383487605,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         24.98,
+         61.98999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 37019.82569191021,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "rocket_1",
+      "label": "Pienoisraketti ≤ 1 kg",
+      "verdict": "tarkista",
+      "reasons": [
+       "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "temp_d",
+        "params": {
+         "name": "EFD951 TESTI"
+        }
+       },
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+      "reason_code": {
+       "code": "temp_d",
+       "params": {
+        "name": "EFD951 TESTI"
+       }
+      },
+      "max_agl_m": 300.0,
+      "max_kg": 1.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 300.0,
+      "zones": [
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "floor_m": 0.0,
+        "ceiling_m": 341.72
+       }
+      ],
+      "edges": [
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 1049.4178639191095,
+        "bearing": "W",
+        "inside": true,
+        "point": [
+         24.880000032221535,
+         61.95000145123766
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 6120.3746383487605,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         24.98,
+         61.98999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 35883.406189541405,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         25.15,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "a1_c0",
+      "label": "Avoin A1 · C0 / < 250 g",
+      "verdict": "tarkista",
+      "reasons": [
+       "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "temp_d",
+        "params": {
+         "name": "EFD951 TESTI"
+        }
+       },
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+      "reason_code": {
+       "code": "temp_d",
+       "params": {
+        "name": "EFD951 TESTI"
+       }
+      },
+      "max_agl_m": 120.0,
+      "max_kg": 0.25,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "floor_m": 0.0,
+        "ceiling_m": 341.72
+       }
+      ],
+      "edges": [
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 1049.4178639191095,
+        "bearing": "W",
+        "inside": true,
+        "point": [
+         24.880000032221535,
+         61.95000145123766
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 6120.3746383487605,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         24.98,
+         61.98999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 35883.406189541405,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         25.15,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "a1_c1",
+      "label": "Avoin A1 · C1",
+      "verdict": "tarkista",
+      "reasons": [
+       "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "temp_d",
+        "params": {
+         "name": "EFD951 TESTI"
+        }
+       },
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+      "reason_code": {
+       "code": "temp_d",
+       "params": {
+        "name": "EFD951 TESTI"
+       }
+      },
+      "max_agl_m": 120.0,
+      "max_kg": 0.9,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "floor_m": 0.0,
+        "ceiling_m": 341.72
+       }
+      ],
+      "edges": [
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 1049.4178639191095,
+        "bearing": "W",
+        "inside": true,
+        "point": [
+         24.880000032221535,
+         61.95000145123766
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 6120.3746383487605,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         24.98,
+         61.98999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 35883.406189541405,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         25.15,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "a2_c2",
+      "label": "Avoin A2 · C2",
+      "verdict": "tarkista",
+      "reasons": [
+       "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+       "Haja-asutusalue (asukastiheyden perusteella)",
+       "A2: vähintään 30 m sivullisiin ihmisiin (hidas tila 5 m)"
+      ],
+      "reason_codes": [
+       {
+        "code": "temp_d",
+        "params": {
+         "name": "EFD951 TESTI"
+        }
+       },
+       {
+        "code": "sparse",
+        "params": {}
+       },
+       {
+        "code": "a2_note",
+        "params": {}
+       }
+      ],
+      "reason": "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+      "reason_code": {
+       "code": "temp_d",
+       "params": {
+        "name": "EFD951 TESTI"
+       }
+      },
+      "max_agl_m": 120.0,
+      "max_kg": 4.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "floor_m": 0.0,
+        "ceiling_m": 341.72
+       }
+      ],
+      "edges": [
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 1049.4178639191095,
+        "bearing": "W",
+        "inside": true,
+        "point": [
+         24.880000032221535,
+         61.95000145123766
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 6120.3746383487605,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         24.98,
+         61.98999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 35883.406189541405,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         25.15,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "a3_c3",
+      "label": "Avoin A3 · C3 / C4 / < 25 kg",
+      "verdict": "tarkista",
+      "reasons": [
+       "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+       "Haja-asutusalue (asukastiheyden perusteella)",
+       "A3: pidä 150 m etäisyys asuin-, liike-, teollisuus- ja virkistysalueisiin"
+      ],
+      "reason_codes": [
+       {
+        "code": "temp_d",
+        "params": {
+         "name": "EFD951 TESTI"
+        }
+       },
+       {
+        "code": "sparse",
+        "params": {}
+       },
+       {
+        "code": "a3_note",
+        "params": {}
+       }
+      ],
+      "reason": "Väliaikainen vaara-alue EFD951 TESTI – lue alueen tiedot",
+      "reason_code": {
+       "code": "temp_d",
+       "params": {
+        "name": "EFD951 TESTI"
+       }
+      },
+      "max_agl_m": 120.0,
+      "max_kg": 25.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "floor_m": 0.0,
+        "ceiling_m": 341.72
+       }
+      ],
+      "edges": [
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 1049.4178639191095,
+        "bearing": "W",
+        "inside": true,
+        "point": [
+         24.880000032221535,
+         61.95000145123766
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 6120.3746383487605,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         24.98,
+         61.98999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 35883.406189541405,
+        "bearing": "NE",
+        "inside": false,
+        "point": [
+         25.15,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     }
+    ],
+    "announcements_near": [],
+    "traffic_near": [],
+    "traffic_available": false
+   }
+  },
+  {
+   "lat": 62.05,
+   "lon": 25.1,
+   "categories": [
+    "fpv_1_5",
+    "fpv_5",
+    "wing_fpv_1_5",
+    "wing_fpv_5",
+    "rc_1_5",
+    "rc_10",
+    "free_1",
+    "line_3",
+    "rocket_1",
+    "a1_c0",
+    "a1_c1",
+    "a2_c2",
+    "a3_c3"
+   ],
+   "spotter": false,
+   "expect": {
+    "place": {
+     "density": {
+      "grid_id": "1kmN6881E0400",
+      "residents": 0
+     },
+     "dense": false
+    },
+    "shared": {
+     "verdict": "voit",
+     "reasons": [
+      "Haja-asutusalue (asukastiheyden perusteella)"
+     ],
+     "reason_codes": [
+      {
+       "code": "sparse",
+       "params": {}
+      }
+     ],
+     "stale": []
+    },
+    "rows": [
+     {
+      "category": "fpv_1_5",
+      "label": "FPV / monikopteri ≤ 1,5 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)",
+       "VLOS-poikkeus: FPV ilman tarkkailijaa enintään 50 m"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       },
+       {
+        "code": "vlos_exception_note",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 50.0,
+      "max_kg": 5.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 50.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 6114.655480749452,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.02,
+         62.01
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 13763.32731486212,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         24.92,
+         61.95999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 22435.191551570897,
+        "bearing": "N",
+        "inside": false,
+        "point": [
+         25.15,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "fpv_5",
+      "label": "FPV / monikopteri 1,5–5 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)",
+       "VLOS-poikkeus: FPV ilman tarkkailijaa enintään 50 m"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       },
+       {
+        "code": "vlos_exception_note",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 50.0,
+      "max_kg": 5.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 50.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 6114.655480749452,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.02,
+         62.01
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 13763.32731486212,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         24.92,
+         61.95999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 22435.191551570897,
+        "bearing": "N",
+        "inside": false,
+        "point": [
+         25.15,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "wing_fpv_1_5",
+      "label": "Kiinteäsiipinen FPV ≤ 1,5 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)",
+       "VLOS-poikkeus: FPV ilman tarkkailijaa enintään 50 m"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       },
+       {
+        "code": "vlos_exception_note",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 50.0,
+      "max_kg": 5.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 50.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 6114.655480749452,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.02,
+         62.01
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 13763.32731486212,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         24.92,
+         61.95999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 22435.191551570897,
+        "bearing": "N",
+        "inside": false,
+        "point": [
+         25.15,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "wing_fpv_5",
+      "label": "Kiinteäsiipinen FPV 1,5–5 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)",
+       "VLOS-poikkeus: FPV ilman tarkkailijaa enintään 50 m"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       },
+       {
+        "code": "vlos_exception_note",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 50.0,
+      "max_kg": 5.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 50.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 6114.655480749452,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.02,
+         62.01
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 13763.32731486212,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         24.92,
+         61.95999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 22435.191551570897,
+        "bearing": "N",
+        "inside": false,
+        "point": [
+         25.15,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "rc_1_5",
+      "label": "RC-lennokki / helikopteri ≤ 1,5 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 300.0,
+      "max_kg": 10.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 300.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 6114.655480749452,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.02,
+         62.01
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 13763.32731486212,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         24.92,
+         61.95999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 22435.191551570897,
+        "bearing": "N",
+        "inside": false,
+        "point": [
+         25.15,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "rc_10",
+      "label": "RC-lennokki / helikopteri 1,5–10 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 300.0,
+      "max_kg": 10.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 300.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 6114.655480749452,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.02,
+         62.01
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 13763.32731486212,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         24.92,
+         61.95999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 22435.191551570897,
+        "bearing": "N",
+        "inside": false,
+        "point": [
+         25.15,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "free_1",
+      "label": "Vapaasti lentävä ≤ 1 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 300.0,
+      "max_kg": 1.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 300.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 6114.655480749452,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.02,
+         62.01
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 13763.32731486212,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         24.92,
+         61.95999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 22435.191551570897,
+        "bearing": "N",
+        "inside": false,
+        "point": [
+         25.15,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "line_3",
+      "label": "Siimaohjattava ≤ 3 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": null,
+      "max_kg": 3.0,
+      "observer_above_m": null,
+      "line_m": 25,
+      "nominal_max_m": 25.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 6114.655480749452,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.02,
+         62.01
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 13763.32731486212,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         24.92,
+         61.95999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 22938.468160754983,
+        "bearing": "E",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "rocket_1",
+      "label": "Pienoisraketti ≤ 1 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 300.0,
+      "max_kg": 1.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 300.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 6114.655480749452,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.02,
+         62.01
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 13763.32731486212,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         24.92,
+         61.95999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 22435.191551570897,
+        "bearing": "N",
+        "inside": false,
+        "point": [
+         25.15,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "a1_c0",
+      "label": "Avoin A1 · C0 / < 250 g",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 0.25,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 6114.655480749452,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.02,
+         62.01
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 13763.32731486212,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         24.92,
+         61.95999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 22435.191551570897,
+        "bearing": "N",
+        "inside": false,
+        "point": [
+         25.15,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "a1_c1",
+      "label": "Avoin A1 · C1",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 0.9,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 6114.655480749452,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.02,
+         62.01
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 13763.32731486212,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         24.92,
+         61.95999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 22435.191551570897,
+        "bearing": "N",
+        "inside": false,
+        "point": [
+         25.15,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "a2_c2",
+      "label": "Avoin A2 · C2",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)",
+       "A2: vähintään 30 m sivullisiin ihmisiin (hidas tila 5 m)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       },
+       {
+        "code": "a2_note",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 4.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 6114.655480749452,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.02,
+         62.01
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 13763.32731486212,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         24.92,
+         61.95999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 22435.191551570897,
+        "bearing": "N",
+        "inside": false,
+        "point": [
+         25.15,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "a3_c3",
+      "label": "Avoin A3 · C3 / C4 / < 25 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)",
+       "A3: pidä 150 m etäisyys asuin-, liike-, teollisuus- ja virkistysalueisiin"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       },
+       {
+        "code": "a3_note",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 25.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 6114.655480749452,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.02,
+         62.01
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 13763.32731486212,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         24.92,
+         61.95999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 22435.191551570897,
+        "bearing": "N",
+        "inside": false,
+        "point": [
+         25.15,
+         62.24999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     }
+    ],
+    "announcements_near": [
+     {
+      "id": "ann-1",
+      "start": "2026-12-08T10:00:00Z",
+      "end": "2026-12-08T15:00:00Z",
+      "lat": 62.06,
+      "lon": 25.12,
+      "max_alt_m": 120.0,
+      "radius_m": 500.0,
+      "type": "rpas",
+      "description": "kuvaus"
+     }
+    ],
+    "traffic_near": [],
+    "traffic_available": false
+   }
+  },
+  {
+   "lat": 62.3015,
+   "lon": 25.21,
+   "categories": [
+    "fpv_1_5",
+    "fpv_5",
+    "wing_fpv_1_5",
+    "wing_fpv_5",
+    "rc_1_5",
+    "rc_10",
+    "free_1",
+    "line_3",
+    "rocket_1",
+    "a1_c0",
+    "a1_c1",
+    "a2_c2",
+    "a3_c3"
+   ],
+   "spotter": true,
+   "expect": {
+    "place": {
+     "density": {
+      "grid_id": "1kmN6909E0407",
+      "residents": 0
+     },
+     "dense": false
+    },
+    "shared": {
+     "verdict": "voit",
+     "reasons": [
+      "Haja-asutusalue (asukastiheyden perusteella)"
+     ],
+     "reason_codes": [
+      {
+       "code": "sparse",
+       "params": {}
+      }
+     ],
+     "stale": []
+    },
+    "rows": [
+     {
+      "category": "fpv_1_5",
+      "label": "FPV / monikopteri ≤ 1,5 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Rajoittava UAS-vyöhyke Nostettu UAS – vain vyöhykkeen ehdoilla/luvalla – alaraja 30 m, max 30 m",
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "uas_raised_floor",
+        "params": {
+         "kind": "UAS_RESTRICTIVE",
+         "name": "Nostettu UAS",
+         "floor_m": 30.0,
+         "max_m": 30.0
+        }
+       },
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 30.0,
+      "max_kg": 5.0,
+      "observer_above_m": 50,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "floor_m": 30.0,
+        "ceiling_m": 120.0
+       }
+      ],
+      "edges": [
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 724.0540184658742,
+        "bearing": "S",
+        "inside": true,
+        "point": [
+         25.210000011489242,
+         62.295001439214865
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 1280.9410694456415,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         25.210000035955606,
+         62.29000323862495
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 25001.242702000007,
+        "bearing": "SE",
+        "inside": false,
+        "point": [
+         25.52,
+         62.13
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "fpv_5",
+      "label": "FPV / monikopteri 1,5–5 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Rajoittava UAS-vyöhyke Nostettu UAS – vain vyöhykkeen ehdoilla/luvalla – alaraja 30 m, max 30 m",
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "uas_raised_floor",
+        "params": {
+         "kind": "UAS_RESTRICTIVE",
+         "name": "Nostettu UAS",
+         "floor_m": 30.0,
+         "max_m": 30.0
+        }
+       },
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 30.0,
+      "max_kg": 5.0,
+      "observer_above_m": 50,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "floor_m": 30.0,
+        "ceiling_m": 120.0
+       }
+      ],
+      "edges": [
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 724.0540184658742,
+        "bearing": "S",
+        "inside": true,
+        "point": [
+         25.210000011489242,
+         62.295001439214865
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 1280.9410694456415,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         25.210000035955606,
+         62.29000323862495
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 25001.242702000007,
+        "bearing": "SE",
+        "inside": false,
+        "point": [
+         25.52,
+         62.13
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "wing_fpv_1_5",
+      "label": "Kiinteäsiipinen FPV ≤ 1,5 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Rajoittava UAS-vyöhyke Nostettu UAS – vain vyöhykkeen ehdoilla/luvalla – alaraja 30 m, max 30 m",
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "uas_raised_floor",
+        "params": {
+         "kind": "UAS_RESTRICTIVE",
+         "name": "Nostettu UAS",
+         "floor_m": 30.0,
+         "max_m": 30.0
+        }
+       },
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 30.0,
+      "max_kg": 5.0,
+      "observer_above_m": 50,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "floor_m": 30.0,
+        "ceiling_m": 120.0
+       }
+      ],
+      "edges": [
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 724.0540184658742,
+        "bearing": "S",
+        "inside": true,
+        "point": [
+         25.210000011489242,
+         62.295001439214865
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 1280.9410694456415,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         25.210000035955606,
+         62.29000323862495
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 25001.242702000007,
+        "bearing": "SE",
+        "inside": false,
+        "point": [
+         25.52,
+         62.13
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "wing_fpv_5",
+      "label": "Kiinteäsiipinen FPV 1,5–5 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Rajoittava UAS-vyöhyke Nostettu UAS – vain vyöhykkeen ehdoilla/luvalla – alaraja 30 m, max 30 m",
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "uas_raised_floor",
+        "params": {
+         "kind": "UAS_RESTRICTIVE",
+         "name": "Nostettu UAS",
+         "floor_m": 30.0,
+         "max_m": 30.0
+        }
+       },
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 30.0,
+      "max_kg": 5.0,
+      "observer_above_m": 50,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "floor_m": 30.0,
+        "ceiling_m": 120.0
+       }
+      ],
+      "edges": [
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 724.0540184658742,
+        "bearing": "S",
+        "inside": true,
+        "point": [
+         25.210000011489242,
+         62.295001439214865
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 1280.9410694456415,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         25.210000035955606,
+         62.29000323862495
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 25001.242702000007,
+        "bearing": "SE",
+        "inside": false,
+        "point": [
+         25.52,
+         62.13
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "rc_1_5",
+      "label": "RC-lennokki / helikopteri ≤ 1,5 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Rajoittava UAS-vyöhyke Nostettu UAS – vain vyöhykkeen ehdoilla/luvalla – alaraja 30 m, max 30 m",
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "uas_raised_floor",
+        "params": {
+         "kind": "UAS_RESTRICTIVE",
+         "name": "Nostettu UAS",
+         "floor_m": 30.0,
+         "max_m": 30.0
+        }
+       },
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 30.0,
+      "max_kg": 10.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 300.0,
+      "zones": [
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "floor_m": 30.0,
+        "ceiling_m": 120.0
+       }
+      ],
+      "edges": [
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 724.0540184658742,
+        "bearing": "S",
+        "inside": true,
+        "point": [
+         25.210000011489242,
+         62.295001439214865
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 1280.9410694456415,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         25.210000035955606,
+         62.29000323862495
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 25001.242702000007,
+        "bearing": "SE",
+        "inside": false,
+        "point": [
+         25.52,
+         62.13
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "rc_10",
+      "label": "RC-lennokki / helikopteri 1,5–10 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Rajoittava UAS-vyöhyke Nostettu UAS – vain vyöhykkeen ehdoilla/luvalla – alaraja 30 m, max 30 m",
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "uas_raised_floor",
+        "params": {
+         "kind": "UAS_RESTRICTIVE",
+         "name": "Nostettu UAS",
+         "floor_m": 30.0,
+         "max_m": 30.0
+        }
+       },
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 30.0,
+      "max_kg": 10.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 300.0,
+      "zones": [
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "floor_m": 30.0,
+        "ceiling_m": 120.0
+       }
+      ],
+      "edges": [
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 724.0540184658742,
+        "bearing": "S",
+        "inside": true,
+        "point": [
+         25.210000011489242,
+         62.295001439214865
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 1280.9410694456415,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         25.210000035955606,
+         62.29000323862495
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 25001.242702000007,
+        "bearing": "SE",
+        "inside": false,
+        "point": [
+         25.52,
+         62.13
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "free_1",
+      "label": "Vapaasti lentävä ≤ 1 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Rajoittava UAS-vyöhyke Nostettu UAS – vain vyöhykkeen ehdoilla/luvalla – alaraja 30 m, max 30 m",
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "uas_raised_floor",
+        "params": {
+         "kind": "UAS_RESTRICTIVE",
+         "name": "Nostettu UAS",
+         "floor_m": 30.0,
+         "max_m": 30.0
+        }
+       },
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 30.0,
+      "max_kg": 1.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 300.0,
+      "zones": [
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "floor_m": 30.0,
+        "ceiling_m": 120.0
+       }
+      ],
+      "edges": [
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 724.0540184658742,
+        "bearing": "S",
+        "inside": true,
+        "point": [
+         25.210000011489242,
+         62.295001439214865
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 1280.9410694456415,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         25.210000035955606,
+         62.29000323862495
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 25001.242702000007,
+        "bearing": "SE",
+        "inside": false,
+        "point": [
+         25.52,
+         62.13
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "line_3",
+      "label": "Siimaohjattava ≤ 3 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": null,
+      "max_kg": 3.0,
+      "observer_above_m": null,
+      "line_m": 25,
+      "nominal_max_m": 25.0,
+      "zones": [
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "floor_m": 30.0,
+        "ceiling_m": 120.0
+       }
+      ],
+      "edges": [
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 25001.242702000007,
+        "bearing": "SE",
+        "inside": false,
+        "point": [
+         25.52,
+         62.13
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 25834.893438429463,
+        "bearing": "SE",
+        "inside": false,
+        "point": [
+         25.49,
+         62.10999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFD951 TESTI",
+        "kind": "D",
+        "distance_m": 40945.24998937174,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         24.92,
+         61.95999999999999
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "rocket_1",
+      "label": "Pienoisraketti ≤ 1 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Rajoittava UAS-vyöhyke Nostettu UAS – vain vyöhykkeen ehdoilla/luvalla – alaraja 30 m, max 30 m",
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "uas_raised_floor",
+        "params": {
+         "kind": "UAS_RESTRICTIVE",
+         "name": "Nostettu UAS",
+         "floor_m": 30.0,
+         "max_m": 30.0
+        }
+       },
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 30.0,
+      "max_kg": 1.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 300.0,
+      "zones": [
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "floor_m": 30.0,
+        "ceiling_m": 120.0
+       }
+      ],
+      "edges": [
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 724.0540184658742,
+        "bearing": "S",
+        "inside": true,
+        "point": [
+         25.210000011489242,
+         62.295001439214865
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 1280.9410694456415,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         25.210000035955606,
+         62.29000323862495
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 25001.242702000007,
+        "bearing": "SE",
+        "inside": false,
+        "point": [
+         25.52,
+         62.13
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "a1_c0",
+      "label": "Avoin A1 · C0 / < 250 g",
+      "verdict": "voit",
+      "reasons": [
+       "Rajoittava UAS-vyöhyke Nostettu UAS – vain vyöhykkeen ehdoilla/luvalla – alaraja 30 m, max 30 m",
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "uas_raised_floor",
+        "params": {
+         "kind": "UAS_RESTRICTIVE",
+         "name": "Nostettu UAS",
+         "floor_m": 30.0,
+         "max_m": 30.0
+        }
+       },
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 30.0,
+      "max_kg": 0.25,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "floor_m": 30.0,
+        "ceiling_m": 120.0
+       }
+      ],
+      "edges": [
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 724.0540184658742,
+        "bearing": "S",
+        "inside": true,
+        "point": [
+         25.210000011489242,
+         62.295001439214865
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 1280.9410694456415,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         25.210000035955606,
+         62.29000323862495
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 25001.242702000007,
+        "bearing": "SE",
+        "inside": false,
+        "point": [
+         25.52,
+         62.13
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "a1_c1",
+      "label": "Avoin A1 · C1",
+      "verdict": "voit",
+      "reasons": [
+       "Rajoittava UAS-vyöhyke Nostettu UAS – vain vyöhykkeen ehdoilla/luvalla – alaraja 30 m, max 30 m",
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "uas_raised_floor",
+        "params": {
+         "kind": "UAS_RESTRICTIVE",
+         "name": "Nostettu UAS",
+         "floor_m": 30.0,
+         "max_m": 30.0
+        }
+       },
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 30.0,
+      "max_kg": 0.9,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "floor_m": 30.0,
+        "ceiling_m": 120.0
+       }
+      ],
+      "edges": [
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 724.0540184658742,
+        "bearing": "S",
+        "inside": true,
+        "point": [
+         25.210000011489242,
+         62.295001439214865
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 1280.9410694456415,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         25.210000035955606,
+         62.29000323862495
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 25001.242702000007,
+        "bearing": "SE",
+        "inside": false,
+        "point": [
+         25.52,
+         62.13
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "a2_c2",
+      "label": "Avoin A2 · C2",
+      "verdict": "voit",
+      "reasons": [
+       "Rajoittava UAS-vyöhyke Nostettu UAS – vain vyöhykkeen ehdoilla/luvalla – alaraja 30 m, max 30 m",
+       "Haja-asutusalue (asukastiheyden perusteella)",
+       "A2: vähintään 30 m sivullisiin ihmisiin (hidas tila 5 m)"
+      ],
+      "reason_codes": [
+       {
+        "code": "uas_raised_floor",
+        "params": {
+         "kind": "UAS_RESTRICTIVE",
+         "name": "Nostettu UAS",
+         "floor_m": 30.0,
+         "max_m": 30.0
+        }
+       },
+       {
+        "code": "sparse",
+        "params": {}
+       },
+       {
+        "code": "a2_note",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 30.0,
+      "max_kg": 4.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "floor_m": 30.0,
+        "ceiling_m": 120.0
+       }
+      ],
+      "edges": [
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 724.0540184658742,
+        "bearing": "S",
+        "inside": true,
+        "point": [
+         25.210000011489242,
+         62.295001439214865
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 1280.9410694456415,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         25.210000035955606,
+         62.29000323862495
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 25001.242702000007,
+        "bearing": "SE",
+        "inside": false,
+        "point": [
+         25.52,
+         62.13
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "a3_c3",
+      "label": "Avoin A3 · C3 / C4 / < 25 kg",
+      "verdict": "ei",
+      "reasons": [
+       "Asuinalue Reika – olet alueella, A3 vaatii 150 m etäisyyden",
+       "Rajoittava UAS-vyöhyke Nostettu UAS – vain vyöhykkeen ehdoilla/luvalla – alaraja 30 m, max 30 m",
+       "Haja-asutusalue (asukastiheyden perusteella)",
+       "A3: pidä 150 m etäisyys asuin-, liike-, teollisuus- ja virkistysalueisiin"
+      ],
+      "reason_codes": [
+       {
+        "code": "a3_landuse_inside",
+        "params": {
+         "land_kind": "residential",
+         "name": "Reika"
+        }
+       },
+       {
+        "code": "uas_raised_floor",
+        "params": {
+         "kind": "UAS_RESTRICTIVE",
+         "name": "Nostettu UAS",
+         "floor_m": 30.0,
+         "max_m": 30.0
+        }
+       },
+       {
+        "code": "sparse",
+        "params": {}
+       },
+       {
+        "code": "a3_note",
+        "params": {}
+       }
+      ],
+      "reason": "Asuinalue Reika – olet alueella, A3 vaatii 150 m etäisyyden",
+      "reason_code": {
+       "code": "a3_landuse_inside",
+       "params": {
+        "land_kind": "residential",
+        "name": "Reika"
+       }
+      },
+      "max_agl_m": 30.0,
+      "max_kg": 25.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "floor_m": 30.0,
+        "ceiling_m": 120.0
+       }
+      ],
+      "edges": [
+       {
+        "name": "Asuinalue Reika",
+        "kind": "LANDUSE",
+        "distance_m": 317.1,
+        "bearing": "S",
+        "inside": true,
+        "point": [
+         25.21,
+         62.298654
+        ],
+        "land_kind": "residential"
+       },
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 724.0540184658742,
+        "bearing": "S",
+        "inside": true,
+        "point": [
+         25.210000011489242,
+         62.295001439214865
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 1280.9410694456415,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         25.210000035955606,
+         62.29000323862495
+        ],
+        "land_kind": null
+       }
+      ]
+     }
+    ],
+    "announcements_near": [],
+    "traffic_near": [],
+    "traffic_available": false
+   }
+  },
+  {
+   "lat": 60.1725,
+   "lon": 24.935,
+   "categories": [
+    "fpv_1_5",
+    "fpv_5",
+    "wing_fpv_1_5",
+    "wing_fpv_5",
+    "rc_1_5",
+    "rc_10",
+    "free_1",
+    "line_3",
+    "rocket_1",
+    "a1_c0",
+    "a1_c1",
+    "a2_c2",
+    "a3_c3"
+   ],
+   "spotter": true,
+   "expect": {
+    "place": {
+     "density": {
+      "grid_id": "1kmN6672E0385",
+      "residents": 5200
+     },
+     "dense": true
+    },
+    "shared": {
+     "verdict": "voit",
+     "reasons": [
+      "Tiheästi asuttu (asukastiheyden perusteella)"
+     ],
+     "reason_codes": [
+      {
+       "code": "dense",
+       "params": {}
+      }
+     ],
+     "stale": []
+    },
+    "rows": [
+     {
+      "category": "fpv_1_5",
+      "label": "FPV / monikopteri ≤ 1,5 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Tiheästi asuttu (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "dense",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 1.5,
+      "observer_above_m": 50,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "Reikävyöhyke UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 554.9592607596695,
+        "bearing": "W",
+        "inside": false,
+        "point": [
+         24.925000017737823,
+         60.17250037730397
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Saksan suurlähetystö UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 3986.025729433986,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         24.8683333333333,
+         60.185833333333285
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR43 HÄSTÖ-BUSÖ",
+        "kind": "R",
+        "distance_m": 93861.72447328971,
+        "bearing": "W",
+        "inside": false,
+        "point": [
+         23.38028,
+         59.850000000000016
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "fpv_5",
+      "label": "FPV / monikopteri 1,5–5 kg",
+      "verdict": "ei",
+      "reasons": [
+       "Paino 5 kg ylittää sallitun 1,5 kg (tiheästi asuttu)",
+       "Tiheästi asuttu (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "weight_over",
+        "params": {
+         "mass_kg": 5,
+         "limit_kg": 1.5,
+         "dense": true
+        }
+       },
+       {
+        "code": "dense",
+        "params": {}
+       }
+      ],
+      "reason": "Paino 5 kg ylittää sallitun 1,5 kg (tiheästi asuttu)",
+      "reason_code": {
+       "code": "weight_over",
+       "params": {
+        "mass_kg": 5,
+        "limit_kg": 1.5,
+        "dense": true
+       }
+      },
+      "max_agl_m": 120.0,
+      "max_kg": 1.5,
+      "observer_above_m": 50,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "Reikävyöhyke UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 554.9592607596695,
+        "bearing": "W",
+        "inside": false,
+        "point": [
+         24.925000017737823,
+         60.17250037730397
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Saksan suurlähetystö UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 3986.025729433986,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         24.8683333333333,
+         60.185833333333285
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR43 HÄSTÖ-BUSÖ",
+        "kind": "R",
+        "distance_m": 93861.72447328971,
+        "bearing": "W",
+        "inside": false,
+        "point": [
+         23.38028,
+         59.850000000000016
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "wing_fpv_1_5",
+      "label": "Kiinteäsiipinen FPV ≤ 1,5 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Tiheästi asuttu (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "dense",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 1.5,
+      "observer_above_m": 50,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "Reikävyöhyke UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 554.9592607596695,
+        "bearing": "W",
+        "inside": false,
+        "point": [
+         24.925000017737823,
+         60.17250037730397
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Saksan suurlähetystö UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 3986.025729433986,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         24.8683333333333,
+         60.185833333333285
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR43 HÄSTÖ-BUSÖ",
+        "kind": "R",
+        "distance_m": 93861.72447328971,
+        "bearing": "W",
+        "inside": false,
+        "point": [
+         23.38028,
+         59.850000000000016
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "wing_fpv_5",
+      "label": "Kiinteäsiipinen FPV 1,5–5 kg",
+      "verdict": "ei",
+      "reasons": [
+       "Paino 5 kg ylittää sallitun 1,5 kg (tiheästi asuttu)",
+       "Tiheästi asuttu (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "weight_over",
+        "params": {
+         "mass_kg": 5,
+         "limit_kg": 1.5,
+         "dense": true
+        }
+       },
+       {
+        "code": "dense",
+        "params": {}
+       }
+      ],
+      "reason": "Paino 5 kg ylittää sallitun 1,5 kg (tiheästi asuttu)",
+      "reason_code": {
+       "code": "weight_over",
+       "params": {
+        "mass_kg": 5,
+        "limit_kg": 1.5,
+        "dense": true
+       }
+      },
+      "max_agl_m": 120.0,
+      "max_kg": 1.5,
+      "observer_above_m": 50,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "Reikävyöhyke UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 554.9592607596695,
+        "bearing": "W",
+        "inside": false,
+        "point": [
+         24.925000017737823,
+         60.17250037730397
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Saksan suurlähetystö UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 3986.025729433986,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         24.8683333333333,
+         60.185833333333285
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR43 HÄSTÖ-BUSÖ",
+        "kind": "R",
+        "distance_m": 93861.72447328971,
+        "bearing": "W",
+        "inside": false,
+        "point": [
+         23.38028,
+         59.850000000000016
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "rc_1_5",
+      "label": "RC-lennokki / helikopteri ≤ 1,5 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Tiheästi asuttu (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "dense",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 1.5,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 300.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "Reikävyöhyke UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 554.9592607596695,
+        "bearing": "W",
+        "inside": false,
+        "point": [
+         24.925000017737823,
+         60.17250037730397
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Saksan suurlähetystö UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 3986.025729433986,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         24.8683333333333,
+         60.185833333333285
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR43 HÄSTÖ-BUSÖ",
+        "kind": "R",
+        "distance_m": 93861.72447328971,
+        "bearing": "W",
+        "inside": false,
+        "point": [
+         23.38028,
+         59.850000000000016
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "rc_10",
+      "label": "RC-lennokki / helikopteri 1,5–10 kg",
+      "verdict": "ei",
+      "reasons": [
+       "Paino 10 kg ylittää sallitun 1,5 kg (tiheästi asuttu)",
+       "Tiheästi asuttu (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "weight_over",
+        "params": {
+         "mass_kg": 10,
+         "limit_kg": 1.5,
+         "dense": true
+        }
+       },
+       {
+        "code": "dense",
+        "params": {}
+       }
+      ],
+      "reason": "Paino 10 kg ylittää sallitun 1,5 kg (tiheästi asuttu)",
+      "reason_code": {
+       "code": "weight_over",
+       "params": {
+        "mass_kg": 10,
+        "limit_kg": 1.5,
+        "dense": true
+       }
+      },
+      "max_agl_m": 120.0,
+      "max_kg": 1.5,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 300.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "Reikävyöhyke UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 554.9592607596695,
+        "bearing": "W",
+        "inside": false,
+        "point": [
+         24.925000017737823,
+         60.17250037730397
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Saksan suurlähetystö UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 3986.025729433986,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         24.8683333333333,
+         60.185833333333285
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR43 HÄSTÖ-BUSÖ",
+        "kind": "R",
+        "distance_m": 93861.72447328971,
+        "bearing": "W",
+        "inside": false,
+        "point": [
+         23.38028,
+         59.850000000000016
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "free_1",
+      "label": "Vapaasti lentävä ≤ 1 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Tiheästi asuttu (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "dense",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 1.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 300.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "Reikävyöhyke UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 554.9592607596695,
+        "bearing": "W",
+        "inside": false,
+        "point": [
+         24.925000017737823,
+         60.17250037730397
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Saksan suurlähetystö UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 3986.025729433986,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         24.8683333333333,
+         60.185833333333285
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR43 HÄSTÖ-BUSÖ",
+        "kind": "R",
+        "distance_m": 93861.72447328971,
+        "bearing": "W",
+        "inside": false,
+        "point": [
+         23.38028,
+         59.850000000000016
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "line_3",
+      "label": "Siimaohjattava ≤ 3 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Tiheästi asuttu (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "dense",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": null,
+      "max_kg": 3.0,
+      "observer_above_m": null,
+      "line_m": 25,
+      "nominal_max_m": 25.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "Reikävyöhyke UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 554.9592607596695,
+        "bearing": "W",
+        "inside": false,
+        "point": [
+         24.925000017737823,
+         60.17250037730397
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Saksan suurlähetystö UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 3986.025729433986,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         24.8683333333333,
+         60.185833333333285
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR43 HÄSTÖ-BUSÖ",
+        "kind": "R",
+        "distance_m": 93861.72447328971,
+        "bearing": "W",
+        "inside": false,
+        "point": [
+         23.38028,
+         59.850000000000016
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "rocket_1",
+      "label": "Pienoisraketti ≤ 1 kg",
+      "verdict": "ei",
+      "reasons": [
+       "Ei sallittu tällä alueella (SIL16 · rocket)",
+       "Tiheästi asuttu (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "not_allowed",
+        "params": {
+         "rule_set": "sil16",
+         "aircraft": "rocket",
+         "subcategory": null,
+         "uas_class": null
+        }
+       },
+       {
+        "code": "dense",
+        "params": {}
+       }
+      ],
+      "reason": "Ei sallittu tällä alueella (SIL16 · rocket)",
+      "reason_code": {
+       "code": "not_allowed",
+       "params": {
+        "rule_set": "sil16",
+        "aircraft": "rocket",
+        "subcategory": null,
+        "uas_class": null
+       }
+      },
+      "max_agl_m": null,
+      "max_kg": null,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 300.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "Reikävyöhyke UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 554.9592607596695,
+        "bearing": "W",
+        "inside": false,
+        "point": [
+         24.925000017737823,
+         60.17250037730397
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Saksan suurlähetystö UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 3986.025729433986,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         24.8683333333333,
+         60.185833333333285
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR43 HÄSTÖ-BUSÖ",
+        "kind": "R",
+        "distance_m": 93861.72447328971,
+        "bearing": "W",
+        "inside": false,
+        "point": [
+         23.38028,
+         59.850000000000016
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "a1_c0",
+      "label": "Avoin A1 · C0 / < 250 g",
+      "verdict": "voit",
+      "reasons": [
+       "Tiheästi asuttu (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "dense",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 0.25,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "Reikävyöhyke UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 554.9592607596695,
+        "bearing": "W",
+        "inside": false,
+        "point": [
+         24.925000017737823,
+         60.17250037730397
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Saksan suurlähetystö UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 3986.025729433986,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         24.8683333333333,
+         60.185833333333285
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR43 HÄSTÖ-BUSÖ",
+        "kind": "R",
+        "distance_m": 93861.72447328971,
+        "bearing": "W",
+        "inside": false,
+        "point": [
+         23.38028,
+         59.850000000000016
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "a1_c1",
+      "label": "Avoin A1 · C1",
+      "verdict": "voit",
+      "reasons": [
+       "Tiheästi asuttu (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "dense",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 0.9,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "Reikävyöhyke UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 554.9592607596695,
+        "bearing": "W",
+        "inside": false,
+        "point": [
+         24.925000017737823,
+         60.17250037730397
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Saksan suurlähetystö UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 3986.025729433986,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         24.8683333333333,
+         60.185833333333285
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR43 HÄSTÖ-BUSÖ",
+        "kind": "R",
+        "distance_m": 93861.72447328971,
+        "bearing": "W",
+        "inside": false,
+        "point": [
+         23.38028,
+         59.850000000000016
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "a2_c2",
+      "label": "Avoin A2 · C2",
+      "verdict": "voit",
+      "reasons": [
+       "Tiheästi asuttu (asukastiheyden perusteella)",
+       "A2: vähintään 30 m sivullisiin ihmisiin (hidas tila 5 m)"
+      ],
+      "reason_codes": [
+       {
+        "code": "dense",
+        "params": {}
+       },
+       {
+        "code": "a2_note",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 4.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "Reikävyöhyke UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 554.9592607596695,
+        "bearing": "W",
+        "inside": false,
+        "point": [
+         24.925000017737823,
+         60.17250037730397
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Saksan suurlähetystö UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 3986.025729433986,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         24.8683333333333,
+         60.185833333333285
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR43 HÄSTÖ-BUSÖ",
+        "kind": "R",
+        "distance_m": 93861.72447328971,
+        "bearing": "W",
+        "inside": false,
+        "point": [
+         23.38028,
+         59.850000000000016
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "a3_c3",
+      "label": "Avoin A3 · C3 / C4 / < 25 kg",
+      "verdict": "ei",
+      "reasons": [
+       "A3 ei sallittu tiheästi asutulla alueella – vähintään 150 m asuin-, liike-, teollisuus- ja virkistysalueista",
+       "Tiheästi asuttu (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "a3_dense",
+        "params": {}
+       },
+       {
+        "code": "dense",
+        "params": {}
+       }
+      ],
+      "reason": "A3 ei sallittu tiheästi asutulla alueella – vähintään 150 m asuin-, liike-, teollisuus- ja virkistysalueista",
+      "reason_code": {
+       "code": "a3_dense",
+       "params": {}
+      },
+      "max_agl_m": null,
+      "max_kg": 25.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "Asuinalue Kamppi",
+        "kind": "LANDUSE",
+        "distance_m": 427.5,
+        "bearing": "W",
+        "inside": true,
+        "point": [
+         24.927297,
+         60.1725
+        ],
+        "land_kind": "residential"
+       },
+       {
+        "name": "Reikävyöhyke UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 554.9592607596695,
+        "bearing": "W",
+        "inside": false,
+        "point": [
+         24.925000017737823,
+         60.17250037730397
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Saksan suurlähetystö UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 3986.025729433986,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         24.8683333333333,
+         60.185833333333285
+        ],
+        "land_kind": null
+       }
+      ]
+     }
+    ],
+    "announcements_near": [],
+    "traffic_near": [],
+    "traffic_available": false
+   }
+  },
+  {
+   "lat": 63.5,
+   "lon": 28.0,
+   "categories": [
+    "fpv_1_5",
+    "fpv_5",
+    "wing_fpv_1_5",
+    "wing_fpv_5",
+    "rc_1_5",
+    "rc_10",
+    "free_1",
+    "line_3",
+    "rocket_1",
+    "a1_c0",
+    "a1_c1",
+    "a2_c2",
+    "a3_c3"
+   ],
+   "spotter": true,
+   "expect": {
+    "place": {
+     "density": {
+      "grid_id": "1kmN7041E0549",
+      "residents": 0
+     },
+     "dense": false
+    },
+    "shared": {
+     "verdict": "voit",
+     "reasons": [
+      "Haja-asutusalue (asukastiheyden perusteella)"
+     ],
+     "reason_codes": [
+      {
+       "code": "sparse",
+       "params": {}
+      }
+     ],
+     "stale": []
+    },
+    "rows": [
+     {
+      "category": "fpv_1_5",
+      "label": "FPV / monikopteri ≤ 1,5 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 5.0,
+      "observer_above_m": 50,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFTSAV36",
+        "kind": "TSA",
+        "distance_m": 57678.85750416293,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         27.46083,
+         63.95917
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 187637.3041440799,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.3,
+         62.35
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 192956.58843347494,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.23,
+         62.315000000000005
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "fpv_5",
+      "label": "FPV / monikopteri 1,5–5 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 5.0,
+      "observer_above_m": 50,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFTSAV36",
+        "kind": "TSA",
+        "distance_m": 57678.85750416293,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         27.46083,
+         63.95917
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 187637.3041440799,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.3,
+         62.35
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 192956.58843347494,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.23,
+         62.315000000000005
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "wing_fpv_1_5",
+      "label": "Kiinteäsiipinen FPV ≤ 1,5 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 5.0,
+      "observer_above_m": 50,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFTSAV36",
+        "kind": "TSA",
+        "distance_m": 57678.85750416293,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         27.46083,
+         63.95917
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 187637.3041440799,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.3,
+         62.35
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 192956.58843347494,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.23,
+         62.315000000000005
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "wing_fpv_5",
+      "label": "Kiinteäsiipinen FPV 1,5–5 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 5.0,
+      "observer_above_m": 50,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFTSAV36",
+        "kind": "TSA",
+        "distance_m": 57678.85750416293,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         27.46083,
+         63.95917
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 187637.3041440799,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.3,
+         62.35
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 192956.58843347494,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.23,
+         62.315000000000005
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "rc_1_5",
+      "label": "RC-lennokki / helikopteri ≤ 1,5 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 300.0,
+      "max_kg": 10.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 300.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFTSAV36",
+        "kind": "TSA",
+        "distance_m": 57678.85750416293,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         27.46083,
+         63.95917
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 187637.3041440799,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.3,
+         62.35
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 192956.58843347494,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.23,
+         62.315000000000005
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "rc_10",
+      "label": "RC-lennokki / helikopteri 1,5–10 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 300.0,
+      "max_kg": 10.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 300.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFTSAV36",
+        "kind": "TSA",
+        "distance_m": 57678.85750416293,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         27.46083,
+         63.95917
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 187637.3041440799,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.3,
+         62.35
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 192956.58843347494,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.23,
+         62.315000000000005
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "free_1",
+      "label": "Vapaasti lentävä ≤ 1 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 300.0,
+      "max_kg": 1.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 300.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFTSAV36",
+        "kind": "TSA",
+        "distance_m": 57678.85750416293,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         27.46083,
+         63.95917
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 187637.3041440799,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.3,
+         62.35
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 192956.58843347494,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.23,
+         62.315000000000005
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "line_3",
+      "label": "Siimaohjattava ≤ 3 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": null,
+      "max_kg": 3.0,
+      "observer_above_m": null,
+      "line_m": 25,
+      "nominal_max_m": 25.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFTSAV36",
+        "kind": "TSA",
+        "distance_m": 57678.85750416293,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         27.46083,
+         63.95917
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR950 TESTI",
+        "kind": "R",
+        "distance_m": 197191.13179701133,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.55,
+         62.13
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 199910.22271330102,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.52,
+         62.110000000000014
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "rocket_1",
+      "label": "Pienoisraketti ≤ 1 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 300.0,
+      "max_kg": 1.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 300.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFTSAV36",
+        "kind": "TSA",
+        "distance_m": 57678.85750416293,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         27.46083,
+         63.95917
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 187637.3041440799,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.3,
+         62.35
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 192956.58843347494,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.23,
+         62.315000000000005
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "a1_c0",
+      "label": "Avoin A1 · C0 / < 250 g",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 0.25,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFTSAV36",
+        "kind": "TSA",
+        "distance_m": 57678.85750416293,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         27.46083,
+         63.95917
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 187637.3041440799,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.3,
+         62.35
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 192956.58843347494,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.23,
+         62.315000000000005
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "a1_c1",
+      "label": "Avoin A1 · C1",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 0.9,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFTSAV36",
+        "kind": "TSA",
+        "distance_m": 57678.85750416293,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         27.46083,
+         63.95917
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 187637.3041440799,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.3,
+         62.35
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 192956.58843347494,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.23,
+         62.315000000000005
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "a2_c2",
+      "label": "Avoin A2 · C2",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)",
+       "A2: vähintään 30 m sivullisiin ihmisiin (hidas tila 5 m)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       },
+       {
+        "code": "a2_note",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 4.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFTSAV36",
+        "kind": "TSA",
+        "distance_m": 57678.85750416293,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         27.46083,
+         63.95917
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 187637.3041440799,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.3,
+         62.35
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 192956.58843347494,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.23,
+         62.315000000000005
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "a3_c3",
+      "label": "Avoin A3 · C3 / C4 / < 25 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)",
+       "A3: pidä 150 m etäisyys asuin-, liike-, teollisuus- ja virkistysalueisiin"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       },
+       {
+        "code": "a3_note",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 25.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFTSAV36",
+        "kind": "TSA",
+        "distance_m": 57678.85750416293,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         27.46083,
+         63.95917
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 187637.3041440799,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.3,
+         62.35
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 192956.58843347494,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.23,
+         62.315000000000005
+        ],
+        "land_kind": null
+       }
+      ]
+     }
+    ],
+    "announcements_near": [],
+    "traffic_near": [],
+    "traffic_available": false
+   }
+  },
+  {
+   "lat": 63.5,
+   "lon": 28.0,
+   "categories": [
+    "a1_c0",
+    "fpv_5"
+   ],
+   "spotter": false,
+   "expect": {
+    "place": {
+     "density": {
+      "grid_id": "1kmN7041E0549",
+      "residents": 0
+     },
+     "dense": false
+    },
+    "shared": {
+     "verdict": "voit",
+     "reasons": [
+      "Haja-asutusalue (asukastiheyden perusteella)"
+     ],
+     "reason_codes": [
+      {
+       "code": "sparse",
+       "params": {}
+      }
+     ],
+     "stale": []
+    },
+    "rows": [
+     {
+      "category": "fpv_5",
+      "label": "FPV / monikopteri 1,5–5 kg",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)",
+       "VLOS-poikkeus: FPV ilman tarkkailijaa enintään 50 m"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       },
+       {
+        "code": "vlos_exception_note",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 50.0,
+      "max_kg": 5.0,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 50.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFTSAV36",
+        "kind": "TSA",
+        "distance_m": 57678.85750416293,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         27.46083,
+         63.95917
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 187637.3041440799,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.3,
+         62.35
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 192956.58843347494,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.23,
+         62.315000000000005
+        ],
+        "land_kind": null
+       }
+      ]
+     },
+     {
+      "category": "a1_c0",
+      "label": "Avoin A1 · C0 / < 250 g",
+      "verdict": "voit",
+      "reasons": [
+       "Haja-asutusalue (asukastiheyden perusteella)"
+      ],
+      "reason_codes": [
+       {
+        "code": "sparse",
+        "params": {}
+       }
+      ],
+      "reason": null,
+      "reason_code": null,
+      "max_agl_m": 120.0,
+      "max_kg": 0.25,
+      "observer_above_m": null,
+      "line_m": null,
+      "nominal_max_m": 120.0,
+      "zones": [],
+      "edges": [
+       {
+        "name": "EFTSAV36",
+        "kind": "TSA",
+        "distance_m": 57678.85750416293,
+        "bearing": "NW",
+        "inside": false,
+        "point": [
+         27.46083,
+         63.95917
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSA9 TESTI",
+        "kind": "TSA",
+        "distance_m": 187637.3041440799,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.3,
+         62.35
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 192956.58843347494,
+        "bearing": "SW",
+        "inside": false,
+        "point": [
+         25.23,
+         62.315000000000005
+        ],
+        "land_kind": null
+       }
+      ]
+     }
+    ],
+    "announcements_near": [],
+    "traffic_near": [],
+    "traffic_available": false
+   }
+  }
+ ]
+}

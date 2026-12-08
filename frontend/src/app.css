@@ -1,0 +1,11 @@
+html { --disclaimer-h: 24px; }
+html, body, #app { margin: 0; height: 100%; background: #0b0f14; color: #e8ecf1; font-family: ui-sans-serif, system-ui, sans-serif; }
+#app { position: relative; overflow: hidden; height: 100dvh; }
+.glass {
+  background: rgba(18, 22, 28, 0.78);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+button { touch-action: manipulation; }
+/* keep MapLibre attribution clear of the disclaimer footer */
+.maplibregl-ctrl-bottom-right, .maplibregl-ctrl-bottom-left { bottom: calc(var(--disclaimer-h) + env(safe-area-inset-bottom)); }

@@ -1,0 +1,132 @@
+<script lang="ts">
+  import { onMount } from 'svelte'
+  import MapView from './components/MapView.svelte'
+  import CategoryPanel from './components/CategoryPanel.svelte'
+  import CategorySheet from './components/CategorySheet.svelte'
+  import AltitudeBar from './components/AltitudeBar.svelte'
+  import DetailsSheet from './components/DetailsSheet.svelte'
+  import AnnouncementPopup from './components/AnnouncementPopup.svelte'
+  import LayerMenu from './components/LayerMenu.svelte'
+  import Disclaimer from './components/Disclaimer.svelte'
+  import AboutSheet from './components/AboutSheet.svelte'
+  import { AppState, detailsStatus, rowColor } from './lib/state.svelte'
+  import { barHeight } from './lib/altitude'
+  import { disposeAppChecker } from './lib/local/app'
+  import { T } from './lib/i18n'
+  import { loadLayerSettings, saveLayerSettings, type LayerSettings } from './lib/layerSettings'
+
+  const app = new AppState()
+  let map = $state<ReturnType<typeof MapView>>()
+  let sheet = $state<'details' | 'layers' | 'categories' | 'about' | null>(null)
+  let layers = $state<LayerSettings>(loadLayerSettings())
+  function changeLayers(s: LayerSettings) {
+    layers = s
+    saveLayerSettings(s)
+  }
+  let announcement = $state<Record<string, unknown> | null>(null)
+
+  // The altitude bar and the map floor follow the selected row.
+  const row = $derived(app.selectedRow)
+  const multi = $derived(app.view.result)
+  const profileMax = $derived(row?.nominal_max_m ?? 120)
+
+  // The altitude bar shrinks so its top (✈︎, max marker) stays below the category panel; no room → hidden.
+  let panelBottom = $state(0)
+  let innerHeight = $state(0)
+  let gauge = $state<HTMLElement>()
+  const barH = $derived.by(() => {
+    void innerHeight // re-measure on viewport changes
+    return gauge ? barHeight(gauge.getBoundingClientRect().bottom, panelBottom, innerHeight) : null
+  })
+
+  onMount(() => {
+    app.start()
+    return () => {
+      app.stop()
+      disposeAppChecker()
+    }
+  })
+
+  function locate() {
+    app.locate()
+    map?.recenter()
+  }
+</script>
+
+<svelte:window bind:innerHeight />
+
+<MapView
+  bind:this={map}
+  position={app.gps}
+  checkPoint={app.mode === 'point' ? app.point : null}
+  aircraft={app.aircraft}
+  settings={layers}
+  {profileMax}
+  edgeOrigin={app.mode === 'point' ? app.point : app.gps}
+  edges={row?.edges ?? []}
+  showLanduse={row?.category === 'a3_c3'}
+  onTap={(lat, lon) => app.tapPoint(lat, lon)}
+  onAnnouncementClick={(p) => { sheet = null; announcement = p }}
+/>
+<CategoryPanel
+  view={app.view}
+  mode={app.mode}
+  spotter={app.spotter}
+  categories={app.categories}
+  bind:bottom={panelBottom}
+  selectedId={row?.category ?? null}
+  onSelect={(id) => app.select(id)}
+  onToggleSpotter={() => app.toggleSpotter()}
+  onOpenDetails={() => (sheet = 'details')}
+  onOpenCategories={() => (sheet = 'categories')}
+/>
+<AltitudeBar
+  maxAgl={row?.max_agl_m ?? null}
+  traffic={!!multi?.traffic_near.length}
+  color={row ? rowColor(row, app.view) : app.status.color}
+  greyed={!!app.status.offline}
+  zones={row?.zones ?? []}
+  {profileMax}
+  height={barH}
+  bind:gauge
+/>
+<button class="layers glass" type="button" aria-label={$T('app.layers')} onclick={() => (sheet = 'layers')}>
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor"
+    stroke-width="1.8" stroke-linejoin="round">
+    <path d="M12 3 3 8l9 5 9-5z" /><path d="m3 12 9 5 9-5" /><path d="m3 16 9 5 9-5" />
+  </svg>
+</button>
+<button class="locate glass" type="button" aria-label={$T('app.locate')}
+  class:active={app.mode === 'gps'} onclick={locate}>◎</button>
+
+{#if sheet === 'details'}
+  <DetailsSheet result={multi} {row} status={detailsStatus(row, app.view)} onClose={() => (sheet = null)} />
+{:else if sheet === 'categories'}
+  <CategorySheet selected={app.categories} onChange={(ids) => app.setCategories(ids)} onClose={() => (sheet = null)} />
+{:else if sheet === 'layers'}
+  <LayerMenu settings={layers} onChange={changeLayers} onClose={() => (sheet = null)} onAbout={() => (sheet = 'about')} />
+{:else if sheet === 'about'}
+  <AboutSheet onClose={() => (sheet = null)} />
+{/if}
+{#if announcement}
+  <AnnouncementPopup {announcement} onClose={() => (announcement = null)} />
+{/if}
+<Disclaimer />
+
+<style>
+  .locate {
+    position: absolute; z-index: 5;
+    right: calc(10px + env(safe-area-inset-right));
+    bottom: calc(52px + env(safe-area-inset-bottom));
+    width: 52px; height: 52px; border-radius: 14px; font-size: 22px;
+    color: #9aa4b2; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .layers {
+    position: absolute; z-index: 5;
+    right: calc(70px + env(safe-area-inset-right)); /* beside the locate button: the altitude bar sits above it */
+    bottom: calc(52px + env(safe-area-inset-bottom));
+    width: 52px; height: 52px; border-radius: 14px; color: #9aa4b2; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .locate.active { color: #60a5fa; }
+</style>

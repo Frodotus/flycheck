@@ -1,0 +1,243 @@
+<script lang="ts">
+  import { Map as GlMap, Marker as GlMarker, AttributionControl, setWorkerUrl } from 'maplibre-gl'
+  import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
+  import type { Map as MlMap, Marker } from 'maplibre-gl'
+  import 'maplibre-gl/dist/maplibre-gl.css'
+  import { onMount } from 'svelte'
+  import { lang } from '../lib/i18n'
+  import { getLayer, onDataChange } from '../lib/local/app'
+  import type { Aircraft, Edge, LayerName } from '../lib/types'
+  import {
+    MAP_STYLE, PLANE_IMAGE, SOURCES, allLayers,
+    announcementCollection, edgeCollection, flattenFloor, flattenTemporary, layersToFetch, sourceSpecs,
+    collapseAttribution,
+  } from '../lib/layers'
+  import { layerFilters, layerVisibility } from '../lib/layerFilter'
+  import { DEFAULT_LAYER_SETTINGS, type LayerSettings } from '../lib/layerSettings'
+
+  type Bbox = [number, number, number, number]
+  type LatLon = { lat: number; lon: number }
+  let {
+    position = null, checkPoint = null, aircraft = [], settings = DEFAULT_LAYER_SETTINGS, profileMax = null, edgeOrigin = null, edges = [], showLanduse = false, onTap, onBoundsChange, onAnnouncementClick,
+  }: {
+    position?: LatLon | null
+    checkPoint?: LatLon | null
+    aircraft?: Aircraft[]
+    settings?: LayerSettings
+    /** Profile max altitude (m AGL); null = unknown, no floor hiding. */
+    profileMax?: number | null
+    /** Checked point (gps or tapped) the edge lines start from. */
+    edgeOrigin?: LatLon | null
+    edges?: Edge[]
+    /** Draw (and fetch) the A3 150 m areas: an A3 category is selected. */
+    showLanduse?: boolean
+    onTap: (lat: number, lon: number) => void
+    onBoundsChange?: (bbox: Bbox, zoom: number) => void
+    onAnnouncementClick?: (props: Record<string, unknown>) => void
+  } = $props()
+
+  let el: HTMLDivElement
+  let map: MlMap | undefined
+  let ready = $state(false)
+  let meMarker: Marker | undefined
+  let checkMarker: Marker | undefined
+  let timer: ReturnType<typeof setTimeout> | undefined
+  let centred = false
+
+  const EMPTY = { type: 'FeatureCollection' as const, features: [] }
+
+  function planeImage() {
+    const s = 32
+    const c = document.createElement('canvas')
+    c.width = c.height = s
+    const g = c.getContext('2d')
+    if (!g) return null
+    g.fillStyle = '#e8ecf1'; g.strokeStyle = '#000'; g.lineWidth = 1.5
+    g.beginPath() // simple plane silhouette pointing north
+    g.moveTo(16, 2); g.lineTo(19, 13); g.lineTo(30, 20); g.lineTo(30, 23); g.lineTo(19, 20)
+    g.lineTo(18, 28); g.lineTo(22, 30); g.lineTo(22, 31); g.lineTo(10, 31); g.lineTo(10, 30)
+    g.lineTo(14, 28); g.lineTo(13, 20); g.lineTo(2, 23); g.lineTo(2, 20); g.lineTo(13, 13)
+    g.closePath(); g.fill(); g.stroke()
+    return g.getImageData(0, 0, s, s)
+  }
+
+  function dot(cls: string) {
+    const d = document.createElement('div')
+    d.className = cls
+    return d
+  }
+
+  function setupLayers(m: MlMap) {
+    for (const [id, spec] of Object.entries(sourceSpecs())) m.addSource(id, spec)
+    const img = planeImage()
+    if (img && !m.hasImage(PLANE_IMAGE)) m.addImage(PLANE_IMAGE, img)
+    for (const l of allLayers()) m.addLayer(l)
+    ready = true
+  }
+
+  function setData(id: string, data: unknown) {
+    const src = map?.getSource(id) as { setData?: (d: unknown) => void } | undefined
+    src?.setData?.(data)
+  }
+
+  function currentBbox(m: MlMap): Bbox {
+    const b = m.getBounds()
+    return [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]
+  }
+
+  /** Layers whose last fetch failed (not drawable then): fetched again on any data notification. */
+  const failed = new Set<LayerName>()
+  /** Per-layer request numbers: a newer fetch of a layer supersedes an older one. */
+  const layerSeq = new Map<LayerName, number>()
+  /** Layers drawn from the Flyk feeds (airspace: TSA reservation status). */
+  const FEED_LAYERS: LayerName[] = ['temporary', 'announcements', 'airspace']
+
+  async function reload(m: MlMap, only: Set<LayerName> | null = null) {
+    const bbox = currentBbox(m), zoom = m.getZoom()
+    if (!only) onBoundsChange?.(bbox, zoom)
+    let names: LayerName[] = layersToFetch(bbox, zoom, { landuse: settings.landuse && (showLanduse || settings.showAll) })
+    if (!only) {
+      // zoomed out / too wide / not shown: drop stale data of the capped layers
+      for (const id of ['density', 'obstacles', 'powerlines', 'landuse'] as const) {
+        if (!names.includes(id)) setData(id, EMPTY)
+      }
+    } else {
+      names = names.filter((n) => only.has(n))
+    }
+    await Promise.all(names.map(async (n) => {
+      const mine = (layerSeq.get(n) ?? 0) + 1
+      layerSeq.set(n, mine)
+      try {
+        const fc = await getLayer(n, bbox)
+        if (mine !== layerSeq.get(n)) return // superseded by a newer move / notification
+        failed.delete(n)
+        setData(n, n === 'announcements' ? announcementCollection(fc)
+          : n === 'airspace' || n === 'uas' ? flattenFloor(fc)
+          : n === 'temporary' ? flattenTemporary(fc) : fc)
+      } catch {
+        // not drawable now (data not loaded, bbox too wide): silent, the layer stays as is
+        if (mine === layerSeq.get(n)) failed.add(n)
+      }
+    }))
+  }
+
+  /** null = every layer (a move, new static data); else only these (a feed change). */
+  let pending: Set<LayerName> | null | undefined
+  function scheduleReload(only: LayerName[] | null = null) {
+    clearTimeout(timer)
+    pending = only === null || pending === null ? null : new Set([...(pending ?? []), ...only])
+    timer = setTimeout(() => {
+      const what = pending
+      pending = undefined
+      if (map) void reload(map, what ?? null)
+    }, 400)
+  }
+
+  onMount(() => {
+    // MapLibre 6 builds its worker file name at runtime, so Vite never emits it; point at it explicitly.
+    setWorkerUrl(workerUrl)
+    const m = new GlMap({
+      container: el, style: MAP_STYLE,
+      center: [position?.lon ?? 25.0, position?.lat ?? 60.2], zoom: 12,
+      attributionControl: false,
+    })
+    map = m
+    centred = !!position
+    m.addControl(new AttributionControl({ compact: true }))
+    m.on('load', () => { setupLayers(m); scheduleReload(); collapseAttribution(m.getContainer()) })
+    let attribClosed = false // only the first time: later the user may open it with ⓘ
+    m.on('idle', () => { if (!attribClosed) { attribClosed = true; collapseAttribution(m.getContainer()) } })
+    m.on('moveend', () => scheduleReload())
+    m.on('click', (e: { lngLat: { lat: number; lng: number }; point: unknown }) => {
+      const hit = m.getLayer('announcements-point')
+        ? m.queryRenderedFeatures(e.point as never, { layers: ['announcements-point'] })
+        : []
+      if (hit.length && onAnnouncementClick) {
+        onAnnouncementClick((hit[0].properties ?? {}) as Record<string, unknown>)
+        return
+      }
+      onTap(e.lngLat.lat, e.lngLat.lng)
+    })
+    // layers that could not be drawn for want of data (slow first open, new version) are fetched
+    // again as soon as the data is in, not only on the next pan; a feed change re-draws the feed
+    // layers (a map left alone still shows the current temporary areas and announcements)
+    const offData = onDataChange((what) => {
+      if (!ready) return
+      scheduleReload(what === 'feeds' ? [...FEED_LAYERS, ...failed] : null)
+    })
+    return () => { offData(); clearTimeout(timer); meMarker?.remove(); checkMarker?.remove(); m.remove(); map = undefined }
+  })
+
+  $effect(() => {
+    // centre once on the first GPS fix arriving after mount; later moves don't recentre
+    if (map && position && !centred) {
+      centred = true
+      map.easeTo({ center: [position.lon, position.lat] })
+    }
+  })
+
+  $effect(() => {
+    if (!map) return
+    meMarker?.remove(); meMarker = undefined
+    if (position) meMarker = new GlMarker({ element: dot('me-dot') })
+      .setLngLat([position.lon, position.lat]).addTo(map)
+  })
+
+  $effect(() => {
+    if (!map) return
+    checkMarker?.remove(); checkMarker = undefined
+    if (checkPoint) checkMarker = new GlMarker({ element: dot('check-pin') })
+      .setLngLat([checkPoint.lon, checkPoint.lat]).addTo(map)
+  })
+
+  // selecting / leaving an A3 category: fetch (or drop) the areas for the current view
+  let lastLanduse = false
+  $effect(() => {
+    const on = showLanduse
+    if (on !== lastLanduse && ready && map) { lastLanduse = on; scheduleReload() }
+  })
+
+  // filters/visibility follow settings and profile max without re-creating the map
+  $effect(() => {
+    if (!ready || !map) return
+    const m = map
+    for (const [id, f] of Object.entries(layerFilters(settings, profileMax))) m.setFilter(id, f as never)
+    for (const [id, on] of Object.entries(layerVisibility(settings, showLanduse))) {
+      m.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none')
+    }
+  })
+
+  $effect(() => {
+    if (!ready) return
+    setData(SOURCES.traffic, {
+      type: 'FeatureCollection',
+      features: aircraft.map((a) => ({
+        type: 'Feature', geometry: { type: 'Point', coordinates: [a.lon, a.lat] }, properties: { ...a },
+      })),
+    })
+  })
+
+  $effect(() => {
+    if (!ready) return
+    setData(SOURCES.edges, edgeCollection(edgeOrigin, edges, $lang))
+  })
+
+  /** Re-centre on own position (locate button). */
+  export function recenter() {
+    if (map && position) map.easeTo({ center: [position.lon, position.lat] })
+  }
+</script>
+
+<div class="map" bind:this={el}></div>
+
+<style>
+  .map { position: absolute; inset: 0; }
+  :global(.me-dot) {
+    width: 16px; height: 16px; border-radius: 50%; background: #3b82f6;
+    border: 3px solid #fff; box-shadow: 0 0 0 8px rgba(59, 130, 246, 0.25);
+  }
+  :global(.check-pin) {
+    width: 18px; height: 18px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+    background: #f97316; border: 2px solid #fff; box-shadow: 0 1px 4px #000;
+  }
+</style>

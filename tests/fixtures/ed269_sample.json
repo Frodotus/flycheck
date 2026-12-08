@@ -1,0 +1,213 @@
+{
+  "title": "sample (3 zones) from Finnish UASZoneVersion 2026-12-7",
+  "description": "",
+  "features": [
+    {
+      "identifier": "EFETUASA",
+      "country": "FIN",
+      "name": "UAS-ilmatilavyöhyke A Enontekiö",
+      "type": "COMMON",
+      "restriction": "REQ_AUTHORISATION",
+      "reason": [
+        "AIR_TRAFFIC"
+      ],
+      "applicability": [
+        {
+          "permanent": "YES",
+          "startDateTime": "2020-12-31T00:00:00.00Z",
+          "endDateTime": "2027-04-17T21:00:00.00Z",
+          "schedule": [
+            {
+              "day": [
+                "ANY"
+              ],
+              "startTime": "00:00:00Z",
+              "endTime": "23:59:59Z"
+            }
+          ]
+        }
+      ],
+      "zoneAuthority": [
+        {
+          "name": "Traficom"
+        }
+      ],
+      "extendedProperties": {
+        "exceptionPermit": "https://droneinfo.fi/fi/uas-ilmatilavyohykkeet"
+      },
+      "geometry": [
+        {
+          "upperLimit": 50,
+          "uomDimensions": "M",
+          "upperVerticalReference": "AGL",
+          "lowerVerticalReference": "AGL",
+          "horizontalProjection": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  23.4319444444444,
+                  68.3825
+                ],
+                [
+                  23.4719444444444,
+                  68.3722222222222
+                ],
+                [
+                  23.4166666666667,
+                  68.3427777777778
+                ],
+                [
+                  23.3766666666667,
+                  68.3527777777778
+                ],
+                [
+                  23.4319444444444,
+                  68.3825
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "identifier": "FIN400",
+      "country": "FIN",
+      "name": "Saksan suurlähetystö UAS",
+      "type": "COMMON",
+      "restriction": "PROHIBITED",
+      "reason": [
+        "SENSITIVE"
+      ],
+      "applicability": [
+        {
+          "permanent": "YES",
+          "startDateTime": "2023-04-20T00:00:00.00Z",
+          "endDateTime": "2027-04-17T21:00:00.00Z",
+          "schedule": [
+            {
+              "day": [
+                "ANY"
+              ],
+              "startTime": "00:00:00Z",
+              "endTime": "23:59:59Z"
+            }
+          ]
+        }
+      ],
+      "zoneAuthority": [
+        {
+          "name": "Traficom"
+        }
+      ],
+      "extendedProperties": {
+        "exceptionPermit": "UAS-toiminta kielletty"
+      },
+      "geometry": [
+        {
+          "upperLimit": 150,
+          "uomDimensions": "M",
+          "upperVerticalReference": "AGL",
+          "lowerVerticalReference": "AGL",
+          "horizontalProjection": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  24.8661111111111,
+                  60.1858333333333
+                ],
+                [
+                  24.8666666666667,
+                  60.1866666666667
+                ],
+                [
+                  24.8683333333333,
+                  60.1858333333333
+                ],
+                [
+                  24.8669444444444,
+                  60.185
+                ],
+                [
+                  24.8661111111111,
+                  60.1858333333333
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "identifier": "FIN345",
+      "country": "FIN",
+      "name": "Sodankylä UAS",
+      "type": "COMMON",
+      "restriction": "NO_RESTRICTION",
+      "reason": [
+        "SENSITIVE"
+      ],
+      "applicability": [
+        {
+          "permanent": "YES",
+          "startDateTime": "2022-04-21T00:00:00.00Z",
+          "endDateTime": "2027-04-21T00:00:00.00Z",
+          "schedule": [
+            {
+              "day": [
+                "ANY"
+              ],
+              "startTime": "00:00:00Z",
+              "endTime": "23:59:59Z"
+            }
+          ]
+        }
+      ],
+      "zoneAuthority": [
+        {
+          "name": "Traficom"
+        }
+      ],
+      "extendedProperties": {
+        "exceptionPermit": "Vapautukset koskevat ainoastaan Ilmatieteen laitoksen lentotoimintaa, joka tapahtuu Ilmatieteen laitoksen antamien ohjeiden ja lentomenetelmien mukaisesti"
+      },
+      "geometry": [
+        {
+          "upperLimit": 2300,
+          "uomDimensions": "FT",
+          "upperVerticalReference": "AMSL",
+          "lowerVerticalReference": "AMSL",
+          "horizontalProjection": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  26.625,
+                  67.36888888888888
+                ],
+                [
+                  26.668055555555558,
+                  67.37138888888889
+                ],
+                [
+                  26.67138888888889,
+                  67.36305555555555
+                ],
+                [
+                  26.628333333333334,
+                  67.36055555555555
+                ],
+                [
+                  26.625,
+                  67.36888888888888
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

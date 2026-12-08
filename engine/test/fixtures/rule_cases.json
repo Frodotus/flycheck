@@ -1,0 +1,1092 @@
+[
+  {
+    "id": "fpv_1_5",
+    "label": "FPV / monikopteri ≤ 1,5 kg",
+    "profile": {
+      "rule_set": "sil16",
+      "aircraft": "multirotor_fpv",
+      "subcategory": null,
+      "uas_class": null,
+      "vlos_exception": false,
+      "mass_kg": 1.5
+    },
+    "variants": [
+      {
+        "spotter": true,
+        "profile": {
+          "rule_set": "sil16",
+          "aircraft": "multirotor_fpv",
+          "subcategory": null,
+          "uas_class": null,
+          "vlos_exception": false,
+          "mass_kg": 1.5
+        },
+        "nominal_max_m": 120.0,
+        "limits": {
+          "dense": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 1.5,
+            "observer_above_m": 50,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          },
+          "sparse": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 5.0,
+            "observer_above_m": 50,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          }
+        }
+      },
+      {
+        "spotter": false,
+        "profile": {
+          "rule_set": "sil16",
+          "aircraft": "multirotor_fpv",
+          "subcategory": null,
+          "uas_class": null,
+          "vlos_exception": true,
+          "mass_kg": 1.5
+        },
+        "nominal_max_m": 50.0,
+        "limits": {
+          "dense": {
+            "allowed": true,
+            "max_agl_m": 50,
+            "max_kg": 1.5,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [
+              {
+                "code": "vlos_exception_note",
+                "params": {}
+              }
+            ],
+            "not_allowed_reason": null
+          },
+          "sparse": {
+            "allowed": true,
+            "max_agl_m": 50,
+            "max_kg": 5.0,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [
+              {
+                "code": "vlos_exception_note",
+                "params": {}
+              }
+            ],
+            "not_allowed_reason": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "fpv_5",
+    "label": "FPV / monikopteri 1,5–5 kg",
+    "profile": {
+      "rule_set": "sil16",
+      "aircraft": "multirotor_fpv",
+      "subcategory": null,
+      "uas_class": null,
+      "vlos_exception": false,
+      "mass_kg": 5
+    },
+    "variants": [
+      {
+        "spotter": true,
+        "profile": {
+          "rule_set": "sil16",
+          "aircraft": "multirotor_fpv",
+          "subcategory": null,
+          "uas_class": null,
+          "vlos_exception": false,
+          "mass_kg": 5
+        },
+        "nominal_max_m": 120.0,
+        "limits": {
+          "dense": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 1.5,
+            "observer_above_m": 50,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          },
+          "sparse": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 5.0,
+            "observer_above_m": 50,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          }
+        }
+      },
+      {
+        "spotter": false,
+        "profile": {
+          "rule_set": "sil16",
+          "aircraft": "multirotor_fpv",
+          "subcategory": null,
+          "uas_class": null,
+          "vlos_exception": true,
+          "mass_kg": 5
+        },
+        "nominal_max_m": 50.0,
+        "limits": {
+          "dense": {
+            "allowed": true,
+            "max_agl_m": 50,
+            "max_kg": 1.5,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [
+              {
+                "code": "vlos_exception_note",
+                "params": {}
+              }
+            ],
+            "not_allowed_reason": null
+          },
+          "sparse": {
+            "allowed": true,
+            "max_agl_m": 50,
+            "max_kg": 5.0,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [
+              {
+                "code": "vlos_exception_note",
+                "params": {}
+              }
+            ],
+            "not_allowed_reason": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "wing_fpv_1_5",
+    "label": "Kiinteäsiipinen FPV ≤ 1,5 kg",
+    "profile": {
+      "rule_set": "sil16",
+      "aircraft": "fixed_wing_fpv",
+      "subcategory": null,
+      "uas_class": null,
+      "vlos_exception": false,
+      "mass_kg": 1.5
+    },
+    "variants": [
+      {
+        "spotter": true,
+        "profile": {
+          "rule_set": "sil16",
+          "aircraft": "fixed_wing_fpv",
+          "subcategory": null,
+          "uas_class": null,
+          "vlos_exception": false,
+          "mass_kg": 1.5
+        },
+        "nominal_max_m": 120.0,
+        "limits": {
+          "dense": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 1.5,
+            "observer_above_m": 50,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          },
+          "sparse": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 5.0,
+            "observer_above_m": 50,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          }
+        }
+      },
+      {
+        "spotter": false,
+        "profile": {
+          "rule_set": "sil16",
+          "aircraft": "fixed_wing_fpv",
+          "subcategory": null,
+          "uas_class": null,
+          "vlos_exception": true,
+          "mass_kg": 1.5
+        },
+        "nominal_max_m": 50.0,
+        "limits": {
+          "dense": {
+            "allowed": true,
+            "max_agl_m": 50,
+            "max_kg": 1.5,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [
+              {
+                "code": "vlos_exception_note",
+                "params": {}
+              }
+            ],
+            "not_allowed_reason": null
+          },
+          "sparse": {
+            "allowed": true,
+            "max_agl_m": 50,
+            "max_kg": 5.0,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [
+              {
+                "code": "vlos_exception_note",
+                "params": {}
+              }
+            ],
+            "not_allowed_reason": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "wing_fpv_5",
+    "label": "Kiinteäsiipinen FPV 1,5–5 kg",
+    "profile": {
+      "rule_set": "sil16",
+      "aircraft": "fixed_wing_fpv",
+      "subcategory": null,
+      "uas_class": null,
+      "vlos_exception": false,
+      "mass_kg": 5
+    },
+    "variants": [
+      {
+        "spotter": true,
+        "profile": {
+          "rule_set": "sil16",
+          "aircraft": "fixed_wing_fpv",
+          "subcategory": null,
+          "uas_class": null,
+          "vlos_exception": false,
+          "mass_kg": 5
+        },
+        "nominal_max_m": 120.0,
+        "limits": {
+          "dense": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 1.5,
+            "observer_above_m": 50,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          },
+          "sparse": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 5.0,
+            "observer_above_m": 50,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          }
+        }
+      },
+      {
+        "spotter": false,
+        "profile": {
+          "rule_set": "sil16",
+          "aircraft": "fixed_wing_fpv",
+          "subcategory": null,
+          "uas_class": null,
+          "vlos_exception": true,
+          "mass_kg": 5
+        },
+        "nominal_max_m": 50.0,
+        "limits": {
+          "dense": {
+            "allowed": true,
+            "max_agl_m": 50,
+            "max_kg": 1.5,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [
+              {
+                "code": "vlos_exception_note",
+                "params": {}
+              }
+            ],
+            "not_allowed_reason": null
+          },
+          "sparse": {
+            "allowed": true,
+            "max_agl_m": 50,
+            "max_kg": 5.0,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [
+              {
+                "code": "vlos_exception_note",
+                "params": {}
+              }
+            ],
+            "not_allowed_reason": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "rc_1_5",
+    "label": "RC-lennokki / helikopteri ≤ 1,5 kg",
+    "profile": {
+      "rule_set": "sil16",
+      "aircraft": "rc",
+      "subcategory": null,
+      "uas_class": null,
+      "vlos_exception": false,
+      "mass_kg": 1.5
+    },
+    "variants": [
+      {
+        "spotter": true,
+        "profile": {
+          "rule_set": "sil16",
+          "aircraft": "rc",
+          "subcategory": null,
+          "uas_class": null,
+          "vlos_exception": false,
+          "mass_kg": 1.5
+        },
+        "nominal_max_m": 300.0,
+        "limits": {
+          "dense": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 1.5,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          },
+          "sparse": {
+            "allowed": true,
+            "max_agl_m": 300,
+            "max_kg": 10.0,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          }
+        }
+      },
+      {
+        "spotter": false,
+        "profile": {
+          "rule_set": "sil16",
+          "aircraft": "rc",
+          "subcategory": null,
+          "uas_class": null,
+          "vlos_exception": false,
+          "mass_kg": 1.5
+        },
+        "nominal_max_m": 300.0,
+        "limits": {
+          "dense": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 1.5,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          },
+          "sparse": {
+            "allowed": true,
+            "max_agl_m": 300,
+            "max_kg": 10.0,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "rc_10",
+    "label": "RC-lennokki / helikopteri 1,5–10 kg",
+    "profile": {
+      "rule_set": "sil16",
+      "aircraft": "rc",
+      "subcategory": null,
+      "uas_class": null,
+      "vlos_exception": false,
+      "mass_kg": 10
+    },
+    "variants": [
+      {
+        "spotter": true,
+        "profile": {
+          "rule_set": "sil16",
+          "aircraft": "rc",
+          "subcategory": null,
+          "uas_class": null,
+          "vlos_exception": false,
+          "mass_kg": 10
+        },
+        "nominal_max_m": 300.0,
+        "limits": {
+          "dense": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 1.5,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          },
+          "sparse": {
+            "allowed": true,
+            "max_agl_m": 300,
+            "max_kg": 10.0,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          }
+        }
+      },
+      {
+        "spotter": false,
+        "profile": {
+          "rule_set": "sil16",
+          "aircraft": "rc",
+          "subcategory": null,
+          "uas_class": null,
+          "vlos_exception": false,
+          "mass_kg": 10
+        },
+        "nominal_max_m": 300.0,
+        "limits": {
+          "dense": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 1.5,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          },
+          "sparse": {
+            "allowed": true,
+            "max_agl_m": 300,
+            "max_kg": 10.0,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "free_1",
+    "label": "Vapaasti lentävä ≤ 1 kg",
+    "profile": {
+      "rule_set": "sil16",
+      "aircraft": "free_flight",
+      "subcategory": null,
+      "uas_class": null,
+      "vlos_exception": false,
+      "mass_kg": 1
+    },
+    "variants": [
+      {
+        "spotter": true,
+        "profile": {
+          "rule_set": "sil16",
+          "aircraft": "free_flight",
+          "subcategory": null,
+          "uas_class": null,
+          "vlos_exception": false,
+          "mass_kg": 1
+        },
+        "nominal_max_m": 300.0,
+        "limits": {
+          "dense": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 1.0,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          },
+          "sparse": {
+            "allowed": true,
+            "max_agl_m": 300,
+            "max_kg": 1.0,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          }
+        }
+      },
+      {
+        "spotter": false,
+        "profile": {
+          "rule_set": "sil16",
+          "aircraft": "free_flight",
+          "subcategory": null,
+          "uas_class": null,
+          "vlos_exception": false,
+          "mass_kg": 1
+        },
+        "nominal_max_m": 300.0,
+        "limits": {
+          "dense": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 1.0,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          },
+          "sparse": {
+            "allowed": true,
+            "max_agl_m": 300,
+            "max_kg": 1.0,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "line_3",
+    "label": "Siimaohjattava ≤ 3 kg",
+    "profile": {
+      "rule_set": "sil16",
+      "aircraft": "control_line",
+      "subcategory": null,
+      "uas_class": null,
+      "vlos_exception": false,
+      "mass_kg": 3
+    },
+    "variants": [
+      {
+        "spotter": true,
+        "profile": {
+          "rule_set": "sil16",
+          "aircraft": "control_line",
+          "subcategory": null,
+          "uas_class": null,
+          "vlos_exception": false,
+          "mass_kg": 3
+        },
+        "nominal_max_m": 25.0,
+        "limits": {
+          "dense": {
+            "allowed": true,
+            "max_agl_m": null,
+            "max_kg": 3.0,
+            "observer_above_m": null,
+            "line_m": 25,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          },
+          "sparse": {
+            "allowed": true,
+            "max_agl_m": null,
+            "max_kg": 3.0,
+            "observer_above_m": null,
+            "line_m": 25,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          }
+        }
+      },
+      {
+        "spotter": false,
+        "profile": {
+          "rule_set": "sil16",
+          "aircraft": "control_line",
+          "subcategory": null,
+          "uas_class": null,
+          "vlos_exception": false,
+          "mass_kg": 3
+        },
+        "nominal_max_m": 25.0,
+        "limits": {
+          "dense": {
+            "allowed": true,
+            "max_agl_m": null,
+            "max_kg": 3.0,
+            "observer_above_m": null,
+            "line_m": 25,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          },
+          "sparse": {
+            "allowed": true,
+            "max_agl_m": null,
+            "max_kg": 3.0,
+            "observer_above_m": null,
+            "line_m": 25,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "rocket_1",
+    "label": "Pienoisraketti ≤ 1 kg",
+    "profile": {
+      "rule_set": "sil16",
+      "aircraft": "rocket",
+      "subcategory": null,
+      "uas_class": null,
+      "vlos_exception": false,
+      "mass_kg": 1
+    },
+    "variants": [
+      {
+        "spotter": true,
+        "profile": {
+          "rule_set": "sil16",
+          "aircraft": "rocket",
+          "subcategory": null,
+          "uas_class": null,
+          "vlos_exception": false,
+          "mass_kg": 1
+        },
+        "nominal_max_m": 300.0,
+        "limits": {
+          "dense": {
+            "allowed": false,
+            "max_agl_m": null,
+            "max_kg": null,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          },
+          "sparse": {
+            "allowed": true,
+            "max_agl_m": 300,
+            "max_kg": 1.0,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          }
+        }
+      },
+      {
+        "spotter": false,
+        "profile": {
+          "rule_set": "sil16",
+          "aircraft": "rocket",
+          "subcategory": null,
+          "uas_class": null,
+          "vlos_exception": false,
+          "mass_kg": 1
+        },
+        "nominal_max_m": 300.0,
+        "limits": {
+          "dense": {
+            "allowed": false,
+            "max_agl_m": null,
+            "max_kg": null,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          },
+          "sparse": {
+            "allowed": true,
+            "max_agl_m": 300,
+            "max_kg": 1.0,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a1_c0",
+    "label": "Avoin A1 · C0 / < 250 g",
+    "profile": {
+      "rule_set": "open",
+      "aircraft": "drone",
+      "subcategory": "A1",
+      "uas_class": "C0",
+      "vlos_exception": false,
+      "mass_kg": null
+    },
+    "variants": [
+      {
+        "spotter": true,
+        "profile": {
+          "rule_set": "open",
+          "aircraft": "drone",
+          "subcategory": "A1",
+          "uas_class": "C0",
+          "vlos_exception": false,
+          "mass_kg": null
+        },
+        "nominal_max_m": 120.0,
+        "limits": {
+          "dense": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 0.25,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          },
+          "sparse": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 0.25,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          }
+        }
+      },
+      {
+        "spotter": false,
+        "profile": {
+          "rule_set": "open",
+          "aircraft": "drone",
+          "subcategory": "A1",
+          "uas_class": "C0",
+          "vlos_exception": false,
+          "mass_kg": null
+        },
+        "nominal_max_m": 120.0,
+        "limits": {
+          "dense": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 0.25,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          },
+          "sparse": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 0.25,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a1_c1",
+    "label": "Avoin A1 · C1",
+    "profile": {
+      "rule_set": "open",
+      "aircraft": "drone",
+      "subcategory": "A1",
+      "uas_class": "C1",
+      "vlos_exception": false,
+      "mass_kg": null
+    },
+    "variants": [
+      {
+        "spotter": true,
+        "profile": {
+          "rule_set": "open",
+          "aircraft": "drone",
+          "subcategory": "A1",
+          "uas_class": "C1",
+          "vlos_exception": false,
+          "mass_kg": null
+        },
+        "nominal_max_m": 120.0,
+        "limits": {
+          "dense": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 0.9,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          },
+          "sparse": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 0.9,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          }
+        }
+      },
+      {
+        "spotter": false,
+        "profile": {
+          "rule_set": "open",
+          "aircraft": "drone",
+          "subcategory": "A1",
+          "uas_class": "C1",
+          "vlos_exception": false,
+          "mass_kg": null
+        },
+        "nominal_max_m": 120.0,
+        "limits": {
+          "dense": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 0.9,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          },
+          "sparse": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 0.9,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a2_c2",
+    "label": "Avoin A2 · C2",
+    "profile": {
+      "rule_set": "open",
+      "aircraft": "drone",
+      "subcategory": "A2",
+      "uas_class": "C2",
+      "vlos_exception": false,
+      "mass_kg": null
+    },
+    "variants": [
+      {
+        "spotter": true,
+        "profile": {
+          "rule_set": "open",
+          "aircraft": "drone",
+          "subcategory": "A2",
+          "uas_class": "C2",
+          "vlos_exception": false,
+          "mass_kg": null
+        },
+        "nominal_max_m": 120.0,
+        "limits": {
+          "dense": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 4.0,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [
+              {
+                "code": "a2_note",
+                "params": {}
+              }
+            ],
+            "not_allowed_reason": null
+          },
+          "sparse": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 4.0,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [
+              {
+                "code": "a2_note",
+                "params": {}
+              }
+            ],
+            "not_allowed_reason": null
+          }
+        }
+      },
+      {
+        "spotter": false,
+        "profile": {
+          "rule_set": "open",
+          "aircraft": "drone",
+          "subcategory": "A2",
+          "uas_class": "C2",
+          "vlos_exception": false,
+          "mass_kg": null
+        },
+        "nominal_max_m": 120.0,
+        "limits": {
+          "dense": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 4.0,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [
+              {
+                "code": "a2_note",
+                "params": {}
+              }
+            ],
+            "not_allowed_reason": null
+          },
+          "sparse": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 4.0,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [
+              {
+                "code": "a2_note",
+                "params": {}
+              }
+            ],
+            "not_allowed_reason": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "a3_c3",
+    "label": "Avoin A3 · C3 / C4 / < 25 kg",
+    "profile": {
+      "rule_set": "open",
+      "aircraft": "drone",
+      "subcategory": "A3",
+      "uas_class": "C3",
+      "vlos_exception": false,
+      "mass_kg": null
+    },
+    "variants": [
+      {
+        "spotter": true,
+        "profile": {
+          "rule_set": "open",
+          "aircraft": "drone",
+          "subcategory": "A3",
+          "uas_class": "C3",
+          "vlos_exception": false,
+          "mass_kg": null
+        },
+        "nominal_max_m": 120.0,
+        "limits": {
+          "dense": {
+            "allowed": false,
+            "max_agl_m": null,
+            "max_kg": 25.0,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": {
+              "code": "a3_dense",
+              "params": {}
+            }
+          },
+          "sparse": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 25.0,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [
+              {
+                "code": "a3_note",
+                "params": {}
+              }
+            ],
+            "not_allowed_reason": null
+          }
+        }
+      },
+      {
+        "spotter": false,
+        "profile": {
+          "rule_set": "open",
+          "aircraft": "drone",
+          "subcategory": "A3",
+          "uas_class": "C3",
+          "vlos_exception": false,
+          "mass_kg": null
+        },
+        "nominal_max_m": 120.0,
+        "limits": {
+          "dense": {
+            "allowed": false,
+            "max_agl_m": null,
+            "max_kg": 25.0,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [],
+            "not_allowed_reason": {
+              "code": "a3_dense",
+              "params": {}
+            }
+          },
+          "sparse": {
+            "allowed": true,
+            "max_agl_m": 120,
+            "max_kg": 25.0,
+            "observer_above_m": null,
+            "line_m": null,
+            "note_reasons": [
+              {
+                "code": "a3_note",
+                "params": {}
+              }
+            ],
+            "not_allowed_reason": null
+          }
+        }
+      }
+    ]
+  }
+]

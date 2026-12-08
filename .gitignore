@@ -1,0 +1,14 @@
+.venv/
+config.toml
+.superpowers/
+__pycache__/
+.cache/
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+engine/node_modules/
+engine/test/fixtures/golden.json
+engine/test/fixtures/golden-real.json
+worker/node_modules/
+.export-denylist
+.export-local.toml

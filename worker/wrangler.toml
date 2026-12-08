@@ -1,0 +1,17 @@
+name = "flycheck-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# Custom domain: Cloudflare creates the DNS record for api.flycheck.fi.
+routes = [
+  { pattern = "api.flycheck.fi", custom_domain = true, zone_name = "flycheck.fi" }
+]
+
+# No Workers Logs / Logpush: request URLs carry the (rounded) position. `wrangler tail` still shows
+# URLs live to whoever runs it; do not enable Logpush for this Worker.
+[observability]
+enabled = false
+
+[vars]
+# "on" enables the /flyk/* relay (fallback for the Flyk feeds). Off by default.
+FLYK_RELAY = "off"

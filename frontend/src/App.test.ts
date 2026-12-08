@@ -1,0 +1,261 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/svelte'
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
+import { makeMulti, makeRow } from './test/fixtures'
+
+vi.mock('maplibre-gl', () => import('./test/maplibre-mock'))
+vi.mock('./lib/local/app', () => ({
+  checkMulti: vi.fn(),
+  getTraffic: vi.fn(),
+  getContact: vi.fn(),
+  getLayer: vi.fn(async () => ({ type: 'FeatureCollection', features: [] })),
+  onDataChange: vi.fn(() => () => {}),
+  disposeAppChecker: vi.fn(),
+}))
+
+import { h } from './test/maplibre-mock'
+import { checkMulti, disposeAppChecker, getLayer, getTraffic } from './lib/local/app'
+import App from './App.svelte'
+
+type Ok = (p: { coords: { latitude: number; longitude: number } }) => void
+type Err = (e: { code: number }) => void
+let geo: { ok?: Ok; err?: Err }
+
+function installGeo() {
+  geo = {}
+  Object.defineProperty(navigator, 'geolocation', {
+    configurable: true,
+    value: {
+      watchPosition: vi.fn((ok: Ok, err: Err) => { geo.ok = ok; geo.err = err; return 1 }),
+      clearWatch: vi.fn(),
+    },
+  })
+}
+const fix = (lat: number, lon: number) => geo.ok!({ coords: { latitude: lat, longitude: lon } })
+const flush = () => vi.advanceTimersByTimeAsync(0)
+
+describe('App', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+    localStorage.clear()
+    installGeo()
+    vi.mocked(checkMulti).mockReset().mockResolvedValue(makeMulti())
+    vi.mocked(getTraffic).mockReset().mockResolvedValue({ available: true, aircraft: [] })
+  })
+  afterEach(() => { cleanup(); vi.useRealTimers() })
+
+  it('tearing the app down disposes the local checker (timers, listeners)', async () => {
+    vi.mocked(disposeAppChecker).mockClear()
+    const r = render(App)
+    expect(disposeAppChecker).not.toHaveBeenCalled()
+    r.unmount()
+    expect(disposeAppChecker).toHaveBeenCalledTimes(1)
+  })
+
+  it('always renders the disclaimer and the category rows', async () => {
+    render(App)
+    expect(screen.getByText('Ei operatiiviseen käyttöön – vastuu on lennättäjällä')).toBeTruthy()
+    fix(60, 24); await flush()
+    expect(screen.getByRole('button', { name: /FPV \/ monikopteri ≤ 1,5 kg/ })).toBeTruthy()
+  })
+
+  it('GPS fix → check → row verdict and altitude bar shown', async () => {
+    render(App)
+    fix(60, 24); await flush()
+    expect(screen.getByRole('button', { name: /: 120 m$/ })).toBeTruthy()
+    expect(screen.getByTestId('alt-marker').textContent).toContain('120 m')
+  })
+
+  it('position move < 25 m does not refetch, > 25 m does', async () => {
+    render(App)
+    fix(60, 24); await flush()
+    expect(checkMulti).toHaveBeenCalledTimes(1)
+    fix(60.0001, 24); await flush() // ~11 m
+    expect(checkMulti).toHaveBeenCalledTimes(1)
+    fix(60.0004, 24); await flush() // ~44 m from last checked
+    expect(checkMulti).toHaveBeenCalledTimes(2)
+  })
+
+  it('geolocation denied → hint text; tap still checks the point', async () => {
+    render(App)
+    geo.err!({ code: 1 }); await flush()
+    expect(screen.getByText('Sijainti ei käytössä – napauta karttaa')).toBeTruthy()
+    h.handlers.click({ lngLat: { lat: 61, lng: 25 }, point: { x: 0, y: 0 } }); await flush()
+    expect(vi.mocked(checkMulti).mock.calls[0].slice(0, 2)).toEqual([61, 25])
+    expect(screen.getByRole('button', { name: /: 120 m$/ })).toBeTruthy()
+  })
+
+  it('stale result → Tarkista + Tietoja puuttuu', async () => {
+    vi.mocked(checkMulti).mockResolvedValue(makeMulti({ stale: ['uas'] }))
+    render(App)
+    fix(60, 24); await flush()
+    expect(screen.getByText('Tietoja puuttuu')).toBeTruthy()
+    // never green and never ✓ while a required source is missing
+    expect(screen.queryByRole('button', { name: /: 120 m$/ })).toBeNull()
+    expect(screen.getByRole('button', { name: /: tarkista, 120 m$/ }).getAttribute('style')).not.toContain('74, 222, 128')
+  })
+
+  it('failed re-check never leaves the old green verdict as current', async () => {
+    render(App)
+    fix(60, 24); await flush()
+    expect(screen.getByRole('button', { name: /: 120 m$/ })).toBeTruthy()
+    vi.mocked(checkMulti).mockRejectedValue(new Error('engine failed'))
+    await vi.advanceTimersByTimeAsync(60_000)
+    expect(screen.queryByRole('button', { name: /: 120 m$/ })).toBeNull()
+    expect(screen.getByText('Tietoja puuttuu')).toBeTruthy()
+  })
+
+  it('offline after a result → greyed last result, offline banner, never green', async () => {
+    render(App)
+    fix(60, 24); await flush()
+    const spy = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false)
+    onTestFinished(() => spy.mockRestore())
+    window.dispatchEvent(new Event('offline'))
+    await vi.advanceTimersByTimeAsync(60_000) // the local re-check answers, the browser is still offline
+    expect(screen.getByText('Ei yhteyttä – tieto voi olla vanhentunut')).toBeTruthy()
+    expect(document.querySelector('.panel.greyed')).not.toBeNull()
+    expect(screen.queryByRole('button', { name: /: 120 m$/ })).toBeNull()
+    const v = screen.getByRole('button', { name: /: tarkista, 120 m$/ }) // last result still shown, but not OK
+    expect(v.getAttribute('style')).not.toContain('74, 222, 128')
+  })
+
+  it('tapping the panel header opens details with reasons in order', async () => {
+    render(App)
+    fix(60, 24); await flush()
+    await fireEvent.click(screen.getByRole('button', { name: /Sijaintisi/ }))
+    expect(screen.getAllByTestId('reason').map((r) => r.textContent))
+      .toEqual(['Ei rajoittavia ilmatiloja', 'Haja-asutusalue'])
+  })
+
+  it('checks the stored categories and spotter; the first migrates the old profile', async () => {
+    localStorage.setItem('lennatys.profile', JSON.stringify({ rule_set: 'sil16', aircraft: 'rc' }))
+    localStorage.setItem('lennatys.spotter', 'false')
+    render(App)
+    fix(60, 24); await flush()
+    expect(vi.mocked(checkMulti).mock.calls.at(-1)!.slice(2)).toEqual([['rc_1_5'], false])
+  })
+
+  it('announcement click opens popup with hidden contact', async () => {
+    render(App)
+    h.query = [{ properties: {
+      id: 'n1', start: '2026-12-07T08:00:00Z', end: '2026-12-07T10:00:00Z',
+      max_alt_m: 150, radius_m: 500, description: 'Kuvauslento', type: 'drone',
+    } }]
+    h.handlers.click({ lngLat: { lat: 61, lng: 25 }, point: { x: 0, y: 0 } }); await flush()
+    h.query = []
+    expect(screen.getByText('Kuvauslento')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Näytä yhteystiedot' })).toBeTruthy()
+  })
+
+  it('no sign-in gate: failing check, traffic and layers keep the map and panel', async () => {
+    vi.mocked(checkMulti).mockRejectedValue(new Error('engine failed'))
+    vi.mocked(getTraffic).mockRejectedValue(new Error('relay down'))
+    vi.mocked(getLayer).mockRejectedValueOnce(new Error('cell unavailable'))
+    render(App)
+    fix(60, 24)
+    h.handlers.load?.()
+    await vi.advanceTimersByTimeAsync(500)
+    expect(screen.queryByText('Avaa sovellus seuran linkillä')).toBeNull()
+    expect(screen.getByText('Tietoja puuttuu')).toBeTruthy()
+    expect(screen.getByText('Ei operatiiviseen käyttöön – vastuu on lennättäjällä')).toBeTruthy()
+  })
+
+  it('regression: tap → locate without GPS → point answer → GPS fix: point verdict never shown', async () => {
+    let resolvePoint!: (v: unknown) => void
+    vi.mocked(checkMulti)
+      .mockImplementationOnce(() => new Promise((res) => { resolvePoint = res }) as never)
+      .mockImplementationOnce(() => new Promise(() => {}) as never)
+    render(App)
+    h.handlers.click({ lngLat: { lat: 61, lng: 25 }, point: { x: 0, y: 0 } }); await flush()
+    await fireEvent.click(screen.getByRole('button', { name: 'Palaa omaan sijaintiin' }))
+    resolvePoint(makeMulti()); await flush()
+    fix(60, 24); await flush()
+    expect(screen.queryByRole('button', { name: /: 120 m$/ })).toBeNull()
+    expect(screen.queryByTestId('alt-marker')).toBeNull()
+    expect(screen.getByText('Tarkistetaan…')).toBeTruthy()
+    await fireEvent.click(screen.getByRole('button', { name: /Sijaintisi/ }))
+    expect(screen.queryAllByTestId('reason')).toHaveLength(0)
+  })
+
+  it('locate button returns to GPS mode and recentres', async () => {
+    render(App)
+    fix(60, 24); await flush()
+    h.handlers.click({ lngLat: { lat: 61, lng: 25 }, point: { x: 0, y: 0 } }); await flush()
+    const before = h.easeTo.length
+    await fireEvent.click(screen.getByRole('button', { name: 'Palaa omaan sijaintiin' }))
+    await flush()
+    expect(vi.mocked(checkMulti).mock.calls.at(-1)!.slice(0, 2)).toEqual([60, 24])
+    expect(h.easeTo.length).toBe(before + 1)
+  })
+
+  it('layer button opens the menu; toggles persist and survive remount; garbage falls back', async () => {
+    const { unmount } = render(App)
+    await fireEvent.click(screen.getByRole('button', { name: 'Karttatasot' }))
+    expect((screen.getByLabelText('Vaara-alueet (D)') as HTMLInputElement).checked).toBe(true)
+    await fireEvent.click(screen.getByLabelText('Vaara-alueet (D)'))
+    expect(JSON.parse(localStorage.getItem('lennatys.layers')!).d).toBe(false)
+    unmount(); cleanup()
+    render(App)
+    await fireEvent.click(screen.getByRole('button', { name: 'Karttatasot' }))
+    expect((screen.getByLabelText('Vaara-alueet (D)') as HTMLInputElement).checked).toBe(false)
+    cleanup()
+    localStorage.setItem('lennatys.layers', '{garbage')
+    render(App)
+    await fireEvent.click(screen.getByRole('button', { name: 'Karttatasot' }))
+    expect((screen.getByLabelText('Vaara-alueet (D)') as HTMLInputElement).checked).toBe(true)
+  })
+
+  it('map profileMax is the profile nominal max, unaffected by a capped check result', async () => {
+    const flt = () => JSON.stringify(h.filters['airspace-line'])
+    const want = '"<=",["coalesce",["get","floor_m"],0],120'
+    render(App)
+    h.handlers.load(); await flush()
+    expect(flt()).toContain(want)
+    vi.mocked(checkMulti).mockResolvedValue(makeMulti({ max_agl_m: 30 }))
+    fix(60, 24); await flush()
+    expect(screen.getByTestId('alt-marker').textContent).toContain('30 m')
+    expect(flt()).toContain(want)
+  })
+
+  it('selecting a row drives the altitude bar: its max, zones, nominal max and colour', async () => {
+    const a = makeRow({ category: 'fpv_1_5', label: 'FPV A', max_agl_m: 120, nominal_max_m: 120 })
+    const b = makeRow({
+      category: 'a2_c2', label: 'A2 B', verdict: 'tarkista', max_agl_m: 60, nominal_max_m: 120,
+      reason: 'UAS-vyöhyke',
+      zones: [{ name: 'Z', kind: 'UAS_RESTRICTIVE', floor_m: 60, ceiling_m: 200 }],
+    })
+    vi.mocked(checkMulti).mockResolvedValue(makeMulti({ rows: [a, b] }))
+    render(App)
+    fix(60, 24); await flush()
+    expect(screen.getByTestId('alt-marker').textContent).toContain('120 m')
+    expect(screen.queryAllByTestId('zone-seg')).toHaveLength(0)
+    await fireEvent.click(screen.getByRole('button', { name: /A2 B/ }))
+    expect(screen.getByTestId('alt-marker').textContent).toContain('60 m')
+    expect(screen.getAllByTestId('zone-seg')).toHaveLength(1)
+    expect(screen.getByTestId('free').getAttribute('style')).toContain('250, 204, 21') // yellow row
+  })
+
+  it('spotter toggle refetches with the new flag; categories sheet changes the request', async () => {
+    render(App)
+    fix(60, 24); await flush()
+    await fireEvent.click(screen.getByRole('button', { name: 'Tarkkailija' })); await flush()
+    expect(vi.mocked(checkMulti).mock.calls.at(-1)!.slice(2)).toEqual([['fpv_1_5'], false])
+    expect(localStorage.getItem('lennatys.spotter')).toBe('false')
+    await fireEvent.click(screen.getByRole('button', { name: 'Kategoriat' }))
+    await fireEvent.click(screen.getByLabelText('RC-lennokki / helikopteri ≤ 1,5 kg')); await flush()
+    expect(vi.mocked(checkMulti).mock.calls.at(-1)!.slice(2)).toEqual([['fpv_1_5', 'rc_1_5'], false])
+  })
+})
+
+describe('App: about', () => {
+  beforeEach(() => { vi.useFakeTimers(); localStorage.clear(); installGeo() })
+  afterEach(() => { cleanup(); vi.useRealTimers() })
+
+  it('the layer menu opens the About sheet (privacy and licences)', async () => {
+    render(App)
+    await fireEvent.click(screen.getByRole('button', { name: 'Karttatasot' }))
+    await fireEvent.click(screen.getByRole('button', { name: 'Tietoja ja lisenssit' }))
+    expect(screen.getByRole('heading', { name: 'Tietoja' })).toBeTruthy()
+    expect(screen.getByRole('region', { name: 'Yksityisyys' })).toBeTruthy()
+    expect(screen.queryByRole('checkbox')).toBeNull() // replaced the layer menu
+  })
+})

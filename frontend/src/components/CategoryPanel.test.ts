@@ -1,0 +1,160 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/svelte'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import CategoryPanel from './CategoryPanel.svelte'
+import { makeMulti, makeRow } from '../test/fixtures'
+import type { View } from '../lib/state.svelte'
+import type { MultiResult } from '../lib/types'
+
+afterEach(cleanup)
+
+const voit = makeRow({ category: 'rc_1_5', label: 'RC ≤ 1,5 kg', max_agl_m: 120 })
+const fpv = makeRow({ category: 'fpv_1_5', label: 'FPV ≤ 1,5 kg', max_agl_m: 120 })
+const warn = makeRow({
+  category: 'a2_c2', label: 'A2 · C2', verdict: 'tarkista', max_agl_m: 110, reason: 'UAS-vyöhyke',
+})
+const no = makeRow({
+  category: 'fpv_5', label: 'FPV 1,5–5 kg', verdict: 'ei', max_agl_m: null,
+  reason: 'Paino yli 1,5 kg (tiheästi asuttu)',
+})
+
+function view(result: MultiResult | null, over: Partial<View> = {}): View {
+  return {
+    status: { verdict: 'voit', label: 'Voit lentää', detail: '', color: '#4ade80' },
+    result, offline: false, degraded: false, ...over,
+  }
+}
+function props(result: MultiResult | null, over: Record<string, unknown> = {}) {
+  return {
+    view: view(result), mode: 'gps' as const, spotter: true, selectedId: 'rc_1_5',
+    onSelect: vi.fn(), onToggleSpotter: vi.fn(), onOpenDetails: vi.fn(), onOpenCategories: vi.fn(), ...over,
+  }
+}
+
+describe('CategoryPanel', () => {
+  it('header: gps → Sijaintisi, point → Valittu piste, plus density', () => {
+    const r = makeMulti({ rows: [voit] })
+    r.place = { density: { grid_id: 'g', residents: 2000 }, dense: true }
+    const { unmount } = render(CategoryPanel, props(r))
+    expect(screen.getByText('Sijaintisi · tiheästi asuttu')).toBeTruthy()
+    unmount()
+    r.place = { density: { grid_id: 'g', residents: 10 }, dense: false }
+    render(CategoryPanel, props(r, { mode: 'point' }))
+    expect(screen.getByText('Valittu piste · haja-asutus')).toBeTruthy()
+  })
+
+  it('flyable chips first; blocked ones folded into one "✗ n" chip that expands', async () => {
+    render(CategoryPanel, props(makeMulti({ rows: [no, voit, warn] })))
+    const txt = () => screen.getAllByTestId('chip').map((c) => c.textContent!.replace(/\s+/g, ' ').trim())
+    expect(txt()).toEqual(['RC ≤1,5 120', 'A2 ! 110'])
+    const fold = screen.getByRole('button', { name: '1 ei sallittu' })
+    expect(fold.textContent!.trim()).toBe('✗ 1')
+    expect(fold.getAttribute('aria-expanded')).toBe('false')
+    await fireEvent.click(fold)
+    expect(txt()).toEqual(['RC ≤1,5 120', 'A2 ! 110', 'FPV 1,5–5 ✗'])
+    expect(fold.getAttribute('aria-expanded')).toBe('true')
+  })
+
+  it('a selected blocked category stays visible even when folded', () => {
+    render(CategoryPanel, props(makeMulti({ rows: [voit, no] }), { selectedId: 'fpv_5' }))
+    expect(screen.getAllByTestId('chip').map((c) => c.textContent!.replace(/\s+/g, ' ').trim()))
+      .toEqual(['RC ≤1,5 120', 'FPV 1,5–5 ✗'])
+  })
+
+  it('chips carry the full label and answer for screen readers', () => {
+    render(CategoryPanel, props(makeMulti({ rows: [voit, no] }), { selectedId: 'fpv_5' }))
+    expect(screen.getByRole('button', { name: 'RC ≤ 1,5 kg: 120 m' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'FPV 1,5–5 kg: ei sallittu' })).toBeTruthy()
+  })
+
+  it('selected chip explains itself on one line below the chips', () => {
+    const { unmount } = render(CategoryPanel, props(makeMulti({ rows: [voit, no] }), { selectedId: 'fpv_5' }))
+    expect(screen.getByTestId('why').textContent).toBe('FPV 1,5–5 kg: ✗ Paino yli 1,5 kg (tiheästi asuttu)')
+    unmount()
+    render(CategoryPanel, props(makeMulti({ rows: [voit, warn] }), { selectedId: 'a2_c2' }))
+    expect(screen.getByTestId('why').textContent).toBe('A2 · C2: ! UAS-vyöhyke')
+  })
+
+  it('plain voit selection: no explanation line', () => {
+    render(CategoryPanel, props(makeMulti({ rows: [voit] })))
+    expect(screen.queryByTestId('why')).toBeNull()
+  })
+
+  it('nothing flyable: the first blocked chip explains why', () => {
+    render(CategoryPanel, props(makeMulti({ rows: [no] }), { selectedId: null }))
+    expect(screen.getByTestId('why').textContent).toBe('FPV 1,5–5 kg: ✗ Paino yli 1,5 kg (tiheästi asuttu)')
+  })
+
+  it('tapping a chip selects it (also blocked ones); tapping the header opens details', async () => {
+    const p = props(makeMulti({ rows: [voit, no] }))
+    render(CategoryPanel, p)
+    await fireEvent.click(screen.getByRole('button', { name: '1 ei sallittu' }))
+    await fireEvent.click(screen.getByRole('button', { name: /FPV 1,5–5 kg/ }))
+    expect(p.onSelect).toHaveBeenCalledWith('fpv_5')
+    await fireEvent.click(screen.getByRole('button', { name: /Sijaintisi/ }))
+    expect(p.onOpenDetails).toHaveBeenCalled()
+  })
+
+  it('selected chip is marked aria-pressed', () => {
+    render(CategoryPanel, props(makeMulti({ rows: [voit, warn] })))
+    expect(screen.getByRole('button', { name: /RC ≤ 1,5 kg/ }).getAttribute('aria-pressed')).toBe('true')
+    expect(screen.getByRole('button', { name: /A2 · C2/ }).getAttribute('aria-pressed')).toBe('false')
+  })
+
+  it('spotter off: selected FPV chip explains "ilman tarkkailijaa"', () => {
+    const f = { ...fpv, max_agl_m: 50 }
+    render(CategoryPanel, props(makeMulti({ rows: [f, voit] }), { spotter: false, selectedId: 'fpv_1_5' }))
+    expect(screen.getByTestId('why').textContent).toBe('FPV ≤ 1,5 kg: ilman tarkkailijaa – max 50 m')
+  })
+
+  it('degraded (stale) → chip shows ! and explanation Tietoja puuttuu, never ✓ or green', () => {
+    const v = view(makeMulti({ rows: [voit], stale: ['uas'] }), {
+      degraded: true,
+      status: { verdict: 'tarkista', label: 'Tarkista', detail: 'Tietoja puuttuu', color: '#facc15' },
+    })
+    const { container } = render(CategoryPanel, props(v.result, { view: v }))
+    const chip = screen.getByTestId('chip')
+    expect(chip.textContent!.replace(/\s+/g, ' ').trim()).toBe('RC ≤1,5 ! 120')
+    expect(chip.getAttribute('style')).toContain('250, 204, 21')
+    expect(chip.getAttribute('style')).not.toContain('74, 222, 128')
+    expect(container.textContent).not.toContain('✓')
+    expect(screen.getByTestId('why').textContent).toBe('RC ≤ 1,5 kg: ! Tietoja puuttuu')
+  })
+
+  it('offline → greyed, chip ! and Ei yhteyttä', () => {
+    const v = view(makeMulti({ rows: [voit] }), {
+      offline: true, degraded: true,
+      status: { verdict: 'tarkista', label: 'Tarkista', detail: 'Ei yhteyttä – tieto voi olla vanhentunut', color: '#facc15', offline: true },
+    })
+    const { container } = render(CategoryPanel, props(v.result, { view: v }))
+    expect(container.querySelector('.panel.greyed')).not.toBeNull()
+    expect(screen.getByTestId('why').textContent).toBe('RC ≤ 1,5 kg: ! Ei yhteyttä')
+  })
+
+  it('control line chip shows the line length', () => {
+    const line = makeRow({ category: 'line_3', label: 'Siimaohjattava ≤ 3 kg', max_agl_m: null, line_m: 25 })
+    render(CategoryPanel, props(makeMulti({ rows: [line] }), { selectedId: 'line_3' }))
+    expect(screen.getByTestId('chip').textContent!.replace(/\s+/g, ' ').trim()).toBe('Siima ≤3 siima 25')
+  })
+
+  it('no result → status label only, no rows', () => {
+    const v = view(null, { status: { verdict: null, label: 'Tarkistetaan…', detail: '', color: '#9aa4b2' } })
+    render(CategoryPanel, props(null, { view: v }))
+    expect(screen.getByText('Tarkistetaan…')).toBeTruthy()
+  })
+
+  it('Kategoriat button is in the header and opens the picker', async () => {
+    const p = props(makeMulti({ rows: [voit] }))
+    const { container } = render(CategoryPanel, p)
+    const btn = screen.getByRole('button', { name: 'Kategoriat' })
+    expect(container.querySelector('.hd')!.contains(btn)).toBe(true)
+    await fireEvent.click(btn)
+    expect(p.onOpenCategories).toHaveBeenCalled()
+  })
+
+  it('spotter toggle is wired', async () => {
+    const p = props(makeMulti({ rows: [voit] }))
+    render(CategoryPanel, p)
+    await fireEvent.click(screen.getByRole('button', { name: 'Tarkkailija' }))
+    expect(p.onToggleSpotter).toHaveBeenCalled()
+  })
+})

@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"LineString","coordinates":[[25.0,62.2],[25.01,62.2]]},"properties":{"power":"line","voltage":null},"id":0}]}

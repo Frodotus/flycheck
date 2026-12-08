@@ -1,0 +1,218 @@
+// UI language (fi | en): catalogue, `t()`, the `lang` store and the stored choice.
+// Reasons are language-neutral codes rendered by the engine (`render` / `edgeLabel`); everything
+// else the user reads goes through the catalogue below. Finnish is the reference wording.
+import { derived, get, writable } from 'svelte/store'
+import { render, type Lang, type Reason } from '@flycheck/engine'
+import type { ReasonCode } from './types'
+
+export type { Lang }
+export const LANG_KEY = 'flycheck.lang'
+
+type Cat = Record<string, string>
+
+export const FI: Cat = {
+  'verdict.voit': 'Voit lentää', 'verdict.tarkista': 'Tarkista', 'verdict.ei': 'Ei',
+  'status.noGps': 'Sijainti ei käytössä – napauta karttaa',
+  'status.missing': 'Tietoja puuttuu',
+  'status.checking': 'Tarkistetaan…',
+  'status.offline': 'Ei yhteyttä – tieto voi olla vanhentunut',
+  'status.offlineShort': 'Ei yhteyttä',
+  'status.inaccurate': 'Sijainti epätarkka',
+  'status.locating': 'Haetaan sijaintia…',
+  'status.point': 'Valittu piste',
+  'place.gps': 'Sijaintisi', 'place.point': 'Valittu piste',
+  'place.dense': 'tiheästi asuttu', 'place.sparse': 'haja-asutus', 'place.unknown': 'asukastiheys ei tiedossa',
+  'panel.categories': 'Kategoriat',
+  'panel.line': 'siima {n}',
+  'panel.notAllowed': 'ei sallittu',
+  'panel.check': 'tarkista',
+  'panel.noObserver': 'ilman tarkkailijaa – max {n} m',
+  'panel.blockedCount': '{n} ei sallittu',
+  'sheet.close': 'Sulje',
+  'details.title': 'Tiedot',
+  'details.maxHeight': 'Maksimikorkeus', 'details.maxWeight': 'Maksimipaino',
+  'details.residents': 'Asukkaita (ruutu)',
+  'details.observer': 'Tarkkailija tarvitaan yli {n} m korkeudessa',
+  'details.announcements': 'Ilmoitetut lennot lähellä',
+  'details.traffic': 'Lentoliikenne lähellä',
+  'details.noTrafficData': 'Liikennetietoja ei saatavilla',
+  'details.noTraffic': 'Ei havaittua liikennettä',
+  'details.missing': 'Puuttuvat tiedot',
+  'source.airspace': 'Ilmatila', 'source.uas': 'UAS-vyöhykkeet', 'source.population': 'Väestötiheys',
+  'source.flyk': 'Flyk-ilmoitukset', 'source.reservations': 'Varaukset', 'source.temporary': 'Väliaikaiset alueet',
+  'source.aerial': 'Ilmakuvausrajoitukset', 'source.aerodromes': 'Lentopaikat', 'source.obstacles': 'Esteet',
+  'source.powerlines': 'Voimalinjat',
+  'layers.title': 'Karttatasot',
+  'layers.aerialNote': 'Kartta ei sisällä kaikkia kuvauskieltokohteita',
+  'layer.uas': 'UAS-vyöhykkeet', 'layer.pr': 'P/R-alueet', 'layer.d': 'Vaara-alueet (D)',
+  'layer.tsa': 'Varatut TSA/TRA', 'layer.ctr': 'Lennonjohtoalueet (CTR)', 'layer.temporary': 'Väliaikaiset alueet',
+  'layer.aerial': 'Ilmakuvausrajoitukset', 'layer.aerodromes': 'Lentopaikat', 'layer.obstacles': 'Esteet',
+  'layer.powerlines': 'Voimalinjat', 'layer.landuse': 'Asutusalueet (A3 150 m)', 'layer.density': 'Tiheästi asutut',
+  'layer.announcements': 'Lennätysilmoitukset', 'layer.traffic': 'Liikenne', 'layer.showAll': 'Näytä kaikki alueet',
+  'lang.label': 'Kieli', 'lang.fi': 'Suomi', 'lang.en': 'English',
+  'cats.title': 'Kategoriat',
+  'cats.hint': 'Valitse lennokkityypit, joille tarkistus tehdään. Vähintään yksi.',
+  'cats.sil16': 'SIL16', 'cats.open': 'Avoin',
+  'spotter.label': 'Tarkkailija', 'spotter.on': 'Tarkkailija mukana', 'spotter.off': 'Ei tarkkailijaa',
+  'ann.title': 'Ilmoitettu lento', 'ann.time': 'Aika', 'ann.maxHeight': 'Maksimikorkeus', 'ann.radius': 'Säde',
+  'ann.showContact': 'Näytä yhteystiedot', 'ann.noContact': 'Yhteystietoja ei saatu',
+  'bar.traffic': 'Lentoliikennettä lähellä',
+  'app.layers': 'Karttatasot', 'app.locate': 'Palaa omaan sijaintiin',
+  'disclaimer': 'Ei operatiiviseen käyttöön – vastuu on lennättäjällä',
+  'edge.out': 'ulos',
+  'about.title': 'Tietoja', 'about.privacy': 'Yksityisyys', 'about.sources': 'Aineistot ja lisenssit',
+  'about.licence': 'Lisenssi', 'about.terms': 'Käytetään lähteen käyttöehdoin',
+  'about.privacy.1': 'Ei käyttäjätiliä, ei analytiikkaa eikä mainoksia. Tarkistus tehdään puhelimessa. Sovelluksella ei ole omaa palvelinta: aineisto tulee osoitteesta data.flycheck.fi (Cloudflare) ja sovellus osoitteesta flycheck.fi (Cloudflare Pages).',
+  'about.privacy.2': 'Tarkka sijaintisi lähtee laitteelta vain kahteen paikkaan: Open-Meteolle (maaston korkeus) ja lentoliikennevälittäjälle api.flycheck.fi (lähellä oleva lentoliikenne, adsb.lol), kun liikennetieto on käytössä. Välittäjä ei kirjaa sijaintiasi. Sovellus ei tallenna sijaintiasi millekään palvelimelle.',
+  'about.privacy.3': 'Taustakartan karttatiilien palvelin (OpenFreeMap) näkee suunnilleen, mitä aluetta kartalla katsot. Aineistopalvelin (data.flycheck.fi, Cloudflare) näkee suunnilleen sekä katsomasi alueen että tarkistamiesi paikkojen alueen (noin 10–15 km:n tarkkuudella), myös GPS-sijaintisi ympäristön, koska se lähettää vain näiden alueiden tiedot. Tarkkaa sijaintiasi kumpikaan ei saa.',
+  'about.privacy.4': 'Flyk-ilmoitukset, varaukset ja väliaikaiset alueet haetaan suoraan Flykistä ilman sijaintiasi. Ilmoitusten yhteystiedot näytetään vain napautuksesta; niitä ei tallenneta laitteelle.',
+  'about.privacy.5': 'Ladattu aineisto ja viimeisimmät tilatiedot tallennetaan vain tähän laitteeseen (selaimen tallennustila), jotta sovellus toimii myös ilman yhteyttä.',
+  'about.provider.puolustusvoimat': 'Puolustusvoimat', 'about.provider.statfi': 'Tilastokeskus',
+  'about.src.traficom': 'UAS-ilmatilan vyöhykkeet', 'about.src.openaip': 'Ilmatila ja lentopaikat',
+  'about.src.fintraffic': 'Lentoesteet (AIP)', 'about.src.puolustusvoimat': 'Ilmakuvausrajoitukset',
+  'about.src.osm': 'Asutusalueet, voimalinjat ja taustakartta (OpenFreeMap)', 'about.src.statfi': 'Väestöruudukko 1 km',
+  'about.src.flyk': 'Lennätysilmoitukset, varaukset ja väliaikaiset alueet', 'about.src.openmeteo': 'Maaston korkeus',
+  'about.src.adsblol': 'Lentoliikenne',
+  'layers.about': 'Tietoja ja lisenssit',
+  'cat.fpv_1_5': 'FPV / monikopteri ≤ 1,5 kg', 'cat.fpv_5': 'FPV / monikopteri 1,5–5 kg',
+  'cat.wing_fpv_1_5': 'Kiinteäsiipinen FPV ≤ 1,5 kg', 'cat.wing_fpv_5': 'Kiinteäsiipinen FPV 1,5–5 kg',
+  'cat.rc_1_5': 'RC-lennokki / helikopteri ≤ 1,5 kg', 'cat.rc_10': 'RC-lennokki / helikopteri 1,5–10 kg',
+  'cat.free_1': 'Vapaasti lentävä ≤ 1 kg', 'cat.line_3': 'Siimaohjattava ≤ 3 kg', 'cat.rocket_1': 'Pienoisraketti ≤ 1 kg',
+  'cat.a1_c0': 'Avoin A1 · C0 / < 250 g', 'cat.a1_c1': 'Avoin A1 · C1', 'cat.a2_c2': 'Avoin A2 · C2',
+  'cat.a3_c3': 'Avoin A3 · C3 / C4 / < 25 kg',
+  'short.fpv_1_5': 'FPV ≤1,5', 'short.fpv_5': 'FPV 1,5–5', 'short.wing_fpv_1_5': 'Siipi-FPV ≤1,5',
+  'short.wing_fpv_5': 'Siipi-FPV 1,5–5', 'short.rc_1_5': 'RC ≤1,5', 'short.rc_10': 'RC 1,5–10',
+  'short.free_1': 'Vapaa ≤1', 'short.line_3': 'Siima ≤3', 'short.rocket_1': 'Raketti ≤1',
+  'short.a1_c0': 'A1 C0', 'short.a1_c1': 'A1 C1', 'short.a2_c2': 'A2', 'short.a3_c3': 'A3',
+}
+
+export const EN: Cat = {
+  'verdict.voit': 'You can fly', 'verdict.tarkista': 'Check', 'verdict.ei': 'No',
+  'status.noGps': 'Location off – tap the map',
+  'status.missing': 'Data missing',
+  'status.checking': 'Checking…',
+  'status.offline': 'No connection – data may be outdated',
+  'status.offlineShort': 'No connection',
+  'status.inaccurate': 'Position inaccurate',
+  'status.locating': 'Finding your position…',
+  'status.point': 'Selected point',
+  'place.gps': 'Your position', 'place.point': 'Selected point',
+  'place.dense': 'densely populated', 'place.sparse': 'sparsely populated', 'place.unknown': 'population density unknown',
+  'panel.categories': 'Categories',
+  'panel.line': 'line {n}',
+  'panel.notAllowed': 'not allowed',
+  'panel.check': 'check',
+  'panel.noObserver': 'without an observer – max {n} m',
+  'panel.blockedCount': '{n} not allowed',
+  'sheet.close': 'Close',
+  'details.title': 'Details',
+  'details.maxHeight': 'Maximum height', 'details.maxWeight': 'Maximum weight',
+  'details.residents': 'Residents (grid cell)',
+  'details.observer': 'An observer is required above {n} m',
+  'details.announcements': 'Announced flights nearby',
+  'details.traffic': 'Air traffic nearby',
+  'details.noTrafficData': 'Traffic data not available',
+  'details.noTraffic': 'No traffic detected',
+  'details.missing': 'Missing data',
+  'source.airspace': 'Airspace', 'source.uas': 'UAS zones', 'source.population': 'Population density',
+  'source.flyk': 'Flyk announcements', 'source.reservations': 'Reservations', 'source.temporary': 'Temporary areas',
+  'source.aerial': 'Aerial photography restrictions', 'source.aerodromes': 'Aerodromes', 'source.obstacles': 'Obstacles',
+  'source.powerlines': 'Power lines',
+  'layers.title': 'Map layers',
+  'layers.aerialNote': 'The map does not show every no-photography site',
+  'layer.uas': 'UAS zones', 'layer.pr': 'Prohibited / restricted areas', 'layer.d': 'Danger areas (D)',
+  'layer.tsa': 'Reserved TSA/TRA', 'layer.ctr': 'Control zones (CTR)', 'layer.temporary': 'Temporary areas',
+  'layer.aerial': 'Aerial photography restrictions', 'layer.aerodromes': 'Aerodromes', 'layer.obstacles': 'Obstacles',
+  'layer.powerlines': 'Power lines', 'layer.landuse': 'Built-up areas (A3 150 m)', 'layer.density': 'Densely populated',
+  'layer.announcements': 'Announced flights', 'layer.traffic': 'Traffic', 'layer.showAll': 'Show all areas',
+  'lang.label': 'Language', 'lang.fi': 'Suomi', 'lang.en': 'English',
+  'cats.title': 'Categories',
+  'cats.hint': 'Choose the aircraft types to check for. At least one.',
+  'cats.sil16': 'SIL16', 'cats.open': 'Open',
+  'spotter.label': 'Observer', 'spotter.on': 'Observer on board', 'spotter.off': 'No observer',
+  'ann.title': 'Announced flight', 'ann.time': 'Time', 'ann.maxHeight': 'Maximum height', 'ann.radius': 'Radius',
+  'ann.showContact': 'Show contact details', 'ann.noContact': 'Contact details not available',
+  'bar.traffic': 'Air traffic nearby',
+  'app.layers': 'Map layers', 'app.locate': 'Back to my position',
+  'disclaimer': 'Not for operational use – the pilot is responsible',
+  'edge.out': 'out',
+  'about.title': 'About', 'about.privacy': 'Privacy', 'about.sources': 'Data and licences',
+  'about.licence': 'Licence', 'about.terms': "Used under the provider's terms of use",
+  'about.privacy.1': 'No accounts, no analytics, no ads. The check runs on your phone. The app has no server of its own: the data comes from data.flycheck.fi (Cloudflare) and the app from flycheck.fi (Cloudflare Pages).',
+  'about.privacy.2': 'Your exact position leaves the device only to two places: Open-Meteo (terrain elevation) and the air traffic relay at api.flycheck.fi (air traffic nearby, adsb.lol) when traffic data is in use. The relay does not log your position. The app stores your position on no server.',
+  'about.privacy.3': "The background map tile server (OpenFreeMap) sees roughly which area you are viewing on the map. The data server (data.flycheck.fi, Cloudflare) sees roughly both the area you are viewing and the area of the places you check (to about 10–15 km), including the surroundings of your GPS position, because it sends only those areas' data. Neither gets your exact position.",
+  'about.privacy.4': 'Flyk announcements, reservations and temporary areas are fetched straight from Flyk without your position. The contact details of announcements are shown only when you tap, and never stored on the device.',
+  'about.privacy.5': 'Downloaded data and the latest status are stored only on this device (browser storage), so the app also works offline.',
+  'about.provider.puolustusvoimat': 'Finnish Defence Forces (Puolustusvoimat)', 'about.provider.statfi': 'Statistics Finland',
+  'about.src.traficom': 'UAS geographical zones', 'about.src.openaip': 'Airspace and aerodromes',
+  'about.src.fintraffic': 'Aviation obstacles (AIP)', 'about.src.puolustusvoimat': 'Aerial photography restrictions',
+  'about.src.osm': 'Built-up areas, power lines and the background map (OpenFreeMap)', 'about.src.statfi': 'Population grid 1 km',
+  'about.src.flyk': 'Flight announcements, reservations and temporary areas', 'about.src.openmeteo': 'Terrain elevation',
+  'about.src.adsblol': 'Air traffic',
+  'layers.about': 'About and licences',
+  'cat.fpv_1_5': 'FPV / multirotor ≤ 1.5 kg', 'cat.fpv_5': 'FPV / multirotor 1.5–5 kg',
+  'cat.wing_fpv_1_5': 'Fixed-wing FPV ≤ 1.5 kg', 'cat.wing_fpv_5': 'Fixed-wing FPV 1.5–5 kg',
+  'cat.rc_1_5': 'RC model / helicopter ≤ 1.5 kg', 'cat.rc_10': 'RC model / helicopter 1.5–10 kg',
+  'cat.free_1': 'Free flight ≤ 1 kg', 'cat.line_3': 'Control line ≤ 3 kg', 'cat.rocket_1': 'Model rocket ≤ 1 kg',
+  'cat.a1_c0': 'Open A1 · C0 / < 250 g', 'cat.a1_c1': 'Open A1 · C1', 'cat.a2_c2': 'Open A2 · C2',
+  'cat.a3_c3': 'Open A3 · C3 / C4 / < 25 kg',
+  'short.fpv_1_5': 'FPV ≤1.5', 'short.fpv_5': 'FPV 1.5–5', 'short.wing_fpv_1_5': 'Wing FPV ≤1.5',
+  'short.wing_fpv_5': 'Wing FPV 1.5–5', 'short.rc_1_5': 'RC ≤1.5', 'short.rc_10': 'RC 1.5–10',
+  'short.free_1': 'Free ≤1', 'short.line_3': 'Line ≤3', 'short.rocket_1': 'Rocket ≤1',
+  'short.a1_c0': 'A1 C0', 'short.a1_c1': 'A1 C1', 'short.a2_c2': 'A2', 'short.a3_c3': 'A3',
+}
+
+export const CATALOGUES: Record<Lang, Cat> = { fi: FI, en: EN }
+
+/** fi for Finnish devices (fi, fi-FI), en for everything else (sv-FI included); a stored choice wins. */
+export function detectLang(navLang: string | undefined | null, stored?: string | null): Lang {
+  if (stored === 'fi' || stored === 'en') return stored
+  return /^fi(\b|$)/i.test(navLang ?? '') ? 'fi' : 'en'
+}
+
+function readStored(): string | null {
+  try { return localStorage.getItem(LANG_KEY) } catch { return null }
+}
+const initial = (): Lang =>
+  detectLang(typeof navigator === 'undefined' ? '' : navigator.language, readStored())
+
+export const lang = writable<Lang>(initial())
+
+// <html lang> follows the choice (screen readers, hyphenation, translation prompts)
+if (typeof document !== 'undefined') lang.subscribe((l) => { document.documentElement.lang = l })
+
+/** The user's choice: switches every string at once and is remembered. */
+export function setLang(l: Lang): void {
+  lang.set(l)
+  try { localStorage.setItem(LANG_KEY, l) } catch { /* choice lasts for this session only */ }
+}
+
+export function t(key: string, params: Record<string, string | number> = {}, l: Lang = get(lang)): string {
+  const s = CATALOGUES[l][key] ?? FI[key] ?? key
+  return s.replace(/\{(\w+)\}/g, (m, k) => (k in params ? String(params[k]) : m))
+}
+
+/** Reactive translator for components: `{$T('key', {n: 1})}`. */
+export const T = derived(lang, (l) => (key: string, params: Record<string, string | number> = {}) => t(key, params, l))
+
+/** Category label: the engine's Finnish label for fi (identical to today), the catalogue for en. */
+export function categoryLabel(id: string, fallback: string, l: Lang = get(lang)): string {
+  return l === 'fi' ? fallback : (EN[`cat.${id}`] ?? fallback)
+}
+export const categoryShort = (id: string, fallback: string, l: Lang = get(lang)): string =>
+  CATALOGUES[l][`short.${id}`] ?? fallback
+
+/** One reason in `l`: engine renderer for codes; the given text when no (known) code. */
+export function reasonText(code: ReasonCode | null | undefined, fallback: string, l: Lang = get(lang)): string {
+  if (!code) return fallback
+  try {
+    return render(code as Reason, l)
+  } catch {
+    return fallback
+  }
+}
+
+/** Strings paired with optional parallel codes → rendered in `l`. */
+export function reasonTexts(texts: string[], codes: ReasonCode[] | undefined, l: Lang = get(lang)): string[] {
+  return texts.map((s, i) => reasonText(codes?.[i], s, l))
+}

@@ -1,0 +1,1017 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": 623,
+   "properties": {
+    "_id": "6849b837237cb508af58869e",
+    "name": "EFUT CTR",
+    "dataIngestion": true,
+    "type": 4,
+    "icaoClass": 3,
+    "activity": 0,
+    "onDemand": false,
+    "onRequest": false,
+    "byNotam": false,
+    "specialAgreement": false,
+    "requestCompliance": false,
+    "country": "FI",
+    "upperLimit": {
+     "value": 1800,
+     "unit": 1,
+     "referenceDatum": 1
+    },
+    "lowerLimit": {
+     "value": 0,
+     "unit": 1,
+     "referenceDatum": 0
+    },
+    "frequencies": [
+     {
+      "value": "130.800",
+      "primary": false,
+      "unit": 2,
+      "name": "UTTI TWR",
+      "_id": "6849b837237cb508af58869f"
+     }
+    ],
+    "hoursOfOperation": {
+     "operatingHours": [
+      {
+       "dayOfWeek": 0,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 1,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 2,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 3,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 4,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 5,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 6,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      }
+     ]
+    },
+    "deletable": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       27.23611,
+       61.06306
+      ],
+      [
+       26.4975,
+       60.98111
+      ],
+      [
+       26.60806,
+       60.73444
+      ],
+      [
+       27.3425,
+       60.81
+      ],
+      [
+       27.23611,
+       61.06306
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 64,
+   "properties": {
+    "_id": "6849b82c237cb508af587e7e",
+    "name": "EFP25 OLKILUOTO",
+    "dataIngestion": true,
+    "type": 3,
+    "icaoClass": 8,
+    "activity": 0,
+    "onDemand": false,
+    "onRequest": false,
+    "byNotam": false,
+    "specialAgreement": false,
+    "requestCompliance": false,
+    "country": "FI",
+    "upperLimit": {
+     "value": 65,
+     "unit": 6,
+     "referenceDatum": 2
+    },
+    "lowerLimit": {
+     "value": 0,
+     "unit": 1,
+     "referenceDatum": 0
+    },
+    "hoursOfOperation": {
+     "operatingHours": [
+      {
+       "dayOfWeek": 0,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 1,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 2,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 3,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 4,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 5,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 6,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      }
+     ]
+    },
+    "deletable": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       21.42639,
+       61.28722
+      ],
+      [
+       21.33694,
+       61.22806
+      ],
+      [
+       21.46,
+       61.18583
+      ],
+      [
+       21.54944,
+       61.245
+      ],
+      [
+       21.42639,
+       61.28722
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 4,
+   "properties": {
+    "_id": "6849b82c237cb508af587e9c",
+    "name": "EFR43 HÄSTÖ-BUSÖ",
+    "dataIngestion": true,
+    "type": 1,
+    "icaoClass": 8,
+    "activity": 0,
+    "onDemand": false,
+    "onRequest": false,
+    "byNotam": false,
+    "specialAgreement": false,
+    "requestCompliance": false,
+    "country": "FI",
+    "upperLimit": {
+     "value": 2000,
+     "unit": 1,
+     "referenceDatum": 1
+    },
+    "lowerLimit": {
+     "value": 0,
+     "unit": 1,
+     "referenceDatum": 0
+    },
+    "hoursOfOperation": {
+     "operatingHours": [
+      {
+       "dayOfWeek": 0,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 1,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 2,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 3,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 4,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 5,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 6,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      }
+     ]
+    },
+    "deletable": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       23.28,
+       59.85
+      ],
+      [
+       23.28,
+       59.83
+      ],
+      [
+       23.38028,
+       59.83
+      ],
+      [
+       23.38028,
+       59.85
+      ],
+      [
+       23.28,
+       59.85
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 830,
+   "properties": {
+    "_id": "6ae2e96e64c2bc2a4b0dc22c",
+    "name": "EFD524A",
+    "dataIngestion": true,
+    "type": 2,
+    "icaoClass": 8,
+    "activity": 0,
+    "onDemand": false,
+    "onRequest": false,
+    "byNotam": false,
+    "specialAgreement": false,
+    "requestCompliance": false,
+    "country": "FI",
+    "upperLimit": {
+     "value": 3500,
+     "unit": 1,
+     "referenceDatum": 1
+    },
+    "lowerLimit": {
+     "value": 0,
+     "unit": 1,
+     "referenceDatum": 0
+    },
+    "activeUntil": "2027-04-14T23:59:00.000Z",
+    "hoursOfOperation": {
+     "operatingHours": [
+      {
+       "dayOfWeek": 0,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 1,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 2,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 3,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 4,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 5,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 6,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      }
+     ]
+    },
+    "deletable": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       24.09,
+       61.80944
+      ],
+      [
+       23.87111,
+       61.72556
+      ],
+      [
+       24.09,
+       61.72556
+      ],
+      [
+       24.09,
+       61.80944
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 490,
+   "properties": {
+    "_id": "6849b836237cb508af5885a4",
+    "name": "EFTSAV36",
+    "dataIngestion": true,
+    "type": 9,
+    "icaoClass": 8,
+    "activity": 0,
+    "onDemand": false,
+    "onRequest": false,
+    "byNotam": false,
+    "specialAgreement": false,
+    "requestCompliance": false,
+    "country": "FI",
+    "upperLimit": {
+     "value": 999,
+     "unit": 6,
+     "referenceDatum": 2
+    },
+    "lowerLimit": {
+     "value": 0,
+     "unit": 1,
+     "referenceDatum": 0
+    },
+    "hoursOfOperation": {
+     "operatingHours": [
+      {
+       "dayOfWeek": 0,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 1,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 2,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 3,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 4,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 5,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 6,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      }
+     ]
+    },
+    "deletable": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       27.3375,
+       64.08306
+      ],
+      [
+       27.09306,
+       63.99917
+      ],
+      [
+       27.46083,
+       63.95917
+      ],
+      [
+       27.3375,
+       64.08306
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 979,
+   "properties": {
+    "_id": "6b12cdf3db54586ece2cecca",
+    "name": "EFIK RMZ",
+    "dataIngestion": true,
+    "type": 6,
+    "icaoClass": 8,
+    "activity": 0,
+    "onDemand": false,
+    "onRequest": false,
+    "byNotam": false,
+    "specialAgreement": false,
+    "requestCompliance": false,
+    "country": "FI",
+    "upperLimit": {
+     "value": 4000,
+     "unit": 1,
+     "referenceDatum": 1
+    },
+    "lowerLimit": {
+     "value": 0,
+     "unit": 1,
+     "referenceDatum": 0
+    },
+    "hoursOfOperation": {
+     "operatingHours": [
+      {
+       "dayOfWeek": 0,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 1,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 2,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 3,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 4,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 5,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 6,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      }
+     ]
+    },
+    "deletable": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       23.83333,
+       60.57667
+      ],
+      [
+       23.44,
+       60.57667
+      ],
+      [
+       23.45861,
+       60.40167
+      ],
+      [
+       23.83333,
+       60.38722
+      ],
+      [
+       23.83333,
+       60.57667
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 643,
+   "properties": {
+    "_id": "6849b837237cb508af58861a",
+    "name": "EFPO TMA EAST",
+    "dataIngestion": true,
+    "type": 7,
+    "icaoClass": 3,
+    "activity": 0,
+    "onDemand": false,
+    "onRequest": false,
+    "byNotam": false,
+    "specialAgreement": false,
+    "requestCompliance": false,
+    "country": "FI",
+    "upperLimit": {
+     "value": 95,
+     "unit": 6,
+     "referenceDatum": 2
+    },
+    "lowerLimit": {
+     "value": 65,
+     "unit": 6,
+     "referenceDatum": 2
+    },
+    "frequencies": [
+     {
+      "value": "128.650",
+      "primary": false,
+      "unit": 2,
+      "name": "PORI RADAR",
+      "_id": "6849b837237cb508af58861b"
+     }
+    ],
+    "hoursOfOperation": {
+     "operatingHours": [
+      {
+       "dayOfWeek": 0,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 1,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 2,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 3,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 4,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 5,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 6,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      }
+     ]
+    },
+    "deletable": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       22.50417,
+       61.525
+      ],
+      [
+       22.45056,
+       61.1525
+      ],
+      [
+       22.59833,
+       61.17667
+      ],
+      [
+       22.62444,
+       61.4825
+      ],
+      [
+       22.50417,
+       61.525
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": 473,
+   "properties": {
+    "_id": "6849b836237cb508af5885b9",
+    "name": "EFIV CTA",
+    "dataIngestion": true,
+    "type": 26,
+    "icaoClass": 3,
+    "activity": 0,
+    "onDemand": false,
+    "onRequest": false,
+    "byNotam": false,
+    "specialAgreement": false,
+    "requestCompliance": false,
+    "country": "FI",
+    "upperLimit": {
+     "value": 95,
+     "unit": 6,
+     "referenceDatum": 2
+    },
+    "lowerLimit": {
+     "value": 65,
+     "unit": 6,
+     "referenceDatum": 2
+    },
+    "frequencies": [
+     {
+      "value": "118.000",
+      "primary": false,
+      "unit": 2,
+      "name": "IVALO TWR",
+      "_id": "6849b836237cb508af5885ba"
+     }
+    ],
+    "hoursOfOperation": {
+     "operatingHours": [
+      {
+       "dayOfWeek": 0,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 1,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 2,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 3,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 4,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 5,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      },
+      {
+       "dayOfWeek": 6,
+       "startTime": "00:00",
+       "endTime": "00:00",
+       "byNotam": false,
+       "sunrise": false,
+       "sunset": false,
+       "publicHolidaysExcluded": false
+      }
+     ]
+    },
+    "deletable": true
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       28.42833,
+       68.65917
+      ],
+      [
+       27.19444,
+       68.23639
+      ],
+      [
+       26.65444,
+       68.23083
+      ],
+      [
+       26.82,
+       68.14972
+      ],
+      [
+       27.28583,
+       68.15417
+      ],
+      [
+       28.11889,
+       68.4425
+      ],
+      [
+       28.42833,
+       68.65917
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

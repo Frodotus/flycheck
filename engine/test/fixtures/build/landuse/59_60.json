@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[24.995,62.004],[25.005,62.004],[25.005,62.0],[24.995,62.0],[24.995,62.004]]]},"properties":{"layer":"landuse","kind":"industrial","name":"Raja"},"id":2}]}

@@ -1,0 +1,92 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.18754848405436,
+          60.21675933832921
+        ]
+      },
+      "properties": {
+        "_id": "6b163da5bb2dddc2314e4f1f",
+        "start": "2026-12-07T05:00:00.000Z",
+        "end": "2026-12-14T04:59:00.000Z",
+        "latitude": 60.21675933832921,
+        "longitude": 25.18754848405436,
+        "maxAltitude": 120,
+        "radius": 1500,
+        "type": "rpas",
+        "art16Flight": false,
+        "active": true,
+        "becomingActive": false,
+        "radiusImperial": 1200,
+        "maxAltitudeImperial": 400,
+        "user": null,
+        "name": "Testi Lentäjä 1",
+        "phonenumber": "0400000001",
+        "description": "Testikuvaus"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.778633051215024,
+          61.19407680792841
+        ]
+      },
+      "properties": {
+        "_id": "6b1638dabb2dddc2314e4f13",
+        "start": "2026-12-07T04:38:00.000Z",
+        "end": "2026-12-14T05:10:00.000Z",
+        "latitude": 61.19407680792841,
+        "longitude": 28.778633051215024,
+        "maxAltitude": 120,
+        "radius": 5000,
+        "type": "rpas",
+        "art16Flight": false,
+        "active": true,
+        "becomingActive": false,
+        "radiusImperial": 13500,
+        "maxAltitudeImperial": 400,
+        "user": null,
+        "name": "Testi Lentäjä 2",
+        "phonenumber": "0400000002",
+        "description": "Kuvauslento"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.260639038897978,
+          60.629627787727884
+        ]
+      },
+      "properties": {
+        "_id": "6b163933bb2dddc2314e4f16",
+        "start": "2026-12-07T04:41:00.000Z",
+        "end": "2026-12-14T05:10:00.000Z",
+        "latitude": 60.629627787727884,
+        "longitude": 25.260639038897978,
+        "maxAltitude": 120,
+        "radius": 500,
+        "type": "rpas",
+        "art16Flight": false,
+        "active": true,
+        "becomingActive": false,
+        "radiusImperial": 150,
+        "maxAltitudeImperial": 400,
+        "user": null,
+        "name": "Testi Lentäjä 3",
+        "phonenumber": "0400000003",
+        "description": "Ilmakuvaus"
+      }
+    }
+  ]
+}

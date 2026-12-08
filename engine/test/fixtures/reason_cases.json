@@ -1,0 +1,344 @@
+[
+  {
+    "code": "not_allowed",
+    "params": {
+      "rule_set": "sil16",
+      "aircraft": "rocket",
+      "subcategory": null,
+      "uas_class": null
+    },
+    "fi": "Ei sallittu tällä alueella (SIL16 · rocket)",
+    "en": "Not allowed in this area (SIL16 · rocket)"
+  },
+  {
+    "code": "a3_dense",
+    "params": {},
+    "fi": "A3 ei sallittu tiheästi asutulla alueella – vähintään 150 m asuin-, liike-, teollisuus- ja virkistysalueista",
+    "en": "A3 not allowed in a densely populated area – at least 150 m from residential, commercial, industrial and recreational areas"
+  },
+  {
+    "code": "a3_landuse_inside",
+    "params": {
+      "land_kind": "recreational",
+      "name": null
+    },
+    "fi": "Virkistysalue – olet alueella, A3 vaatii 150 m etäisyyden",
+    "en": "Recreational area – you are inside it, A3 needs 150 m distance"
+  },
+  {
+    "code": "a3_landuse_near",
+    "params": {
+      "land_kind": "residential",
+      "name": "Väinölä",
+      "distance_m": 90.2
+    },
+    "fi": "Asuinalue Väinölä 90 m – A3 vaatii 150 m etäisyyden",
+    "en": "Residential area Väinölä 90 m – A3 needs 150 m distance"
+  },
+  {
+    "code": "a3_landuse_near",
+    "params": {
+      "land_kind": "commercial",
+      "name": null,
+      "distance_m": 1234
+    },
+    "fi": "Liikealue 1,2 km – A3 vaatii 150 m etäisyyden",
+    "en": "Commercial area 1.2 km – A3 needs 150 m distance"
+  },
+  {
+    "code": "weight_over",
+    "params": {
+      "mass_kg": 2.0,
+      "limit_kg": 1.5,
+      "dense": true
+    },
+    "fi": "Paino 2 kg ylittää sallitun 1,5 kg (tiheästi asuttu)",
+    "en": "Weight 2 kg exceeds the 1.5 kg limit (densely populated)"
+  },
+  {
+    "code": "weight_over",
+    "params": {
+      "mass_kg": 12.0,
+      "limit_kg": 10.0,
+      "dense": false
+    },
+    "fi": "Paino 12 kg ylittää sallitun 10 kg (haja-asutusalue)",
+    "en": "Weight 12 kg exceeds the 10 kg limit (sparsely populated)"
+  },
+  {
+    "code": "temp_unreadable_area",
+    "params": {
+      "name": "Hullo"
+    },
+    "fi": "Väliaikainen alue Hullo – aluetta ei voitu lukea, tarkista NOTAM",
+    "en": "Temporary area Hullo – could not be read, check NOTAM"
+  },
+  {
+    "code": "temp_becoming",
+    "params": {
+      "name": "EFR9",
+      "start": "2026-12-08T08:00:00Z"
+    },
+    "fi": "Väliaikainen alue EFR9 aktivoitumassa 8.12. 10:00",
+    "en": "Temporary area EFR9 activating 8 Dec 10:00 (Finnish time)"
+  },
+  {
+    "code": "temp_becoming",
+    "params": {
+      "name": "EFR9",
+      "start": null
+    },
+    "fi": "Väliaikainen alue EFR9 aktivoitumassa",
+    "en": "Temporary area EFR9 activating"
+  },
+  {
+    "code": "ctr_info",
+    "params": {
+      "name": "EFJY CTR"
+    },
+    "fi": "EFJY CTR – noudata UAS-vyöhykkeen ehtoja",
+    "en": "EFJY CTR – follow the UAS geographical zone conditions"
+  },
+  {
+    "code": "terrain_missing",
+    "params": {
+      "name": "Z"
+    },
+    "fi": "Maaston korkeus puuttuu – Z",
+    "en": "Terrain elevation missing – Z"
+  },
+  {
+    "code": "tsa_becoming",
+    "params": {
+      "name": "EFTSAM58"
+    },
+    "fi": "TSA EFTSAM58 aktivoitumassa – tarkista ennen lentoa",
+    "en": "TSA EFTSAM58 activating – check before flight"
+  },
+  {
+    "code": "uas_raised_floor",
+    "params": {
+      "kind": "UAS_RESTRICTIVE",
+      "name": "Z",
+      "floor_m": 40.4,
+      "max_m": 40.4
+    },
+    "fi": "Rajoittava UAS-vyöhyke Z – vain vyöhykkeen ehdoilla/luvalla – alaraja 40 m, max 40 m",
+    "en": "Restrictive UAS geographical zone Z – only under the zone's conditions/authorisation – floor 40 m, max 40 m"
+  },
+  {
+    "code": "uas_raised_floor",
+    "params": {
+      "kind": "UAS_PROHIBITING",
+      "name": "Z",
+      "floor_m": 30,
+      "max_m": 30
+    },
+    "fi": "Kieltävä UAS-vyöhyke Z – alaraja 30 m, max 30 m",
+    "en": "Prohibiting UAS geographical zone Z – floor 30 m, max 30 m"
+  },
+  {
+    "code": "prohibited",
+    "params": {
+      "name": "EFP1"
+    },
+    "fi": "Kieltoalue EFP1",
+    "en": "Prohibited area EFP1"
+  },
+  {
+    "code": "temp_unknown",
+    "params": {
+      "name": "Z1"
+    },
+    "fi": "Väliaikainen alue Z1 – aktiivisuus ei tiedossa, tarkista NOTAM",
+    "en": "Temporary area Z1 – activity unknown, check NOTAM"
+  },
+  {
+    "code": "temp_r",
+    "params": {
+      "name": "EFR1919"
+    },
+    "fi": "Väliaikainen rajoitusalue EFR1919",
+    "en": "Temporary restricted area EFR1919"
+  },
+  {
+    "code": "temp_d",
+    "params": {
+      "name": "EFD1"
+    },
+    "fi": "Väliaikainen vaara-alue EFD1 – lue alueen tiedot",
+    "en": "Temporary danger area EFD1 – read the area details"
+  },
+  {
+    "code": "temp_other",
+    "params": {
+      "name": "L"
+    },
+    "fi": "Väliaikainen alue L – tarkista NOTAM",
+    "en": "Temporary area L – check NOTAM"
+  },
+  {
+    "code": "r_unknown",
+    "params": {
+      "name": "EFR1"
+    },
+    "fi": "Rajoitusalue EFR1 – tarkista aktivointi (NOTAM)",
+    "en": "Restricted area EFR1 – check activation (NOTAM)"
+  },
+  {
+    "code": "r_area",
+    "params": {
+      "name": "EFR1"
+    },
+    "fi": "Rajoitusalue EFR1",
+    "en": "Restricted area EFR1"
+  },
+  {
+    "code": "d_area",
+    "params": {
+      "name": "EFD1"
+    },
+    "fi": "Vaara-alue EFD1 – lue alueen tiedot",
+    "en": "Danger area EFD1 – read the area details"
+  },
+  {
+    "code": "tsa_floor",
+    "params": {
+      "name": "T",
+      "floor_m": 50.0,
+      "max_m": 50.0
+    },
+    "fi": "TSA T alaraja 50 m – max 50 m",
+    "en": "TSA T floor 50 m – max 50 m"
+  },
+  {
+    "code": "rmz",
+    "params": {
+      "name": "M"
+    },
+    "fi": "RMZ M – aktiivista liikennettä, erityistä varovaisuutta",
+    "en": "RMZ M – active traffic, extra caution"
+  },
+  {
+    "code": "uas_restrictive",
+    "params": {
+      "name": "Z"
+    },
+    "fi": "Rajoittava UAS-vyöhyke Z – vain vyöhykkeen ehdoilla/luvalla",
+    "en": "Restrictive UAS geographical zone Z – only under the zone's conditions/authorisation"
+  },
+  {
+    "code": "uas_prohibiting",
+    "params": {
+      "name": "Z"
+    },
+    "fi": "Kieltävä UAS-vyöhyke Z",
+    "en": "Prohibiting UAS geographical zone Z"
+  },
+  {
+    "code": "uas_allowing",
+    "params": {
+      "name": "Z"
+    },
+    "fi": "Salliva UAS-vyöhyke Z – noudata kentän sääntöjä",
+    "en": "Permissive UAS geographical zone Z – follow the aerodrome's rules"
+  },
+  {
+    "code": "unknown_area",
+    "params": {
+      "kind": "NOTAM",
+      "name": "Q"
+    },
+    "fi": "NOTAM Q",
+    "en": "NOTAM Q"
+  },
+  {
+    "code": "temp_unreadable_list",
+    "params": {
+      "names": [
+        "a",
+        "b"
+      ]
+    },
+    "fi": "Väliaikaisia alueita ei voitu lukea: a, b – tarkista NOTAM",
+    "en": "Temporary areas could not be read: a, b – check NOTAM"
+  },
+  {
+    "code": "aerial_photo",
+    "params": {
+      "name": "A"
+    },
+    "fi": "Ilmakuvausrajoitusalue A – kuvaaminen vaatii Puolustusvoimien luvan",
+    "en": "Aerial photography restricted area A – photography needs Finnish Defence Forces permission"
+  },
+  {
+    "code": "aerodrome_near",
+    "params": {
+      "icao": "EFJY",
+      "name": "JYVÄSKYLÄ",
+      "distance_m": 2800
+    },
+    "fi": "Lentopaikka EFJY JYVÄSKYLÄ 2,8 km",
+    "en": "Aerodrome EFJY JYVÄSKYLÄ 2.8 km"
+  },
+  {
+    "code": "aerodrome_near",
+    "params": {
+      "icao": null,
+      "name": "X",
+      "distance_m": 850.4
+    },
+    "fi": "Lentopaikka X 850 m",
+    "en": "Aerodrome X 850 m"
+  },
+  {
+    "code": "stale_source",
+    "params": {
+      "source": "uas"
+    },
+    "fi": "Tieto puuttuu tai vanhentunut: uas",
+    "en": "Data missing or outdated: uas"
+  },
+  {
+    "code": "density_unknown",
+    "params": {},
+    "fi": "Asukastiheys ei tiedossa – käytetään tiheästi asutun alueen rajoja",
+    "en": "Population density unknown – using the densely populated limits"
+  },
+  {
+    "code": "dense",
+    "params": {},
+    "fi": "Tiheästi asuttu (asukastiheyden perusteella)",
+    "en": "Densely populated (based on population density)"
+  },
+  {
+    "code": "sparse",
+    "params": {},
+    "fi": "Haja-asutusalue (asukastiheyden perusteella)",
+    "en": "Sparsely populated (based on population density)"
+  },
+  {
+    "code": "vlos_exception_note",
+    "params": {},
+    "fi": "VLOS-poikkeus: FPV ilman tarkkailijaa enintään 50 m",
+    "en": "VLOS exception: FPV without an observer, max 50 m"
+  },
+  {
+    "code": "a2_note",
+    "params": {},
+    "fi": "A2: vähintään 30 m sivullisiin ihmisiin (hidas tila 5 m)",
+    "en": "A2: at least 30 m from uninvolved people (5 m in slow mode)"
+  },
+  {
+    "code": "landuse_missing",
+    "params": {},
+    "fi": "Asutusalueiden tieto puuttuu – varmista 150 m etäisyys itse",
+    "en": "Built-up area data missing – check the 150 m distance yourself"
+  },
+  {
+    "code": "a3_note",
+    "params": {},
+    "fi": "A3: pidä 150 m etäisyys asuin-, liike-, teollisuus- ja virkistysalueisiin",
+    "en": "A3: keep 150 m from residential, commercial, industrial and recreational areas"
+  }
+]

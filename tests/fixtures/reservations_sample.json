@@ -1,0 +1,177 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              26.014444444444443,
+              64.57222222222222
+            ],
+            [
+              26.691944444444445,
+              64.28694444444444
+            ],
+            [
+              26.75638888888889,
+              64.14583333333334
+            ],
+            [
+              26.43277777777778,
+              64.03583333333333
+            ],
+            [
+              26.014444444444443,
+              64.57222222222222
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "EFTSAH51",
+        "airspaceclass": "TSA",
+        "activity": "",
+        "upper": "FL 510",
+        "lower": "FL 030",
+        "upperMeters": 15500,
+        "lowerMeters": 900,
+        "notams": [],
+        "alwaysActive": false,
+        "active": true,
+        "becomingActive": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.485833333333336,
+              60.83083333333334
+            ],
+            [
+              25.49138888888889,
+              60.828611111111115
+            ],
+            [
+              25.634444444444444,
+              60.77305555555555
+            ],
+            [
+              25.841666666666665,
+              60.69222222222222
+            ],
+            [
+              25.485833333333336,
+              60.83083333333334
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "EFTSAA07",
+        "airspaceclass": "TSA",
+        "activity": "",
+        "upper": null,
+        "lower": null,
+        "upperMeters": null,
+        "lowerMeters": null,
+        "notams": [],
+        "alwaysActive": false,
+        "active": false,
+        "becomingActive": false
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.485833333333336,
+              60.83083333333334
+            ],
+            [
+              25.49138888888889,
+              60.828611111111115
+            ],
+            [
+              25.634444444444444,
+              60.77305555555555
+            ],
+            [
+              25.841666666666665,
+              60.69222222222222
+            ],
+            [
+              25.485833333333336,
+              60.83083333333334
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "EFTRAJY41",
+        "airspaceclass": "TRA",
+        "activity": "",
+        "upper": null,
+        "lower": null,
+        "upperMeters": null,
+        "lowerMeters": null,
+        "notams": [],
+        "alwaysActive": false,
+        "active": false,
+        "becomingActive": true
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.485833333333336,
+              60.83083333333334
+            ],
+            [
+              25.49138888888889,
+              60.828611111111115
+            ],
+            [
+              25.634444444444444,
+              60.77305555555555
+            ],
+            [
+              25.841666666666665,
+              60.69222222222222
+            ],
+            [
+              25.485833333333336,
+              60.83083333333334
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "EFTSAM58",
+        "airspaceclass": "TSA",
+        "activity": "",
+        "upper": null,
+        "lower": null,
+        "upperMeters": null,
+        "lowerMeters": null,
+        "notams": [],
+        "alwaysActive": true,
+        "active": false,
+        "becomingActive": false
+      }
+    }
+  ]
+}

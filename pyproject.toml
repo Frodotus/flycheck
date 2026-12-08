@@ -1,0 +1,16 @@
+[project]
+name = "lennatys"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = ["fastapi", "uvicorn", "httpx", "shapely>=2", "pyproj", "numpy", "osmium", "boto3"]
+
+[project.optional-dependencies]
+dev = ["pytest", "respx", "moto[s3]", "pyyaml"]
+
+[tool.setuptools]
+packages = ["lennatys", "lennatys.build", "lennatys.sources"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient` is deprecated"]

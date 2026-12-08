@@ -1,0 +1,48 @@
+name: "Data (monthly: full rebuild with OSM and population)"
+
+on:
+  schedule:
+    - cron: "40 3 2 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One run at a time per workflow. The workflows may overlap each other: `publish --only` merges into the
+# remote current.json right before writing it, so they never roll each other back.
+concurrency:
+  group: data-monthly
+  cancel-in-progress: false
+
+env:
+  DATA_BASE: https://data.flycheck.fi
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e .
+      - uses: actions/cache@v4
+        with:
+          path: data-out
+          key: data-out-${{ github.run_id }}
+          restore-keys: data-out-
+      - name: Pull the published tree (fails clearly when nothing is published yet, the first publish is done locally)
+        run: python -m lennatys.build.pull --base "$DATA_BASE" --out data-out
+      - name: Download the Geofabrik Finland extract
+        run: curl -fsSL -o finland-latest.osm.pbf https://download.geofabrik.de/europe/finland-latest.osm.pbf
+      - name: Full rebuild (landuse and powerlines from the pbf, population grid)
+        run: python -m lennatys.build --out data-out --no-legacy --pbf finland-latest.osm.pbf --population
+      - name: Publish to R2 (blobs, indexes, current.json last)
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: python -m lennatys.build.publish --data data-out --target r2 --only landuse,powerlines,population

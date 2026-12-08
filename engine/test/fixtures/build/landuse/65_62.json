@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[25.5,62.105],[25.51,62.105],[25.51,62.1],[25.5,62.1],[25.5,62.105]]]},"properties":{"layer":"landuse","kind":"recreational","name":null},"id":3}]}
