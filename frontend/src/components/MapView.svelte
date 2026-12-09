@@ -322,6 +322,11 @@
     setData(SOURCES.edges, edgeCollection(edgeOrigin, edges, $lang))
   })
 
+  /** Move to a linked point (a new #lat,lon link while the app is open). */
+  export function showPoint(lat: number, lon: number, zoom: number | null = null) {
+    map?.easeTo({ center: [lon, lat], zoom: zoom ?? LINK_ZOOM })
+  }
+
   /** Re-centre on own position (locate button). */
   export function recenter() {
     if (map && position) map.easeTo({ center: [position.lon, position.lat] })

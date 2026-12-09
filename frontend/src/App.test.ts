@@ -55,6 +55,26 @@ describe('App', () => {
       expect(screen.getByRole('button', { name: /^Valittu piste/ })).toBeTruthy()
       expect(location.hash).toBe('#61.01360,25.46500')
     })
+    it('a new link while the app is open (only the #hash changes): moves to that point', async () => {
+      history.replaceState(null, '', '/#61.01360,25.46500')
+      render(App); await flush()
+      h.easeTo = []
+      history.replaceState(null, '', '/#62.39962,25.60970,11')
+      window.dispatchEvent(new HashChangeEvent('hashchange')); await flush()
+      expect(vi.mocked(checkMulti).mock.calls.at(-1)!.slice(0, 2)).toEqual([62.39962, 25.6097])
+      expect(h.easeTo.at(-1)).toMatchObject({ center: [25.6097, 62.39962], zoom: 11 })
+      expect(location.hash).toBe('#62.39962,25.60970')
+    })
+    it('a hash change that is not a location (or the app\'s own) does nothing', async () => {
+      history.replaceState(null, '', '/#61.01360,25.46500')
+      render(App); await flush()
+      const n = vi.mocked(checkMulti).mock.calls.length
+      h.easeTo = []
+      window.dispatchEvent(new HashChangeEvent('hashchange')); await flush() // same point
+      history.replaceState(null, '', '/#about'); window.dispatchEvent(new HashChangeEvent('hashchange')); await flush()
+      expect(h.easeTo).toEqual([])
+      expect(vi.mocked(checkMulti).mock.calls.length).toBe(n)
+    })
     it('a tapped point goes into the address bar; back to GPS clears it', async () => {
       render(App)
       fix(60, 24); await flush()

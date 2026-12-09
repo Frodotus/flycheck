@@ -62,7 +62,19 @@
 
   onMount(() => {
     app.start(linked ? { point: linked } : {})
+    // Only the #hash changing (a link pasted or clicked while the app is open) reloads nothing: follow it here.
+    const onHash = () => {
+      const l = parseLocation(new URL(location.href))
+      if (!l) return
+      const p = app.mode === 'point' ? app.point : null
+      if (p && linkHash(p.lat, p.lon) === linkHash(l.lat, l.lon)) return // already there (or our own address-bar update)
+      mapItem = null
+      app.tapPoint(l.lat, l.lon)
+      map?.showPoint(l.lat, l.lon, l.zoom)
+    }
+    window.addEventListener('hashchange', onHash)
     return () => {
+      window.removeEventListener('hashchange', onHash)
       app.stop()
       disposeAppChecker()
     }
