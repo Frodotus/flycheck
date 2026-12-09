@@ -40,6 +40,8 @@ jobs:
         env:
           # Maanmittauslaitos open WMTS key (maastokartta, ortokuva); empty → the street map only
           VITE_MML_KEY: ${{ secrets.MML_API_KEY }}
+          # Cloudflare Web Analytics site token (website only; empty → no beacon)
+          VITE_CF_BEACON_TOKEN: ${{ secrets.CF_BEACON_TOKEN }}
       - name: Tests (after the build, pwa.test reads dist/)
         run: npm test
         working-directory: frontend

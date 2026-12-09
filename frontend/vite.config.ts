@@ -1,15 +1,25 @@
 /// <reference types="vitest/config" />
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import { svelteTesting } from '@testing-library/svelte/vite'
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { devProxy } from './dev-proxy.ts'
+
+// Cloudflare Web Analytics for the website only (cookieless; no IP addresses stored): the beacon goes into
+// index.html of the production web build. The site token comes from the deploy workflow (secret
+// CF_BEACON_TOKEN); without it (forks, self-hosting, local builds) there is no beacon.
+const cfWebAnalytics = (token: string): Plugin => ({
+  name: 'cf-web-analytics',
+  transformIndexHtml: (html: string) => html.replace('</body>',
+    `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${token}"}'></script></body>`),
+})
 
 // https://vite.dev/config/
 // `--mode app` (npm run build:app): the Tauri webview build. Relative base (assets load from the
 // app origin), its own output dir, and no service worker / manifest (the app bundles its assets).
 export default defineConfig(({ mode }) => {
   const app = mode === 'app'
+  const beacon = process.env.VITE_CF_BEACON_TOKEN ?? ''
   return {
   ...(app ? {
     base: './', build: { outDir: 'dist-app' },
@@ -20,6 +30,7 @@ export default defineConfig(({ mode }) => {
   plugins: [
     svelte(),
     svelteTesting(),
+    ...(mode === 'production' && /^[0-9a-f]{32}$/.test(beacon) ? [cfWebAnalytics(beacon)] : []),
     ...(app ? [] : [VitePWA({
       // a new version waits for the user's Päivitä (lib/update.ts registers the worker itself)
       registerType: 'prompt',

@@ -70,10 +70,12 @@ def test_privacy_page_standalone_and_states_the_facts():
     # no external resources: only links, no stylesheets, images or fonts from elsewhere
     assert not re.search(r'<(link|img|iframe)\b', html, re.I)
     pats = {
-        "fi": [r"ei käyttäjätil", r"ei analytiikkaa", r"Open-Meteo", r"api\.flycheck\.fi", r"0,01",
+        "fi": [r"ei käyttäjätil", r"Cloudflare Web Analytics", r"ei evästeitä", r"sovelluksissa ei ole analytiikkaa",
+               r"Open-Meteo", r"api\.flycheck\.fi", r"0,01",
                r"ei Flykille|Flykille ei|ilman sijaintiasi", r"ei tallenna", r"ei ole virallinen",
                r"vastuu on lennättäjällä|lennättäjä", r"OpenFreeMap", r"Maanmittauslaitos", r"data\.flycheck\.fi", r"IndexedDB"],
-        "en": [r"no accounts", r"no analytics", r"Open-Meteo", r"api\.flycheck\.fi", r"0\.01",
+        "en": [r"no accounts", r"Cloudflare Web Analytics", r"no cookies", r"apps have no analytics",
+               r"Open-Meteo", r"api\.flycheck\.fi", r"0\.01",
                r"never.*Flyk|not.*Flyk", r"FlyCheck itself stores", r"not an official authori[sz]ation",
                r"pilot is responsible", r"OpenFreeMap", r"National Land Survey|Maanmittauslaitos", r"data\.flycheck\.fi", r"IndexedDB"],
     }

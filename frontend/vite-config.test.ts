@@ -50,3 +50,30 @@ describe('app env', () => {
     expect(DEFAULTS.dataBase).toBe(c.dataBase)
   })
 })
+
+describe('web analytics (Cloudflare Web Analytics, website only)', () => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const plugin = (c: any) => (c.plugins as any[]).flat(Infinity).find((p) => p?.name === 'cf-web-analytics')
+  const TOKEN = 'ab'.repeat(16)
+  const withToken = async <T,>(t: string | undefined, f: () => Promise<T>) => {
+    const old = process.env.VITE_CF_BEACON_TOKEN
+    if (t === undefined) delete process.env.VITE_CF_BEACON_TOKEN; else process.env.VITE_CF_BEACON_TOKEN = t
+    try { return await f() } finally { if (old === undefined) delete process.env.VITE_CF_BEACON_TOKEN; else process.env.VITE_CF_BEACON_TOKEN = old }
+  }
+  it('the production web build with the token (deploy workflow secret) adds the cookieless beacon', async () => {
+    const p = plugin(await withToken(TOKEN, () => resolve('production')))
+    expect(p).toBeTruthy()
+    const html = p.transformIndexHtml('<html><head></head><body></body></html>') as string
+    expect(html).toContain(`<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${TOKEN}"}'></script></body>`)
+  })
+  it('no token (forks, self-hosting, local builds): no beacon', async () => {
+    expect(plugin(await withToken(undefined, () => resolve('production')))).toBeUndefined()
+  })
+  it('never in the store apps or local / self-hosted builds, even with a token', async () => {
+    for (const mode of ['app', 'selfhost', 'development']) expect(plugin(await withToken(TOKEN, () => resolve(mode))), mode).toBeUndefined()
+  })
+  it('the token is not in the repo', async () => {
+    const { readFileSync } = await import('node:fs')
+    expect(readFileSync('vite.config.ts', 'utf8')).not.toMatch(/[0-9a-f]{32}/)
+  })
+})

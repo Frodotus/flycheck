@@ -77,6 +77,7 @@ network fails; a stored version at least as new as the snapshot is never replace
 Production has no server of ours:
 
 - **App**: `frontend/dist` (production build) on Cloudflare Pages, project `flycheck`, at `https://flycheck.fi`.
+- **Visit counts**: the production web build carries the Cloudflare Web Analytics beacon (`vite.config.ts`, cookieless, no IP addresses stored) when the `CF_BEACON_TOKEN` secret is set; the store apps, local builds and builds without the secret do not.
 - **Data**: R2 bucket `flycheck-data` (public at `https://data.flycheck.fi`, CORS for flycheck.fi and flycheck.pages.dev, the Tauri app origins (`tauri://localhost`, `http://tauri.localhost`, `https://tauri.localhost`) and localhost:5173). Layout: `blobs/<sha256>` (gzip, immutable), `index/<set>/<sha256>.json`, `current.json` (no-cache, uploaded last).
 - **Worker** (`worker/`): `https://api.flycheck.fi/traffic?lat&lon` relays adsb.lol (edge cache 15 s, positions never logged); an optional `/flyk/*` fallback is off by default.
 - **GitHub Actions** (`.github/workflows/`) build the data and publish it to R2 (only changed blobs are uploaded), and deploy the app and the Worker. Cloudflare resources are created by `scripts/cloudflare_setup.py` (dry run by default, `--apply` to create); the Cloudflare token and the R2 keys live only in GitHub secrets (and the maintainer's local files), never in the repo.

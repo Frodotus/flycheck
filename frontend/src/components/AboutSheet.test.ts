@@ -81,7 +81,7 @@ describe('AboutSheet', () => {
     open()
     const p = screen.getByRole('region', { name: 'Yksityisyys' }).textContent ?? ''
     expect(p).toMatch(/Ei käyttäjätiliä|ei käyttäjätilejä/i)
-    expect(p).toContain('analytiikka')
+    expect(p).toMatch(/Verkkosivusto flycheck\.fi laskee käynnit Cloudflare Web Analyticsilla.*ei evästeitä.*sovelluksissa ei ole analytiikkaa/s)
     expect(p).toMatch(/Tarkka sijaintisi \(.*\) lähtee laitteelta vain kahteen paikkaan: Open-Meteo/)
     expect(p).toMatch(/FlyCheck itse ei tallenna.*kolmannen osapuolen palvelut.*voivat säilyttää palvelinlokeja/s)
     expect(p).toMatch(/30 vuorokautta.*poistaa ne/s)
@@ -96,7 +96,7 @@ describe('AboutSheet', () => {
     expect(p).toMatch(/Aineistopalvelin.*näkee suunnilleen.*katsomasi alueen.*tarkistamiesi paikkojen alueen.*GPS-sijaintisi/s)
     expect(p).toMatch(/Flyk.*ilman sijaintiasi/s)
     expect(p).toMatch(/yhteystied.*ei tallenneta/s)
-    expect(p).not.toMatch(/eväste|seuran linkki/i) // public app: no club link, no cookie
+    expect(p.replace('ei evästeitä', '')).not.toMatch(/eväste|seuran linkki/i) // public app: no club link, no cookie (only "no cookies")
   })
 
   it('privacy (en) says the same', () => {
@@ -104,7 +104,7 @@ describe('AboutSheet', () => {
     open()
     const p = screen.getByRole('region', { name: 'Privacy' }).textContent ?? ''
     expect(p).toMatch(/no accounts/i)
-    expect(p).toContain('analytics')
+    expect(p).toMatch(/website flycheck\.fi counts visits with Cloudflare Web Analytics.*no cookies.*apps have no analytics/s)
     expect(p).toMatch(/Your exact position \(.*\) leaves the device only to two places: Open-Meteo/)
     expect(p).toMatch(/FlyCheck itself stores your position on no server, but third-party services.*may keep server logs/s)
     expect(p).toMatch(/up to 30 days.*removes them/s)
@@ -118,7 +118,7 @@ describe('AboutSheet', () => {
     expect(p).toMatch(/data server.*sees roughly.*the area you are viewing.*the area of the places you check.*GPS position/s)
     expect(p).toMatch(/Flyk.*without your position/s)
     expect(p).toMatch(/contact details.*never stored/s)
-    expect(p).not.toMatch(/cookie|club link/i)
+    expect(p.replace('no cookies', '')).not.toMatch(/cookie|club link/i)
   })
 
   it('links to the privacy policy: relative on the web, absolute in the app', () => {
