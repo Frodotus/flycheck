@@ -1,33 +1,33 @@
 {
  "schema": 1,
- "generated_at": "2026-12-08T11:41:04Z",
+ "generated_at": "2026-12-08T23:28:35Z",
  "sets": {
   "airspace": {
-   "generated_at": "2026-12-08T11:41:04Z",
+   "generated_at": "2026-12-08T23:28:35Z",
    "count": 10,
    "files": [
     "airspace.json"
    ],
    "sha256": {
-    "airspace.json": "aac17620dfe1a15b780f88cc79f76b7c3423c5ce4a3fb0cd5b9dd67adee409ca"
+    "airspace.json": "b5d584a55941d9e1b45fe97080416395a7fa936ddbe59ad59b9063362d260616"
    },
    "licence": "CC BY-NC 4.0",
    "source_url": "https://s3.openaip.net/openaip-system-exports/fi_asp.geojson"
   },
   "uas": {
-   "generated_at": "2026-12-08T11:41:04Z",
+   "generated_at": "2026-12-08T23:28:35Z",
    "count": 7,
    "files": [
     "uas.json"
    ],
    "sha256": {
-    "uas.json": "59068301aa61b1c1343d06ddff36f9b1c5359d4620650ae51850ea83a74004cd"
+    "uas.json": "6d05a9c102834da61615572e6962f4f91ce45753d9a4a7be6e81042d9ea44fb9"
    },
    "licence": "see source terms",
    "source_url": "https://eservices.traficom.fi/Ilmatilasovellus/api/uas-reservations/json?lang=fi"
   },
   "aerial": {
-   "generated_at": "2026-12-08T11:41:04Z",
+   "generated_at": "2026-12-08T23:28:35Z",
    "count": 6,
    "files": [
     "aerial.json"
@@ -39,42 +39,42 @@
    "source_url": "https://puolustusvoimat.fi/en/instructions-for-aerial-photographers"
   },
   "aerodromes": {
-   "generated_at": "2026-12-08T11:41:04Z",
+   "generated_at": "2026-12-08T23:28:35Z",
    "count": 12,
    "files": [
     "aerodromes.json"
    ],
    "sha256": {
-    "aerodromes.json": "f63b8167549165e16d849c724b1bf5c9545606565fb7582d1b694c0a88b31151"
+    "aerodromes.json": "e90c5283be2d4c34f9de67db3e864507c83e71d1067ca4528bdd5db5b675293e"
    },
    "licence": "CC BY-NC 4.0",
    "source_url": "https://s3.openaip.net/openaip-system-exports/fi_apt.geojson"
   },
   "obstacles": {
-   "generated_at": "2026-12-08T11:41:04Z",
+   "generated_at": "2026-12-08T23:28:35Z",
    "count": 50,
    "files": [
     "obstacles.json"
    ],
    "sha256": {
-    "obstacles.json": "8b37b880170ebeb9f42e18f749ce7d77eafefa835eaff8e39e92e54f5b1a5beb"
+    "obstacles.json": "1b776453c37a0345509c34ce3971f2e4666a936ea8ea9694ac7018d7af41deaa"
    },
    "licence": "see source terms",
    "source_url": "https://www.ais.fi/obstacles-suomi-finland"
   },
   "landuse": {
-   "generated_at": "2026-12-08T11:41:04Z",
+   "generated_at": "2026-12-08T23:28:35Z",
    "count": 5,
    "files": [
     "landuse/50_55.json",
     "landuse/59_23.json",
     "landuse/59_60.json",
     "landuse/60_60.json",
-    "landuse/61_65.json",
-    "landuse/61_66.json",
-    "landuse/62_65.json",
-    "landuse/62_66.json",
-    "landuse/65_62.json",
+    "landuse/65_20.json",
+    "landuse/91_65.json",
+    "landuse/91_66.json",
+    "landuse/92_65.json",
+    "landuse/92_66.json",
     "landuse/index.json"
    ],
    "sha256": {
@@ -82,18 +82,18 @@
     "landuse/59_23.json": "288dfbd4bd14dd84bfe46d7ee59af94604d312aaa15a57315a4eb21915c25e90",
     "landuse/59_60.json": "59b06cd5f821100fa555d5c6af11f14a31a7af0a95724b83ad99edc3bb0bc508",
     "landuse/60_60.json": "59b06cd5f821100fa555d5c6af11f14a31a7af0a95724b83ad99edc3bb0bc508",
-    "landuse/61_65.json": "39ce4213b7b0210d94225b80829069e5529613e23b30d58cbff1a40b7a4e29be",
-    "landuse/61_66.json": "39ce4213b7b0210d94225b80829069e5529613e23b30d58cbff1a40b7a4e29be",
-    "landuse/62_65.json": "39ce4213b7b0210d94225b80829069e5529613e23b30d58cbff1a40b7a4e29be",
-    "landuse/62_66.json": "39ce4213b7b0210d94225b80829069e5529613e23b30d58cbff1a40b7a4e29be",
-    "landuse/65_62.json": "ed6e4cb7cd09e5e354273cf04f145b99523e685a8e7ff7d60209ac31cf64ce80",
-    "landuse/index.json": "b9dd3e96b50ee55657f63758731abcb1d85bbba1ff11a423ac8637f39d94f8f2"
+    "landuse/65_20.json": "2d1db39fbf045b890e8191a45dba7964a663b9c52822c69e22c0714bfc97fbe8",
+    "landuse/91_65.json": "4222c272de4c8bc1561414466812c7f13b13394264de60b48948ac00aef55c90",
+    "landuse/91_66.json": "4222c272de4c8bc1561414466812c7f13b13394264de60b48948ac00aef55c90",
+    "landuse/92_65.json": "4222c272de4c8bc1561414466812c7f13b13394264de60b48948ac00aef55c90",
+    "landuse/92_66.json": "4222c272de4c8bc1561414466812c7f13b13394264de60b48948ac00aef55c90",
+    "landuse/index.json": "0b51c8d558b6380445aa86de246d6b38681bd804d02c23c1558bfa0af2857f69"
    },
    "licence": "ODbL 1.0",
    "source_url": "https://download.geofabrik.de/europe/finland-latest.osm.pbf"
   },
   "powerlines": {
-   "generated_at": "2026-12-08T11:41:04Z",
+   "generated_at": "2026-12-08T23:28:35Z",
    "count": 1,
    "files": [
     "powerlines/60_64.json",
@@ -107,7 +107,7 @@
    "source_url": "https://download.geofabrik.de/europe/finland-latest.osm.pbf"
   },
   "population": {
-   "generated_at": "2026-12-08T11:41:04Z",
+   "generated_at": "2026-12-08T23:28:35Z",
    "count": 5,
    "files": [
     "population/50_55.json",
@@ -115,10 +115,8 @@
     "population/59_23.json",
     "population/59_60.json",
     "population/60_60.json",
-    "population/64_61.json",
-    "population/64_62.json",
-    "population/65_61.json",
-    "population/65_62.json",
+    "population/64_20.json",
+    "population/65_20.json",
     "population/index.json"
    ],
    "sha256": {
@@ -127,11 +125,9 @@
     "population/59_23.json": "97fb01e10ef7e55ad22128abce9e180b0d1982f0940f0ab656831cd33ea93652",
     "population/59_60.json": "75ffd6dec7bfc7498b262c1de330548530c958cb8103a66532ded82241f05b7b",
     "population/60_60.json": "75ffd6dec7bfc7498b262c1de330548530c958cb8103a66532ded82241f05b7b",
-    "population/64_61.json": "828a4424397df07cfe175218d954e3e5d4d9aa017f007e40266165439c6f81d3",
-    "population/64_62.json": "828a4424397df07cfe175218d954e3e5d4d9aa017f007e40266165439c6f81d3",
-    "population/65_61.json": "828a4424397df07cfe175218d954e3e5d4d9aa017f007e40266165439c6f81d3",
-    "population/65_62.json": "828a4424397df07cfe175218d954e3e5d4d9aa017f007e40266165439c6f81d3",
-    "population/index.json": "c1b1cca8b4c161993c9fc8b43b29d529cc75ca9918df8c2318f510e413244196"
+    "population/64_20.json": "ba963bfc8531b16ce5cafc02012afd08ff71d5659ee7829f30411afc506b6569",
+    "population/65_20.json": "ba963bfc8531b16ce5cafc02012afd08ff71d5659ee7829f30411afc506b6569",
+    "population/index.json": "b4a3bced4e807a8881ad2cde2166eb4225f33b2bd3f29c78fda566d12335fc7c"
    },
    "licence": "CC BY 4.0",
    "source_url": "https://geo.stat.fi/geoserver/vaestoruutu/wfs"

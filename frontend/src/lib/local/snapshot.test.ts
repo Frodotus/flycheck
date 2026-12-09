@@ -10,7 +10,7 @@ import { withSnapshot } from './snapshot'
 import { FILE_SHA, NOW, fixture, hang, mockNet, type MockNet } from './testkit'
 
 const ALL = fixture.cases[0].categories
-const GREEN = { lat: 62.12, lon: 25.505 }
+const GREEN = { lat: 60.06, lon: 25.505 }
 const GRID = ['landuse/', 'powerlines/', 'population/']
 
 let open: Checker[] = []

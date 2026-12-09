@@ -13,7 +13,7 @@ import type { MultiResult } from '../types'
 
 const ALL = fixture.cases[0].categories
 const MIN = 60_000
-const GREEN = { lat: 62.12, lon: 25.505 } // all rows voit in Python with every source loaded
+const GREEN = { lat: 60.06, lon: 25.505 } // all rows voit in Python with every source loaded
 const FAR = { lat: 63.5, lon: 28.0 } // no zones, no grid cells in the build
 
 let open: Checker[] = []
@@ -44,8 +44,9 @@ const POINT_TOL_DEG = 1e-6 / 111_000
  * Integers, strings, codes, booleans and keys exactly.
  */
 function expectSame(got: unknown, want: unknown, path = '$'): void {
-  if (typeof want === 'number' && typeof got === 'number' && !Number.isInteger(want)) {
-    const tol = /\.point\[[01]\]$/.test(path) ? POINT_TOL_DEG : 1e-9 * Math.max(1, Math.abs(want))
+  const isPoint = /\.point\[[01]\]$/.test(path)
+  if (typeof want === 'number' && typeof got === 'number' && (isPoint || !Number.isInteger(want))) {
+    const tol = isPoint ? POINT_TOL_DEG : 1e-9 * Math.max(1, Math.abs(want))
     if (!(Math.abs(got - want) <= tol)) expect(got, path).toBe(want)
     return
   }
@@ -65,11 +66,13 @@ function expectSame(got: unknown, want: unknown, path = '$'): void {
 }
 
 it('expectSame: tolerances are tight (a metre on an edge point or 1e-8 relative fails)', () => {
-  const want = { rows: [{ edges: [{ distance_m: 782.62634882469, point: [25.52, 62.12] }] }], n: 3 }
-  expectSame({ rows: [{ edges: [{ distance_m: 782.6263488247482, point: [25.52 + 1e-14, 62.12] }] }], n: 3 }, want)
-  expect(() => expectSame({ rows: [{ edges: [{ distance_m: 782.62634882469, point: [25.52 + 2e-5, 62.12] }] }], n: 3 }, want)).toThrow()
-  expect(() => expectSame({ rows: [{ edges: [{ distance_m: 782.62634882469 * (1 + 1e-8), point: [25.52, 62.12] }] }], n: 3 }, want)).toThrow()
-  expect(() => expectSame({ rows: [{ edges: [{ distance_m: 782.62634882469, point: [25.52, 62.12] }] }], n: 3 + 1e-12 }, want)).toThrow()
+  const want = { rows: [{ edges: [{ distance_m: 782.62634882469, point: [25.52, 60.06] }] }], n: 3 }
+  expectSame({ rows: [{ edges: [{ distance_m: 782.6263488247482, point: [25.52 + 1e-14, 60.06] }] }], n: 3 }, want)
+  expect(() => expectSame({ rows: [{ edges: [{ distance_m: 782.62634882469, point: [25.52 + 2e-5, 60.06] }] }], n: 3 }, want)).toThrow()
+  expect(() => expectSame({ rows: [{ edges: [{ distance_m: 782.62634882469 * (1 + 1e-8), point: [25.52, 60.06] }] }], n: 3 }, want)).toThrow()
+  expect(() => expectSame({ rows: [{ edges: [{ distance_m: 782.62634882469, point: [25.52, 60.06] }] }], n: 3 + 1e-12 }, want)).toThrow()
+  // an edge point on a whole degree: Python's JSON writes 26.0 as 26, the float noise still applies
+  expectSame({ point: [25.999999999999996, 60] }, { point: [26, 60] })
 })
 
 const noGreen = (r: MultiResult) => {
@@ -346,7 +349,7 @@ describe('I2: feed changes are notified; feed layers never draw empty for want o
     at(4 * MIN)
     await c.refresh()
     expect(seen.filter((w) => w === 'feeds')).toHaveLength(2)
-    expect((await c.layer('announcements', [25.0, 62.0, 25.6, 62.4])).features).toEqual([])
+    expect((await c.layer('announcements', [25.0, 59.9, 28.6, 62.4])).features).toEqual([])
     net.reservations = { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: null, properties: {
       name: 'EFTSA9 TESTI', airspaceclass: 'TSA', active: false, becomingActive: false, alwaysActive: false } }] }
     at(6 * MIN)
@@ -363,7 +366,7 @@ describe('I2: feed changes are notified; feed layers never draw empty for want o
       return undefined
     })
     const { c } = make(net, { waitMs: 50 })
-    const box: [number, number, number, number] = [25.0, 62.0, 25.6, 62.4]
+    const box: [number, number, number, number] = [25.0, 59.9, 28.6, 62.4]
     await expect(c.layer('temporary', box)).rejects.toBeInstanceOf(LayerUnavailable)
     await expect(c.layer('announcements', box)).rejects.toBeInstanceOf(LayerUnavailable)
     const seen: string[] = []
@@ -382,7 +385,7 @@ describe('I2: feed changes are notified; feed layers never draw empty for want o
     first.c.dispose()
     net.use((u) => (u.includes('flyk') ? hang() : undefined))
     const { c } = make(net, { indexedDB: first.factory, waitMs: 50 })
-    const box: [number, number, number, number] = [25.0, 62.0, 25.6, 62.4]
+    const box: [number, number, number, number] = [25.0, 59.9, 28.6, 62.4]
     expect((await c.layer('temporary', box)).features.map((f) => f.properties!.code)).toEqual(['EFR950'])
     expect((await c.layer('announcements', box)).features.map((f) => f.properties!.id)).toEqual(['ann-1'])
   })
@@ -566,21 +569,21 @@ describe('privacy and traffic', () => {
     const net = mockNet()
     const { c } = make(net)
     await c.ready()
-    await c.checkMulti(62.1234, 25.5678, ALL, true)
-    const withPos = net.calls.filter((u) => u.includes('62.1234'))
+    await c.checkMulti(60.0610, 25.5678, ALL, true)
+    const withPos = net.calls.filter((u) => u.includes('60.061'))
     expect(withPos.length).toBe(1)
     expect(withPos[0]).toMatch(/^https:\/\/api\.open-meteo\.com\/v1\/elevation\?/)
-    expect(await c.traffic(62.1, 25.5)).toEqual({ available: false, aircraft: [] })
+    expect(await c.traffic(60.04, 25.5)).toEqual({ available: false, aircraft: [] })
   })
 
   it('traffic through the configured relay', async () => {
     const net = mockNet()
-    const ac = { hex: 'abc', callsign: 'OH-X', lat: 62.1, lon: 25.5, alt_ft: 1000, gs_kt: 90, track: 10, seen_s: 1 }
+    const ac = { hex: 'abc', callsign: 'OH-X', lat: 60.04, lon: 25.5, alt_ft: 1000, gs_kt: 90, track: 10, seen_s: 1 }
     net.use((u) => (u.startsWith('https://relay.example/traffic') ? json({ available: true, aircraft: [ac] }) : undefined))
     const { c } = make(net, { config: { trafficUrl: 'https://relay.example/traffic' } })
     await c.ready()
-    expect(await c.traffic(62.1, 25.5)).toEqual({ available: true, aircraft: [ac] })
-    const r = await c.checkMulti(62.11, 25.51, ['a1_c0'], true)
+    expect(await c.traffic(60.04, 25.5)).toEqual({ available: true, aircraft: [ac] })
+    const r = await c.checkMulti(60.05, 25.51, ['a1_c0'], true)
     expect(r.traffic_available).toBe(true)
     expect(r.traffic_near.map((a) => a.hex)).toEqual(['abc'])
   })
@@ -612,7 +615,7 @@ describe('privacy and traffic', () => {
     const net = mockNet()
     net.use((u) => (u.startsWith('https://relay.example/') ? new Response('', { status: 502 }) : undefined))
     const { c } = make(net, { config: { trafficUrl: 'https://relay.example/traffic' } })
-    expect(await c.traffic(62.1, 25.5)).toEqual({ available: false, aircraft: [] })
+    expect(await c.traffic(60.04, 25.5)).toEqual({ available: false, aircraft: [] })
   })
 })
 
@@ -620,7 +623,7 @@ describe('layers', () => {
   it('airspace, uas, temporary, aerial, aerodromes and announcements from the loaded data', async () => {
     const { c } = make(mockNet())
     await c.ready()
-    const box: [number, number, number, number] = [25.0, 62.0, 25.6, 62.4]
+    const box: [number, number, number, number] = [25.0, 59.9, 28.6, 62.4]
     const air = await c.layer('airspace', box)
     const tsa = air.features.find((f) => f.properties!.name === 'EFTSA9 TESTI')!
     expect(tsa.properties).toMatchObject({ kind: 'TSA', reservation: 'active', source: 'openaip' })
@@ -651,13 +654,13 @@ describe('country layers never draw empty for missing data', () => {
     const changes: number[] = []
     c.onChange((what) => { if (what === 'static') changes.push(1) })
     for (const n of ['airspace', 'uas', 'aerial', 'aerodromes', 'obstacles'] as const)
-      await expect(c.layer(n, [25.0, 62.0, 25.8, 62.4]), n).rejects.toBeInstanceOf(LayerUnavailable)
+      await expect(c.layer(n, [25.0, 59.9, 28.8, 62.4]), n).rejects.toBeInstanceOf(LayerUnavailable)
     expect(changes).toEqual([])
     release()
     await c.ready()
     expect(changes).toEqual([1])
-    expect((await c.layer('airspace', [25.0, 62.0, 25.6, 62.4])).features.length).toBeGreaterThan(0)
-    expect((await c.layer('obstacles', [25.7, 61.9, 25.8, 62.0])).features.length).toBeGreaterThan(0)
+    expect((await c.layer('airspace', [25.0, 59.9, 28.6, 62.4])).features.length).toBeGreaterThan(0)
+    expect((await c.layer('obstacles', [25.7, 61.9, 25.75, 61.95])).features.length).toBeGreaterThan(0)
   })
 
   it('a set that does not match its manifest digest rejects (stays unavailable), the others draw', async () => {
@@ -667,8 +670,8 @@ describe('country layers never draw empty for missing data', () => {
       : undefined))
     const { c } = make(net)
     await c.ready()
-    await expect(c.layer('obstacles', [25.7, 61.9, 25.8, 62.0])).rejects.toBeInstanceOf(LayerUnavailable)
-    expect((await c.layer('airspace', [25.0, 62.0, 25.6, 62.4])).features.length).toBeGreaterThan(0)
+    await expect(c.layer('obstacles', [25.7, 61.9, 25.75, 61.95])).rejects.toBeInstanceOf(LayerUnavailable)
+    expect((await c.layer('airspace', [25.0, 59.9, 28.6, 62.4])).features.length).toBeGreaterThan(0)
   })
 
   it('onChange: unsubscribe stops notifications', async () => {
@@ -686,7 +689,7 @@ describe('grid and obstacle layers (lazy cells; never rule inputs)', () => {
 
   it('obstacles: points in the bbox with the /api/layers properties', async () => {
     const { c } = make(mockNet())
-    const fc = await c.layer('obstacles', [25.7, 61.9, 25.8, 62.0])
+    const fc = await c.layer('obstacles', [25.7, 61.9, 25.75, 61.95])
     const o = fc.features.find((f) => f.properties!.id === 'EFINOB 10031')!
     expect(o.geometry).toEqual({ type: 'Point', coordinates: [25.7317584521, 61.9308305888] })
     expect(o.properties).toEqual({ id: 'EFINOB 10031', type: 'Mast', height_agl_m: 108, lit: true })
@@ -742,8 +745,8 @@ describe('grid and obstacle layers (lazy cells; never rule inputs)', () => {
     const net = mockNet()
     const { c } = make(net)
     const before = await c.checkMulti(GREEN.lat, GREEN.lon, ALL, false)
-    await c.layer('landuse', [25.4, 62.05, 25.6, 62.2])
-    await c.layer('density', [25.4, 62.05, 25.6, 62.2])
+    await c.layer('landuse', [25.4, 59.99, 25.6, 60.14])
+    await c.layer('density', [25.4, 59.99, 25.6, 60.14])
     expect(await c.checkMulti(GREEN.lat, GREEN.lon, ALL, false)).toEqual(before)
   })
 })

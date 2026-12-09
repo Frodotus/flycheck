@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[28.2,62.31],[28.22,62.31],[28.22,62.3],[28.2,62.3],[28.2,62.31]],[[28.214,62.303],[28.214,62.307],[28.206,62.307],[28.206,62.303],[28.214,62.303]]]},"properties":{"layer":"landuse","kind":"residential","name":"Reika"},"id":4}]}

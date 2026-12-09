@@ -42,10 +42,10 @@ CASES = ROOT / "engine" / "test" / "fixtures" / "static_cases.json"
 
 # A residential multipolygon with a hole (relation), for holes in landuse_near.
 HOLE = """
-  <node id="101" lat="62.3000" lon="25.2000"/><node id="102" lat="62.3000" lon="25.2200"/>
-  <node id="103" lat="62.3100" lon="25.2200"/><node id="104" lat="62.3100" lon="25.2000"/>
-  <node id="105" lat="62.3030" lon="25.2060"/><node id="106" lat="62.3030" lon="25.2140"/>
-  <node id="107" lat="62.3070" lon="25.2140"/><node id="108" lat="62.3070" lon="25.2060"/>
+  <node id="101" lat="62.3000" lon="28.2000"/><node id="102" lat="62.3000" lon="28.2200"/>
+  <node id="103" lat="62.3100" lon="28.2200"/><node id="104" lat="62.3100" lon="28.2000"/>
+  <node id="105" lat="62.3030" lon="28.2060"/><node id="106" lat="62.3030" lon="28.2140"/>
+  <node id="107" lat="62.3070" lon="28.2140"/><node id="108" lat="62.3070" lon="28.2060"/>
   <way id="110"><nd ref="101"/><nd ref="102"/><nd ref="103"/><nd ref="104"/><nd ref="101"/></way>
   <way id="111"><nd ref="105"/><nd ref="106"/><nd ref="107"/><nd ref="108"/><nd ref="105"/></way>
   <relation id="120"><member type="way" ref="110" role="outer"/><member type="way" ref="111" role="inner"/>
@@ -56,8 +56,9 @@ HOLE = """
 # both sides of the lon 25.0 cell boundary, the park, inside/in the hole of the multipolygon,
 # a temporary-area point, sparse nowhere, cell-corner points.
 POINTS = [(60.1725, 24.9350), (60.1725, 24.9425), (60.1700, 24.9350), (61.7625, 24.0350),
-          (62.0020, 25.0000), (62.0020, 24.9940), (62.0020, 24.9990), (62.1025, 25.5050),
-          (62.12, 25.505), (62.3015, 25.2100), (62.3050, 25.2100), (62.3050, 25.2300),
+          (62.0020, 25.0000), (62.0020, 24.9940), (62.0020, 24.9990), (60.0401, 25.5050),
+          (60.06, 25.505),
+          (62.3015, 28.2100), (62.3050, 28.2100), (62.3050, 28.2300),
           (60.2293, 24.9119), (60.1863, 24.8669), (63.5, 28.0), (62.0, 25.0), (62.05, 25.1),
           (61.95, 24.9)]
 
@@ -90,10 +91,10 @@ EXTRA_UAS = [
      "restriction": "REQ_AUTHORISATION", "reason": ["AIR_TRAFFIC"], "applicability": _PERM,
      "geometry": [_vol({"type": "MultiPolygon", "coordinates": [
          [_sq(24.98, 61.99, 25.02, 62.01), _sq(24.995, 61.998, 25.005, 62.004)],
-         [_sq(25.49, 62.095, 25.52, 62.11)]]}, 60)]},
+         [_sq(25.49, 60.0326, 25.52, 60.0476)]]}, 60)]},
     {"identifier": "FIN903", "country": "FIN", "name": "Nostettu UAS", "type": "COMMON",
      "restriction": "REQ_AUTHORISATION", "reason": ["AIR_TRAFFIC"], "applicability": _PERM,
-     "geometry": [_vol({"type": "Polygon", "coordinates": [_sq(25.19, 62.295, 25.23, 62.315)]}, 120, 30),
+     "geometry": [_vol({"type": "Polygon", "coordinates": [_sq(28.19, 62.295, 28.23, 62.315)]}, 120, 30),
                   _vol({"type": "Polygon", "coordinates": [_sq(24.00, 61.70, 24.10, 61.75),
                                                           _sq(24.03, 61.72, 24.05, 61.73)]}, 50)]},
 ]
@@ -112,8 +113,8 @@ EXTRA_AIRSPACE = [
          [_sq(26.15, 61.0, 26.2, 61.05)]]}},
     {"type": "Feature", "properties": {"_id": "golden-tsa9", "name": "EFTSA9 TESTI", "type": 8,
                                        "lowerLimit": _lim(50, 0, 0), "upperLimit": _lim(95, 6, 1)},
-     "geometry": {"type": "Polygon", "coordinates": [_sq(25.15, 62.25, 25.30, 62.35),
-                                                     _sq(25.18, 62.29, 25.24, 62.32)]}},
+     "geometry": {"type": "Polygon", "coordinates": [_sq(28.15, 62.25, 28.30, 62.35),
+                                                     _sq(28.18, 62.29, 28.24, 62.32)]}},
 ]
 
 
@@ -133,7 +134,7 @@ def fixture_client():
     return httpx.Client(transport=httpx.MockTransport(handler), follow_redirects=True)
 
 
-LANDUSE_ONLY = [(62.0020, 24.9990 - 0.05), (62.0, 24.98), (62.3050, 25.2400), (60.18, 24.95)]
+LANDUSE_ONLY = [(62.0020, 24.9990 - 0.05), (62.0, 24.98), (62.3050, 28.2400), (60.18, 24.95)]
 
 
 def hit_json(h) -> dict:

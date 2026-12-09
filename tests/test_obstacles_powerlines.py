@@ -132,9 +132,9 @@ def obstacle_store(payloads, tmp_path):
 def test_obstacles_refresh_and_drop_rule(tmp_path):
     store = obstacle_store([csv_zip(*(row(i) for i in range(10))), csv_zip(*(row(i) for i in range(7))),
                             csv_zip(*(row(i) for i in range(8))), csv_zip()], tmp_path)
-    assert store.refresh("obstacles") and len(store.obstacles_in((25, 61, 26, 62))) == 10
-    assert not store.refresh("obstacles") and len(store.obstacles_in((25, 61, 26, 62))) == 10  # -30 %
-    assert store.refresh("obstacles") and len(store.obstacles_in((25, 61, 26, 62))) == 8  # -20 % ok
+    assert store.refresh("obstacles") and len(store.obstacles_in((25, 61, 29, 62))) == 10
+    assert not store.refresh("obstacles") and len(store.obstacles_in((25, 61, 29, 62))) == 10  # -30 %
+    assert store.refresh("obstacles") and len(store.obstacles_in((25, 61, 29, 62))) == 8  # -20 % ok
     assert not store.refresh("obstacles")  # empty
 
 
@@ -179,7 +179,7 @@ def test_filter_osm_fixture(tmp_path):
 LINE_FC = {"type": "FeatureCollection", "features": [
     {"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[25.0, 62.0], [25.1, 62.0]]},
      "properties": {"power": "line", "voltage": "110000"}},
-    {"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[26.0, 62.0], [26.1, 62.0]]},
+    {"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[29.0, 62.0], [29.1, 62.0]]},
      "properties": {"power": "minor_line", "voltage": None}}]}
 
 
@@ -213,7 +213,7 @@ def test_cache_fresh_no_download(tmp_path):
     d = Downloader()
     store = pl_store(tmp_path, d)
     assert store.refresh("powerlines") and d.calls == 0
-    assert len(store.powerlines_in((24, 61, 27, 63))) == 2
+    assert len(store.powerlines_in((24, 61, 30, 63))) == 2
     assert store.ages(NOW)["powerlines"] == pytest.approx(3 * 86400)
 
 
@@ -241,7 +241,7 @@ def test_download_failure_keeps_old_geojson(tmp_path):
     f = write_cache(tmp_path, 40)
     store = pl_store(tmp_path, Downloader(fail=True))
     assert not store.refresh("powerlines")
-    assert len(store.powerlines_in((24, 61, 27, 63))) == 2  # loaded from old cache
+    assert len(store.powerlines_in((24, 61, 30, 63))) == 2  # loaded from old cache
     assert json.loads(f.read_text()) == LINE_FC
     assert not list(tmp_path.glob("*.pbf*"))
 
@@ -261,7 +261,7 @@ def test_filter_failure_keeps_old_and_cleans_pbf(tmp_path):
 def test_no_data_at_all_works(tmp_path):
     store = pl_store(tmp_path, Downloader(fail=True))
     assert not store.refresh("powerlines")
-    assert store.powerlines_in((24, 61, 27, 63)) == []
+    assert store.powerlines_in((24, 61, 30, 63)) == []
     assert "powerlines" not in store.stale(NOW)
 
 
@@ -297,7 +297,7 @@ def layer_store(tmp_path):
 
 def test_obstacles_in_bbox(tmp_path):
     store = layer_store(tmp_path)
-    (o,) = store.obstacles_in((25.5, 61.5, 26, 62))
+    (o,) = store.obstacles_in((25.5, 61.5, 29, 62))
     assert (o.lon, o.lat) == (25.7, 61.9)
     assert (o.id, o.type, o.height_agl_m, o.lit) == ("EFINOB 1", "Mast", 108, True)
     assert len(store.obstacles_in((25.5, 61.8, 26.5, 62.5))) == 2
@@ -367,7 +367,7 @@ def test_empty_result_rejected_keeps_old(tmp_path):
     f = write_cache(tmp_path, 40)
     store = pl_store(tmp_path, Downloader(), lambda p: {"type": "FeatureCollection", "features": []})
     assert not store.refresh("powerlines")
-    assert json.loads(f.read_text()) == LINE_FC and len(store.powerlines_in((24, 61, 27, 63))) == 2
+    assert json.loads(f.read_text()) == LINE_FC and len(store.powerlines_in((24, 61, 30, 63))) == 2
 
 
 def test_big_drop_rejected_and_first_build_accepts_small(tmp_path):

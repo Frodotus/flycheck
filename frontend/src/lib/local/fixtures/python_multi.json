@@ -13,23 +13,23 @@
        [
         [
          25.52,
-         62.11
+         60.0476
         ],
         [
          25.55,
-         62.11
+         60.0476
         ],
         [
          25.55,
-         62.13
+         60.0676
         ],
         [
          25.52,
-         62.13
+         60.0676
         ],
         [
          25.52,
-         62.11
+         60.0476
         ]
        ]
       ]
@@ -136,7 +136,7 @@
  },
  "cases": [
   {
-   "lat": 62.12,
+   "lat": 60.06,
    "lon": 25.505,
    "categories": [
     "fpv_1_5",
@@ -157,7 +157,7 @@
    "expect": {
     "place": {
      "density": {
-      "grid_id": "1kmN6888E0422",
+      "grid_id": "1kmN6659E0416",
       "residents": 0
      },
      "dense": false
@@ -201,36 +201,36 @@
        {
         "name": "EFR950 TESTI",
         "kind": "R",
-        "distance_m": 782.62634882469,
+        "distance_m": 835.2211609913512,
         "bearing": "E",
         "inside": false,
         "point": [
-         25.520000022501723,
-         62.1200008129166
+         25.520000021201813,
+         60.06000085480752
         ],
         "land_kind": null
        },
        {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 1114.0211207479713,
+        "distance_m": 1380.9936352164589,
         "bearing": "S",
         "inside": false,
         "point": [
-         25.50500002272224,
-         62.110000813110574
+         25.50500003493187,
+         60.04760085097381
         ],
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 17991.471540384005,
-        "bearing": "NW",
+        "name": "Reikävyöhyke UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 30866.903158755886,
+        "bearing": "W",
         "inside": false,
         "point": [
-         25.3,
-         62.24999999999999
+         24.98,
+         60.149999999999984
         ],
         "land_kind": null
        }
@@ -261,36 +261,36 @@
        {
         "name": "EFR950 TESTI",
         "kind": "R",
-        "distance_m": 782.62634882469,
+        "distance_m": 835.2211609913512,
         "bearing": "E",
         "inside": false,
         "point": [
-         25.520000022501723,
-         62.1200008129166
+         25.520000021201813,
+         60.06000085480752
         ],
         "land_kind": null
        },
        {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 1114.0211207479713,
+        "distance_m": 1380.9936352164589,
         "bearing": "S",
         "inside": false,
         "point": [
-         25.50500002272224,
-         62.110000813110574
+         25.50500003493187,
+         60.04760085097381
         ],
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 17991.471540384005,
-        "bearing": "NW",
+        "name": "Reikävyöhyke UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 30866.903158755886,
+        "bearing": "W",
         "inside": false,
         "point": [
-         25.3,
-         62.24999999999999
+         24.98,
+         60.149999999999984
         ],
         "land_kind": null
        }
@@ -321,36 +321,36 @@
        {
         "name": "EFR950 TESTI",
         "kind": "R",
-        "distance_m": 782.62634882469,
+        "distance_m": 835.2211609913512,
         "bearing": "E",
         "inside": false,
         "point": [
-         25.520000022501723,
-         62.1200008129166
+         25.520000021201813,
+         60.06000085480752
         ],
         "land_kind": null
        },
        {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 1114.0211207479713,
+        "distance_m": 1380.9936352164589,
         "bearing": "S",
         "inside": false,
         "point": [
-         25.50500002272224,
-         62.110000813110574
+         25.50500003493187,
+         60.04760085097381
         ],
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 17991.471540384005,
-        "bearing": "NW",
+        "name": "Reikävyöhyke UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 30866.903158755886,
+        "bearing": "W",
         "inside": false,
         "point": [
-         25.3,
-         62.24999999999999
+         24.98,
+         60.149999999999984
         ],
         "land_kind": null
        }
@@ -381,36 +381,36 @@
        {
         "name": "EFR950 TESTI",
         "kind": "R",
-        "distance_m": 782.62634882469,
+        "distance_m": 835.2211609913512,
         "bearing": "E",
         "inside": false,
         "point": [
-         25.520000022501723,
-         62.1200008129166
+         25.520000021201813,
+         60.06000085480752
         ],
         "land_kind": null
        },
        {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 1114.0211207479713,
+        "distance_m": 1380.9936352164589,
         "bearing": "S",
         "inside": false,
         "point": [
-         25.50500002272224,
-         62.110000813110574
+         25.50500003493187,
+         60.04760085097381
         ],
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 17991.471540384005,
-        "bearing": "NW",
+        "name": "Reikävyöhyke UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 30866.903158755886,
+        "bearing": "W",
         "inside": false,
         "point": [
-         25.3,
-         62.24999999999999
+         24.98,
+         60.149999999999984
         ],
         "land_kind": null
        }
@@ -441,36 +441,36 @@
        {
         "name": "EFR950 TESTI",
         "kind": "R",
-        "distance_m": 782.62634882469,
+        "distance_m": 835.2211609913512,
         "bearing": "E",
         "inside": false,
         "point": [
-         25.520000022501723,
-         62.1200008129166
+         25.520000021201813,
+         60.06000085480752
         ],
         "land_kind": null
        },
        {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 1114.0211207479713,
+        "distance_m": 1380.9936352164589,
         "bearing": "S",
         "inside": false,
         "point": [
-         25.50500002272224,
-         62.110000813110574
+         25.50500003493187,
+         60.04760085097381
         ],
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 17991.471540384005,
-        "bearing": "NW",
+        "name": "Reikävyöhyke UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 30866.903158755886,
+        "bearing": "W",
         "inside": false,
         "point": [
-         25.3,
-         62.24999999999999
+         24.98,
+         60.149999999999984
         ],
         "land_kind": null
        }
@@ -501,36 +501,36 @@
        {
         "name": "EFR950 TESTI",
         "kind": "R",
-        "distance_m": 782.62634882469,
+        "distance_m": 835.2211609913512,
         "bearing": "E",
         "inside": false,
         "point": [
-         25.520000022501723,
-         62.1200008129166
+         25.520000021201813,
+         60.06000085480752
         ],
         "land_kind": null
        },
        {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 1114.0211207479713,
+        "distance_m": 1380.9936352164589,
         "bearing": "S",
         "inside": false,
         "point": [
-         25.50500002272224,
-         62.110000813110574
+         25.50500003493187,
+         60.04760085097381
         ],
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 17991.471540384005,
-        "bearing": "NW",
+        "name": "Reikävyöhyke UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 30866.903158755886,
+        "bearing": "W",
         "inside": false,
         "point": [
-         25.3,
-         62.24999999999999
+         24.98,
+         60.149999999999984
         ],
         "land_kind": null
        }
@@ -561,36 +561,36 @@
        {
         "name": "EFR950 TESTI",
         "kind": "R",
-        "distance_m": 782.62634882469,
+        "distance_m": 835.2211609913512,
         "bearing": "E",
         "inside": false,
         "point": [
-         25.520000022501723,
-         62.1200008129166
+         25.520000021201813,
+         60.06000085480752
         ],
         "land_kind": null
        },
        {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 1114.0211207479713,
+        "distance_m": 1380.9936352164589,
         "bearing": "S",
         "inside": false,
         "point": [
-         25.50500002272224,
-         62.110000813110574
+         25.50500003493187,
+         60.04760085097381
         ],
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 17991.471540384005,
-        "bearing": "NW",
+        "name": "Reikävyöhyke UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 30866.903158755886,
+        "bearing": "W",
         "inside": false,
         "point": [
-         25.3,
-         62.24999999999999
+         24.98,
+         60.149999999999984
         ],
         "land_kind": null
        }
@@ -621,36 +621,36 @@
        {
         "name": "EFR950 TESTI",
         "kind": "R",
-        "distance_m": 782.62634882469,
+        "distance_m": 835.2211609913512,
         "bearing": "E",
         "inside": false,
         "point": [
-         25.520000022501723,
-         62.1200008129166
+         25.520000021201813,
+         60.06000085480752
         ],
         "land_kind": null
        },
        {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 1114.0211207479713,
+        "distance_m": 1380.9936352164589,
         "bearing": "S",
         "inside": false,
         "point": [
-         25.50500002272224,
-         62.110000813110574
+         25.50500003493187,
+         60.04760085097381
         ],
         "land_kind": null
        },
        {
-        "name": "Nostettu UAS",
-        "kind": "UAS_RESTRICTIVE",
-        "distance_m": 84495.57331198239,
-        "bearing": "SW",
+        "name": "Reikävyöhyke UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 30866.903158755886,
+        "bearing": "W",
         "inside": false,
         "point": [
-         24.1,
-         61.749999999999986
+         24.98,
+         60.149999999999984
         ],
         "land_kind": null
        }
@@ -681,36 +681,36 @@
        {
         "name": "EFR950 TESTI",
         "kind": "R",
-        "distance_m": 782.62634882469,
+        "distance_m": 835.2211609913512,
         "bearing": "E",
         "inside": false,
         "point": [
-         25.520000022501723,
-         62.1200008129166
+         25.520000021201813,
+         60.06000085480752
         ],
         "land_kind": null
        },
        {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 1114.0211207479713,
+        "distance_m": 1380.9936352164589,
         "bearing": "S",
         "inside": false,
         "point": [
-         25.50500002272224,
-         62.110000813110574
+         25.50500003493187,
+         60.04760085097381
         ],
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 17991.471540384005,
-        "bearing": "NW",
+        "name": "Reikävyöhyke UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 30866.903158755886,
+        "bearing": "W",
         "inside": false,
         "point": [
-         25.3,
-         62.24999999999999
+         24.98,
+         60.149999999999984
         ],
         "land_kind": null
        }
@@ -741,36 +741,36 @@
        {
         "name": "EFR950 TESTI",
         "kind": "R",
-        "distance_m": 782.62634882469,
+        "distance_m": 835.2211609913512,
         "bearing": "E",
         "inside": false,
         "point": [
-         25.520000022501723,
-         62.1200008129166
+         25.520000021201813,
+         60.06000085480752
         ],
         "land_kind": null
        },
        {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 1114.0211207479713,
+        "distance_m": 1380.9936352164589,
         "bearing": "S",
         "inside": false,
         "point": [
-         25.50500002272224,
-         62.110000813110574
+         25.50500003493187,
+         60.04760085097381
         ],
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 17991.471540384005,
-        "bearing": "NW",
+        "name": "Reikävyöhyke UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 30866.903158755886,
+        "bearing": "W",
         "inside": false,
         "point": [
-         25.3,
-         62.24999999999999
+         24.98,
+         60.149999999999984
         ],
         "land_kind": null
        }
@@ -801,36 +801,36 @@
        {
         "name": "EFR950 TESTI",
         "kind": "R",
-        "distance_m": 782.62634882469,
+        "distance_m": 835.2211609913512,
         "bearing": "E",
         "inside": false,
         "point": [
-         25.520000022501723,
-         62.1200008129166
+         25.520000021201813,
+         60.06000085480752
         ],
         "land_kind": null
        },
        {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 1114.0211207479713,
+        "distance_m": 1380.9936352164589,
         "bearing": "S",
         "inside": false,
         "point": [
-         25.50500002272224,
-         62.110000813110574
+         25.50500003493187,
+         60.04760085097381
         ],
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 17991.471540384005,
-        "bearing": "NW",
+        "name": "Reikävyöhyke UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 30866.903158755886,
+        "bearing": "W",
         "inside": false,
         "point": [
-         25.3,
-         62.24999999999999
+         24.98,
+         60.149999999999984
         ],
         "land_kind": null
        }
@@ -866,36 +866,36 @@
        {
         "name": "EFR950 TESTI",
         "kind": "R",
-        "distance_m": 782.62634882469,
+        "distance_m": 835.2211609913512,
         "bearing": "E",
         "inside": false,
         "point": [
-         25.520000022501723,
-         62.1200008129166
+         25.520000021201813,
+         60.06000085480752
         ],
         "land_kind": null
        },
        {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 1114.0211207479713,
+        "distance_m": 1380.9936352164589,
         "bearing": "S",
         "inside": false,
         "point": [
-         25.50500002272224,
-         62.110000813110574
+         25.50500003493187,
+         60.04760085097381
         ],
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 17991.471540384005,
-        "bearing": "NW",
+        "name": "Reikävyöhyke UAS",
+        "kind": "UAS_PROHIBITING",
+        "distance_m": 30866.903158755886,
+        "bearing": "W",
         "inside": false,
         "point": [
-         25.3,
-         62.24999999999999
+         24.98,
+         60.149999999999984
         ],
         "land_kind": null
        }
@@ -931,36 +931,36 @@
        {
         "name": "EFR950 TESTI",
         "kind": "R",
-        "distance_m": 782.62634882469,
+        "distance_m": 835.2211609913512,
         "bearing": "E",
         "inside": false,
         "point": [
-         25.520000022501723,
-         62.1200008129166
+         25.520000021201813,
+         60.06000085480752
         ],
         "land_kind": null
        },
        {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 1114.0211207479713,
+        "distance_m": 1380.9936352164589,
         "bearing": "S",
         "inside": false,
         "point": [
-         25.50500002272224,
-         62.110000813110574
+         25.50500003493187,
+         60.04760085097381
         ],
         "land_kind": null
        },
        {
         "name": "Virkistysalue",
         "kind": "LANDUSE",
-        "distance_m": 1521.2,
+        "distance_m": 1788.0,
         "bearing": "S",
         "inside": false,
         "point": [
          25.505,
-         62.106346
+         60.043947
         ],
         "land_kind": "recreational"
        }
@@ -1062,26 +1062,26 @@
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 35883.406189541405,
-        "bearing": "NE",
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 47648.424880742066,
+        "bearing": "SW",
         "inside": false,
         "point": [
-         25.15,
-         62.24999999999999
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
+        "name": "EFR901 REIKA",
         "kind": "R",
-        "distance_m": 37019.82569191021,
-        "bearing": "NE",
+        "distance_m": 116108.27055939037,
+        "bearing": "SE",
         "inside": false,
         "point": [
-         25.52,
-         62.110000000000014
+         26.0,
+         61.04999999999998
         ],
         "land_kind": null
        }
@@ -1129,26 +1129,26 @@
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 35883.406189541405,
-        "bearing": "NE",
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 47648.424880742066,
+        "bearing": "SW",
         "inside": false,
         "point": [
-         25.15,
-         62.24999999999999
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
+        "name": "EFR901 REIKA",
         "kind": "R",
-        "distance_m": 37019.82569191021,
-        "bearing": "NE",
+        "distance_m": 116108.27055939037,
+        "bearing": "SE",
         "inside": false,
         "point": [
-         25.52,
-         62.110000000000014
+         26.0,
+         61.04999999999998
         ],
         "land_kind": null
        }
@@ -1196,26 +1196,26 @@
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 35883.406189541405,
-        "bearing": "NE",
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 47648.424880742066,
+        "bearing": "SW",
         "inside": false,
         "point": [
-         25.15,
-         62.24999999999999
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
+        "name": "EFR901 REIKA",
         "kind": "R",
-        "distance_m": 37019.82569191021,
-        "bearing": "NE",
+        "distance_m": 116108.27055939037,
+        "bearing": "SE",
         "inside": false,
         "point": [
-         25.52,
-         62.110000000000014
+         26.0,
+         61.04999999999998
         ],
         "land_kind": null
        }
@@ -1263,26 +1263,26 @@
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 35883.406189541405,
-        "bearing": "NE",
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 47648.424880742066,
+        "bearing": "SW",
         "inside": false,
         "point": [
-         25.15,
-         62.24999999999999
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
+        "name": "EFR901 REIKA",
         "kind": "R",
-        "distance_m": 37019.82569191021,
-        "bearing": "NE",
+        "distance_m": 116108.27055939037,
+        "bearing": "SE",
         "inside": false,
         "point": [
-         25.52,
-         62.110000000000014
+         26.0,
+         61.04999999999998
         ],
         "land_kind": null
        }
@@ -1330,26 +1330,26 @@
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 35883.406189541405,
-        "bearing": "NE",
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 47648.424880742066,
+        "bearing": "SW",
         "inside": false,
         "point": [
-         25.15,
-         62.24999999999999
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
+        "name": "EFR901 REIKA",
         "kind": "R",
-        "distance_m": 37019.82569191021,
-        "bearing": "NE",
+        "distance_m": 116108.27055939037,
+        "bearing": "SE",
         "inside": false,
         "point": [
-         25.52,
-         62.110000000000014
+         26.0,
+         61.04999999999998
         ],
         "land_kind": null
        }
@@ -1397,26 +1397,26 @@
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 35883.406189541405,
-        "bearing": "NE",
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 47648.424880742066,
+        "bearing": "SW",
         "inside": false,
         "point": [
-         25.15,
-         62.24999999999999
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
+        "name": "EFR901 REIKA",
         "kind": "R",
-        "distance_m": 37019.82569191021,
-        "bearing": "NE",
+        "distance_m": 116108.27055939037,
+        "bearing": "SE",
         "inside": false,
         "point": [
-         25.52,
-         62.110000000000014
+         26.0,
+         61.04999999999998
         ],
         "land_kind": null
        }
@@ -1464,26 +1464,26 @@
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 35883.406189541405,
-        "bearing": "NE",
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 47648.424880742066,
+        "bearing": "SW",
         "inside": false,
         "point": [
-         25.15,
-         62.24999999999999
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
+        "name": "EFR901 REIKA",
         "kind": "R",
-        "distance_m": 37019.82569191021,
-        "bearing": "NE",
+        "distance_m": 116108.27055939037,
+        "bearing": "SE",
         "inside": false,
         "point": [
-         25.52,
-         62.110000000000014
+         26.0,
+         61.04999999999998
         ],
         "land_kind": null
        }
@@ -1531,18 +1531,6 @@
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
-        "kind": "R",
-        "distance_m": 37019.82569191021,
-        "bearing": "NE",
-        "inside": false,
-        "point": [
-         25.52,
-         62.110000000000014
-        ],
-        "land_kind": null
-       },
-       {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
         "distance_m": 47648.424880742066,
@@ -1551,6 +1539,18 @@
         "point": [
          24.1,
          61.749999999999986
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR901 REIKA",
+        "kind": "R",
+        "distance_m": 116108.27055939037,
+        "bearing": "SE",
+        "inside": false,
+        "point": [
+         26.0,
+         61.04999999999998
         ],
         "land_kind": null
        }
@@ -1598,26 +1598,26 @@
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 35883.406189541405,
-        "bearing": "NE",
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 47648.424880742066,
+        "bearing": "SW",
         "inside": false,
         "point": [
-         25.15,
-         62.24999999999999
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
+        "name": "EFR901 REIKA",
         "kind": "R",
-        "distance_m": 37019.82569191021,
-        "bearing": "NE",
+        "distance_m": 116108.27055939037,
+        "bearing": "SE",
         "inside": false,
         "point": [
-         25.52,
-         62.110000000000014
+         26.0,
+         61.04999999999998
         ],
         "land_kind": null
        }
@@ -1665,26 +1665,26 @@
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 35883.406189541405,
-        "bearing": "NE",
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 47648.424880742066,
+        "bearing": "SW",
         "inside": false,
         "point": [
-         25.15,
-         62.24999999999999
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
+        "name": "EFR901 REIKA",
         "kind": "R",
-        "distance_m": 37019.82569191021,
-        "bearing": "NE",
+        "distance_m": 116108.27055939037,
+        "bearing": "SE",
         "inside": false,
         "point": [
-         25.52,
-         62.110000000000014
+         26.0,
+         61.04999999999998
         ],
         "land_kind": null
        }
@@ -1732,26 +1732,26 @@
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 35883.406189541405,
-        "bearing": "NE",
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 47648.424880742066,
+        "bearing": "SW",
         "inside": false,
         "point": [
-         25.15,
-         62.24999999999999
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
+        "name": "EFR901 REIKA",
         "kind": "R",
-        "distance_m": 37019.82569191021,
-        "bearing": "NE",
+        "distance_m": 116108.27055939037,
+        "bearing": "SE",
         "inside": false,
         "point": [
-         25.52,
-         62.110000000000014
+         26.0,
+         61.04999999999998
         ],
         "land_kind": null
        }
@@ -1804,26 +1804,26 @@
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 35883.406189541405,
-        "bearing": "NE",
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 47648.424880742066,
+        "bearing": "SW",
         "inside": false,
         "point": [
-         25.15,
-         62.24999999999999
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
+        "name": "EFR901 REIKA",
         "kind": "R",
-        "distance_m": 37019.82569191021,
-        "bearing": "NE",
+        "distance_m": 116108.27055939037,
+        "bearing": "SE",
         "inside": false,
         "point": [
-         25.52,
-         62.110000000000014
+         26.0,
+         61.04999999999998
         ],
         "land_kind": null
        }
@@ -1876,26 +1876,26 @@
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 35883.406189541405,
-        "bearing": "NE",
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 47648.424880742066,
+        "bearing": "SW",
         "inside": false,
         "point": [
-         25.15,
-         62.24999999999999
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
+        "name": "EFR901 REIKA",
         "kind": "R",
-        "distance_m": 37019.82569191021,
-        "bearing": "NE",
+        "distance_m": 116108.27055939037,
+        "bearing": "SE",
         "inside": false,
         "point": [
-         25.52,
-         62.110000000000014
+         26.0,
+         61.04999999999998
         ],
         "land_kind": null
        }
@@ -1988,26 +1988,26 @@
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 22435.191551570897,
-        "bearing": "N",
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 62287.06409977856,
+        "bearing": "SW",
         "inside": false,
         "point": [
-         25.15,
-         62.24999999999999
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
+        "name": "EFR901 REIKA",
         "kind": "R",
-        "distance_m": 22938.468160754983,
-        "bearing": "E",
+        "distance_m": 121235.5500985768,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.52,
-         62.110000000000014
+         26.0,
+         61.04999999999998
         ],
         "land_kind": null
        }
@@ -2053,26 +2053,26 @@
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 22435.191551570897,
-        "bearing": "N",
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 62287.06409977856,
+        "bearing": "SW",
         "inside": false,
         "point": [
-         25.15,
-         62.24999999999999
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
+        "name": "EFR901 REIKA",
         "kind": "R",
-        "distance_m": 22938.468160754983,
-        "bearing": "E",
+        "distance_m": 121235.5500985768,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.52,
-         62.110000000000014
+         26.0,
+         61.04999999999998
         ],
         "land_kind": null
        }
@@ -2118,26 +2118,26 @@
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 22435.191551570897,
-        "bearing": "N",
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 62287.06409977856,
+        "bearing": "SW",
         "inside": false,
         "point": [
-         25.15,
-         62.24999999999999
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
+        "name": "EFR901 REIKA",
         "kind": "R",
-        "distance_m": 22938.468160754983,
-        "bearing": "E",
+        "distance_m": 121235.5500985768,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.52,
-         62.110000000000014
+         26.0,
+         61.04999999999998
         ],
         "land_kind": null
        }
@@ -2183,26 +2183,26 @@
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 22435.191551570897,
-        "bearing": "N",
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 62287.06409977856,
+        "bearing": "SW",
         "inside": false,
         "point": [
-         25.15,
-         62.24999999999999
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
+        "name": "EFR901 REIKA",
         "kind": "R",
-        "distance_m": 22938.468160754983,
-        "bearing": "E",
+        "distance_m": 121235.5500985768,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.52,
-         62.110000000000014
+         26.0,
+         61.04999999999998
         ],
         "land_kind": null
        }
@@ -2243,26 +2243,26 @@
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 22435.191551570897,
-        "bearing": "N",
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 62287.06409977856,
+        "bearing": "SW",
         "inside": false,
         "point": [
-         25.15,
-         62.24999999999999
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
+        "name": "EFR901 REIKA",
         "kind": "R",
-        "distance_m": 22938.468160754983,
-        "bearing": "E",
+        "distance_m": 121235.5500985768,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.52,
-         62.110000000000014
+         26.0,
+         61.04999999999998
         ],
         "land_kind": null
        }
@@ -2303,26 +2303,26 @@
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 22435.191551570897,
-        "bearing": "N",
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 62287.06409977856,
+        "bearing": "SW",
         "inside": false,
         "point": [
-         25.15,
-         62.24999999999999
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
+        "name": "EFR901 REIKA",
         "kind": "R",
-        "distance_m": 22938.468160754983,
-        "bearing": "E",
+        "distance_m": 121235.5500985768,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.52,
-         62.110000000000014
+         26.0,
+         61.04999999999998
         ],
         "land_kind": null
        }
@@ -2363,26 +2363,26 @@
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 22435.191551570897,
-        "bearing": "N",
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 62287.06409977856,
+        "bearing": "SW",
         "inside": false,
         "point": [
-         25.15,
-         62.24999999999999
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
+        "name": "EFR901 REIKA",
         "kind": "R",
-        "distance_m": 22938.468160754983,
-        "bearing": "E",
+        "distance_m": 121235.5500985768,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.52,
-         62.110000000000014
+         26.0,
+         61.04999999999998
         ],
         "land_kind": null
        }
@@ -2423,18 +2423,6 @@
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
-        "kind": "R",
-        "distance_m": 22938.468160754983,
-        "bearing": "E",
-        "inside": false,
-        "point": [
-         25.52,
-         62.110000000000014
-        ],
-        "land_kind": null
-       },
-       {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
         "distance_m": 62287.06409977856,
@@ -2443,6 +2431,18 @@
         "point": [
          24.1,
          61.749999999999986
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFR901 REIKA",
+        "kind": "R",
+        "distance_m": 121235.5500985768,
+        "bearing": "S",
+        "inside": false,
+        "point": [
+         26.0,
+         61.04999999999998
         ],
         "land_kind": null
        }
@@ -2483,26 +2483,26 @@
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 22435.191551570897,
-        "bearing": "N",
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 62287.06409977856,
+        "bearing": "SW",
         "inside": false,
         "point": [
-         25.15,
-         62.24999999999999
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
+        "name": "EFR901 REIKA",
         "kind": "R",
-        "distance_m": 22938.468160754983,
-        "bearing": "E",
+        "distance_m": 121235.5500985768,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.52,
-         62.110000000000014
+         26.0,
+         61.04999999999998
         ],
         "land_kind": null
        }
@@ -2543,26 +2543,26 @@
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 22435.191551570897,
-        "bearing": "N",
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 62287.06409977856,
+        "bearing": "SW",
         "inside": false,
         "point": [
-         25.15,
-         62.24999999999999
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
+        "name": "EFR901 REIKA",
         "kind": "R",
-        "distance_m": 22938.468160754983,
-        "bearing": "E",
+        "distance_m": 121235.5500985768,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.52,
-         62.110000000000014
+         26.0,
+         61.04999999999998
         ],
         "land_kind": null
        }
@@ -2603,26 +2603,26 @@
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 22435.191551570897,
-        "bearing": "N",
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 62287.06409977856,
+        "bearing": "SW",
         "inside": false,
         "point": [
-         25.15,
-         62.24999999999999
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
+        "name": "EFR901 REIKA",
         "kind": "R",
-        "distance_m": 22938.468160754983,
-        "bearing": "E",
+        "distance_m": 121235.5500985768,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.52,
-         62.110000000000014
+         26.0,
+         61.04999999999998
         ],
         "land_kind": null
        }
@@ -2668,26 +2668,26 @@
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 22435.191551570897,
-        "bearing": "N",
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 62287.06409977856,
+        "bearing": "SW",
         "inside": false,
         "point": [
-         25.15,
-         62.24999999999999
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
+        "name": "EFR901 REIKA",
         "kind": "R",
-        "distance_m": 22938.468160754983,
-        "bearing": "E",
+        "distance_m": 121235.5500985768,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.52,
-         62.110000000000014
+         26.0,
+         61.04999999999998
         ],
         "land_kind": null
        }
@@ -2733,26 +2733,26 @@
         "land_kind": null
        },
        {
-        "name": "EFTSA9 TESTI",
-        "kind": "TSA",
-        "distance_m": 22435.191551570897,
-        "bearing": "N",
+        "name": "Nostettu UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 62287.06409977856,
+        "bearing": "SW",
         "inside": false,
         "point": [
-         25.15,
-         62.24999999999999
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
+        "name": "EFR901 REIKA",
         "kind": "R",
-        "distance_m": 22938.468160754983,
-        "bearing": "E",
+        "distance_m": 121235.5500985768,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.52,
-         62.110000000000014
+         26.0,
+         61.04999999999998
         ],
         "land_kind": null
        }
@@ -2778,7 +2778,7 @@
   },
   {
    "lat": 62.3015,
-   "lon": 25.21,
+   "lon": 28.21,
    "categories": [
     "fpv_1_5",
     "fpv_5",
@@ -2798,7 +2798,7 @@
    "expect": {
     "place": {
      "density": {
-      "grid_id": "1kmN6909E0407",
+      "grid_id": "1kmN6908E0562",
       "residents": 0
      },
      "dense": false
@@ -2859,36 +2859,36 @@
        {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 724.0540184658742,
+        "distance_m": 724.0125237877887,
         "bearing": "S",
         "inside": true,
         "point": [
-         25.210000011489242,
-         62.295001439214865
+         28.20999999223165,
+         62.29500143904932
         ],
         "land_kind": null
        },
        {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
-        "distance_m": 1280.9410694456415,
+        "distance_m": 1280.8676568949386,
         "bearing": "S",
         "inside": false,
         "point": [
-         25.210000035955606,
-         62.29000323862495
+         28.209999975688937,
+         62.290003238252304
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
-        "kind": "R",
-        "distance_m": 25001.242702000007,
-        "bearing": "SE",
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 169359.40325896113,
+        "bearing": "W",
         "inside": false,
         "point": [
-         25.52,
-         62.13
+         25.02,
+         62.01
         ],
         "land_kind": null
        }
@@ -2936,36 +2936,36 @@
        {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 724.0540184658742,
+        "distance_m": 724.0125237877887,
         "bearing": "S",
         "inside": true,
         "point": [
-         25.210000011489242,
-         62.295001439214865
+         28.20999999223165,
+         62.29500143904932
         ],
         "land_kind": null
        },
        {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
-        "distance_m": 1280.9410694456415,
+        "distance_m": 1280.8676568949386,
         "bearing": "S",
         "inside": false,
         "point": [
-         25.210000035955606,
-         62.29000323862495
+         28.209999975688937,
+         62.290003238252304
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
-        "kind": "R",
-        "distance_m": 25001.242702000007,
-        "bearing": "SE",
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 169359.40325896113,
+        "bearing": "W",
         "inside": false,
         "point": [
-         25.52,
-         62.13
+         25.02,
+         62.01
         ],
         "land_kind": null
        }
@@ -3013,36 +3013,36 @@
        {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 724.0540184658742,
+        "distance_m": 724.0125237877887,
         "bearing": "S",
         "inside": true,
         "point": [
-         25.210000011489242,
-         62.295001439214865
+         28.20999999223165,
+         62.29500143904932
         ],
         "land_kind": null
        },
        {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
-        "distance_m": 1280.9410694456415,
+        "distance_m": 1280.8676568949386,
         "bearing": "S",
         "inside": false,
         "point": [
-         25.210000035955606,
-         62.29000323862495
+         28.209999975688937,
+         62.290003238252304
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
-        "kind": "R",
-        "distance_m": 25001.242702000007,
-        "bearing": "SE",
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 169359.40325896113,
+        "bearing": "W",
         "inside": false,
         "point": [
-         25.52,
-         62.13
+         25.02,
+         62.01
         ],
         "land_kind": null
        }
@@ -3090,36 +3090,36 @@
        {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 724.0540184658742,
+        "distance_m": 724.0125237877887,
         "bearing": "S",
         "inside": true,
         "point": [
-         25.210000011489242,
-         62.295001439214865
+         28.20999999223165,
+         62.29500143904932
         ],
         "land_kind": null
        },
        {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
-        "distance_m": 1280.9410694456415,
+        "distance_m": 1280.8676568949386,
         "bearing": "S",
         "inside": false,
         "point": [
-         25.210000035955606,
-         62.29000323862495
+         28.209999975688937,
+         62.290003238252304
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
-        "kind": "R",
-        "distance_m": 25001.242702000007,
-        "bearing": "SE",
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 169359.40325896113,
+        "bearing": "W",
         "inside": false,
         "point": [
-         25.52,
-         62.13
+         25.02,
+         62.01
         ],
         "land_kind": null
        }
@@ -3167,36 +3167,36 @@
        {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 724.0540184658742,
+        "distance_m": 724.0125237877887,
         "bearing": "S",
         "inside": true,
         "point": [
-         25.210000011489242,
-         62.295001439214865
+         28.20999999223165,
+         62.29500143904932
         ],
         "land_kind": null
        },
        {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
-        "distance_m": 1280.9410694456415,
+        "distance_m": 1280.8676568949386,
         "bearing": "S",
         "inside": false,
         "point": [
-         25.210000035955606,
-         62.29000323862495
+         28.209999975688937,
+         62.290003238252304
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
-        "kind": "R",
-        "distance_m": 25001.242702000007,
-        "bearing": "SE",
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 169359.40325896113,
+        "bearing": "W",
         "inside": false,
         "point": [
-         25.52,
-         62.13
+         25.02,
+         62.01
         ],
         "land_kind": null
        }
@@ -3244,36 +3244,36 @@
        {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 724.0540184658742,
+        "distance_m": 724.0125237877887,
         "bearing": "S",
         "inside": true,
         "point": [
-         25.210000011489242,
-         62.295001439214865
+         28.20999999223165,
+         62.29500143904932
         ],
         "land_kind": null
        },
        {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
-        "distance_m": 1280.9410694456415,
+        "distance_m": 1280.8676568949386,
         "bearing": "S",
         "inside": false,
         "point": [
-         25.210000035955606,
-         62.29000323862495
+         28.209999975688937,
+         62.290003238252304
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
-        "kind": "R",
-        "distance_m": 25001.242702000007,
-        "bearing": "SE",
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 169359.40325896113,
+        "bearing": "W",
         "inside": false,
         "point": [
-         25.52,
-         62.13
+         25.02,
+         62.01
         ],
         "land_kind": null
        }
@@ -3321,36 +3321,36 @@
        {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 724.0540184658742,
+        "distance_m": 724.0125237877887,
         "bearing": "S",
         "inside": true,
         "point": [
-         25.210000011489242,
-         62.295001439214865
+         28.20999999223165,
+         62.29500143904932
         ],
         "land_kind": null
        },
        {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
-        "distance_m": 1280.9410694456415,
+        "distance_m": 1280.8676568949386,
         "bearing": "S",
         "inside": false,
         "point": [
-         25.210000035955606,
-         62.29000323862495
+         28.209999975688937,
+         62.290003238252304
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
-        "kind": "R",
-        "distance_m": 25001.242702000007,
-        "bearing": "SE",
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 169359.40325896113,
+        "bearing": "W",
         "inside": false,
         "point": [
-         25.52,
-         62.13
+         25.02,
+         62.01
         ],
         "land_kind": null
        }
@@ -3386,38 +3386,38 @@
       ],
       "edges": [
        {
-        "name": "EFR950 TESTI",
-        "kind": "R",
-        "distance_m": 25001.242702000007,
-        "bearing": "SE",
-        "inside": false,
-        "point": [
-         25.52,
-         62.13
-        ],
-        "land_kind": null
-       },
-       {
         "name": "Kaksiosainen UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 25834.893438429463,
-        "bearing": "SE",
+        "distance_m": 169359.40325896113,
+        "bearing": "W",
         "inside": false,
         "point": [
-         25.49,
-         62.10999999999999
+         25.02,
+         62.01
         ],
         "land_kind": null
        },
        {
-        "name": "Nostettu UAS",
-        "kind": "UAS_RESTRICTIVE",
-        "distance_m": 84565.62033004448,
+        "name": "EFR901 REIKA",
+        "kind": "R",
+        "distance_m": 175357.8999991853,
         "bearing": "SW",
         "inside": false,
         "point": [
-         24.1,
-         61.749999999999986
+         26.2,
+         61.04999999999999
+        ],
+        "land_kind": null
+       },
+       {
+        "name": "EFTSAV36",
+        "kind": "TSA",
+        "distance_m": 188521.22332713648,
+        "bearing": "N",
+        "inside": false,
+        "point": [
+         27.46083,
+         63.95917
         ],
         "land_kind": null
        }
@@ -3465,36 +3465,36 @@
        {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 724.0540184658742,
+        "distance_m": 724.0125237877887,
         "bearing": "S",
         "inside": true,
         "point": [
-         25.210000011489242,
-         62.295001439214865
+         28.20999999223165,
+         62.29500143904932
         ],
         "land_kind": null
        },
        {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
-        "distance_m": 1280.9410694456415,
+        "distance_m": 1280.8676568949386,
         "bearing": "S",
         "inside": false,
         "point": [
-         25.210000035955606,
-         62.29000323862495
+         28.209999975688937,
+         62.290003238252304
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
-        "kind": "R",
-        "distance_m": 25001.242702000007,
-        "bearing": "SE",
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 169359.40325896113,
+        "bearing": "W",
         "inside": false,
         "point": [
-         25.52,
-         62.13
+         25.02,
+         62.01
         ],
         "land_kind": null
        }
@@ -3542,36 +3542,36 @@
        {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 724.0540184658742,
+        "distance_m": 724.0125237877887,
         "bearing": "S",
         "inside": true,
         "point": [
-         25.210000011489242,
-         62.295001439214865
+         28.20999999223165,
+         62.29500143904932
         ],
         "land_kind": null
        },
        {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
-        "distance_m": 1280.9410694456415,
+        "distance_m": 1280.8676568949386,
         "bearing": "S",
         "inside": false,
         "point": [
-         25.210000035955606,
-         62.29000323862495
+         28.209999975688937,
+         62.290003238252304
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
-        "kind": "R",
-        "distance_m": 25001.242702000007,
-        "bearing": "SE",
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 169359.40325896113,
+        "bearing": "W",
         "inside": false,
         "point": [
-         25.52,
-         62.13
+         25.02,
+         62.01
         ],
         "land_kind": null
        }
@@ -3619,36 +3619,36 @@
        {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 724.0540184658742,
+        "distance_m": 724.0125237877887,
         "bearing": "S",
         "inside": true,
         "point": [
-         25.210000011489242,
-         62.295001439214865
+         28.20999999223165,
+         62.29500143904932
         ],
         "land_kind": null
        },
        {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
-        "distance_m": 1280.9410694456415,
+        "distance_m": 1280.8676568949386,
         "bearing": "S",
         "inside": false,
         "point": [
-         25.210000035955606,
-         62.29000323862495
+         28.209999975688937,
+         62.290003238252304
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
-        "kind": "R",
-        "distance_m": 25001.242702000007,
-        "bearing": "SE",
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 169359.40325896113,
+        "bearing": "W",
         "inside": false,
         "point": [
-         25.52,
-         62.13
+         25.02,
+         62.01
         ],
         "land_kind": null
        }
@@ -3701,36 +3701,36 @@
        {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 724.0540184658742,
+        "distance_m": 724.0125237877887,
         "bearing": "S",
         "inside": true,
         "point": [
-         25.210000011489242,
-         62.295001439214865
+         28.20999999223165,
+         62.29500143904932
         ],
         "land_kind": null
        },
        {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
-        "distance_m": 1280.9410694456415,
+        "distance_m": 1280.8676568949386,
         "bearing": "S",
         "inside": false,
         "point": [
-         25.210000035955606,
-         62.29000323862495
+         28.209999975688937,
+         62.290003238252304
         ],
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
-        "kind": "R",
-        "distance_m": 25001.242702000007,
-        "bearing": "SE",
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 169359.40325896113,
+        "bearing": "W",
         "inside": false,
         "point": [
-         25.52,
-         62.13
+         25.02,
+         62.01
         ],
         "land_kind": null
        }
@@ -3801,7 +3801,7 @@
         "bearing": "S",
         "inside": true,
         "point": [
-         25.21,
+         28.21,
          62.298654
         ],
         "land_kind": "residential"
@@ -3809,24 +3809,24 @@
        {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 724.0540184658742,
+        "distance_m": 724.0125237877887,
         "bearing": "S",
         "inside": true,
         "point": [
-         25.210000011489242,
-         62.295001439214865
+         28.20999999223165,
+         62.29500143904932
         ],
         "land_kind": null
        },
        {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
-        "distance_m": 1280.9410694456415,
+        "distance_m": 1280.8676568949386,
         "bearing": "S",
         "inside": false,
         "point": [
-         25.210000035955606,
-         62.29000323862495
+         28.209999975688937,
+         62.290003238252304
         ],
         "land_kind": null
        }
@@ -3926,14 +3926,14 @@
         "land_kind": null
        },
        {
-        "name": "EFR43 HÄSTÖ-BUSÖ",
-        "kind": "R",
-        "distance_m": 93861.72447328971,
-        "bearing": "W",
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 33848.38421701823,
+        "bearing": "SE",
         "inside": false,
         "point": [
-         23.38028,
-         59.850000000000016
+         25.49,
+         60.0476
         ],
         "land_kind": null
        }
@@ -4002,14 +4002,14 @@
         "land_kind": null
        },
        {
-        "name": "EFR43 HÄSTÖ-BUSÖ",
-        "kind": "R",
-        "distance_m": 93861.72447328971,
-        "bearing": "W",
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 33848.38421701823,
+        "bearing": "SE",
         "inside": false,
         "point": [
-         23.38028,
-         59.850000000000016
+         25.49,
+         60.0476
         ],
         "land_kind": null
        }
@@ -4062,14 +4062,14 @@
         "land_kind": null
        },
        {
-        "name": "EFR43 HÄSTÖ-BUSÖ",
-        "kind": "R",
-        "distance_m": 93861.72447328971,
-        "bearing": "W",
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 33848.38421701823,
+        "bearing": "SE",
         "inside": false,
         "point": [
-         23.38028,
-         59.850000000000016
+         25.49,
+         60.0476
         ],
         "land_kind": null
        }
@@ -4138,14 +4138,14 @@
         "land_kind": null
        },
        {
-        "name": "EFR43 HÄSTÖ-BUSÖ",
-        "kind": "R",
-        "distance_m": 93861.72447328971,
-        "bearing": "W",
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 33848.38421701823,
+        "bearing": "SE",
         "inside": false,
         "point": [
-         23.38028,
-         59.850000000000016
+         25.49,
+         60.0476
         ],
         "land_kind": null
        }
@@ -4198,14 +4198,14 @@
         "land_kind": null
        },
        {
-        "name": "EFR43 HÄSTÖ-BUSÖ",
-        "kind": "R",
-        "distance_m": 93861.72447328971,
-        "bearing": "W",
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 33848.38421701823,
+        "bearing": "SE",
         "inside": false,
         "point": [
-         23.38028,
-         59.850000000000016
+         25.49,
+         60.0476
         ],
         "land_kind": null
        }
@@ -4274,14 +4274,14 @@
         "land_kind": null
        },
        {
-        "name": "EFR43 HÄSTÖ-BUSÖ",
-        "kind": "R",
-        "distance_m": 93861.72447328971,
-        "bearing": "W",
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 33848.38421701823,
+        "bearing": "SE",
         "inside": false,
         "point": [
-         23.38028,
-         59.850000000000016
+         25.49,
+         60.0476
         ],
         "land_kind": null
        }
@@ -4334,14 +4334,14 @@
         "land_kind": null
        },
        {
-        "name": "EFR43 HÄSTÖ-BUSÖ",
-        "kind": "R",
-        "distance_m": 93861.72447328971,
-        "bearing": "W",
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 33848.38421701823,
+        "bearing": "SE",
         "inside": false,
         "point": [
-         23.38028,
-         59.850000000000016
+         25.49,
+         60.0476
         ],
         "land_kind": null
        }
@@ -4394,14 +4394,14 @@
         "land_kind": null
        },
        {
-        "name": "EFR43 HÄSTÖ-BUSÖ",
-        "kind": "R",
-        "distance_m": 93861.72447328971,
-        "bearing": "W",
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 33848.38421701823,
+        "bearing": "SE",
         "inside": false,
         "point": [
-         23.38028,
-         59.850000000000016
+         25.49,
+         60.0476
         ],
         "land_kind": null
        }
@@ -4472,14 +4472,14 @@
         "land_kind": null
        },
        {
-        "name": "EFR43 HÄSTÖ-BUSÖ",
-        "kind": "R",
-        "distance_m": 93861.72447328971,
-        "bearing": "W",
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 33848.38421701823,
+        "bearing": "SE",
         "inside": false,
         "point": [
-         23.38028,
-         59.850000000000016
+         25.49,
+         60.0476
         ],
         "land_kind": null
        }
@@ -4532,14 +4532,14 @@
         "land_kind": null
        },
        {
-        "name": "EFR43 HÄSTÖ-BUSÖ",
-        "kind": "R",
-        "distance_m": 93861.72447328971,
-        "bearing": "W",
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 33848.38421701823,
+        "bearing": "SE",
         "inside": false,
         "point": [
-         23.38028,
-         59.850000000000016
+         25.49,
+         60.0476
         ],
         "land_kind": null
        }
@@ -4592,14 +4592,14 @@
         "land_kind": null
        },
        {
-        "name": "EFR43 HÄSTÖ-BUSÖ",
-        "kind": "R",
-        "distance_m": 93861.72447328971,
-        "bearing": "W",
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 33848.38421701823,
+        "bearing": "SE",
         "inside": false,
         "point": [
-         23.38028,
-         59.850000000000016
+         25.49,
+         60.0476
         ],
         "land_kind": null
        }
@@ -4657,14 +4657,14 @@
         "land_kind": null
        },
        {
-        "name": "EFR43 HÄSTÖ-BUSÖ",
-        "kind": "R",
-        "distance_m": 93861.72447328971,
-        "bearing": "W",
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 33848.38421701823,
+        "bearing": "SE",
         "inside": false,
         "point": [
-         23.38028,
-         59.850000000000016
+         25.49,
+         60.0476
         ],
         "land_kind": null
        }
@@ -4822,11 +4822,11 @@
        {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
-        "distance_m": 187637.3041440799,
-        "bearing": "SW",
+        "distance_m": 128359.08616313395,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.3,
+         28.15,
          62.35
         ],
         "land_kind": null
@@ -4834,11 +4834,11 @@
        {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 192956.58843347494,
-        "bearing": "SW",
+        "distance_m": 132384.87889869625,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.23,
+         28.19,
          62.315000000000005
         ],
         "land_kind": null
@@ -4882,11 +4882,11 @@
        {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
-        "distance_m": 187637.3041440799,
-        "bearing": "SW",
+        "distance_m": 128359.08616313395,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.3,
+         28.15,
          62.35
         ],
         "land_kind": null
@@ -4894,11 +4894,11 @@
        {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 192956.58843347494,
-        "bearing": "SW",
+        "distance_m": 132384.87889869625,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.23,
+         28.19,
          62.315000000000005
         ],
         "land_kind": null
@@ -4942,11 +4942,11 @@
        {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
-        "distance_m": 187637.3041440799,
-        "bearing": "SW",
+        "distance_m": 128359.08616313395,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.3,
+         28.15,
          62.35
         ],
         "land_kind": null
@@ -4954,11 +4954,11 @@
        {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 192956.58843347494,
-        "bearing": "SW",
+        "distance_m": 132384.87889869625,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.23,
+         28.19,
          62.315000000000005
         ],
         "land_kind": null
@@ -5002,11 +5002,11 @@
        {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
-        "distance_m": 187637.3041440799,
-        "bearing": "SW",
+        "distance_m": 128359.08616313395,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.3,
+         28.15,
          62.35
         ],
         "land_kind": null
@@ -5014,11 +5014,11 @@
        {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 192956.58843347494,
-        "bearing": "SW",
+        "distance_m": 132384.87889869625,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.23,
+         28.19,
          62.315000000000005
         ],
         "land_kind": null
@@ -5062,11 +5062,11 @@
        {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
-        "distance_m": 187637.3041440799,
-        "bearing": "SW",
+        "distance_m": 128359.08616313395,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.3,
+         28.15,
          62.35
         ],
         "land_kind": null
@@ -5074,11 +5074,11 @@
        {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 192956.58843347494,
-        "bearing": "SW",
+        "distance_m": 132384.87889869625,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.23,
+         28.19,
          62.315000000000005
         ],
         "land_kind": null
@@ -5122,11 +5122,11 @@
        {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
-        "distance_m": 187637.3041440799,
-        "bearing": "SW",
+        "distance_m": 128359.08616313395,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.3,
+         28.15,
          62.35
         ],
         "land_kind": null
@@ -5134,11 +5134,11 @@
        {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 192956.58843347494,
-        "bearing": "SW",
+        "distance_m": 132384.87889869625,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.23,
+         28.19,
          62.315000000000005
         ],
         "land_kind": null
@@ -5182,11 +5182,11 @@
        {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
-        "distance_m": 187637.3041440799,
-        "bearing": "SW",
+        "distance_m": 128359.08616313395,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.3,
+         28.15,
          62.35
         ],
         "land_kind": null
@@ -5194,11 +5194,11 @@
        {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 192956.58843347494,
-        "bearing": "SW",
+        "distance_m": 132384.87889869625,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.23,
+         28.19,
          62.315000000000005
         ],
         "land_kind": null
@@ -5240,26 +5240,26 @@
         "land_kind": null
        },
        {
-        "name": "EFR950 TESTI",
-        "kind": "R",
-        "distance_m": 197191.13179701133,
+        "name": "Kaksiosainen UAS",
+        "kind": "UAS_RESTRICTIVE",
+        "distance_m": 225185.0489211917,
         "bearing": "SW",
         "inside": false,
         "point": [
-         25.55,
-         62.13
+         25.02,
+         62.01
         ],
         "land_kind": null
        },
        {
-        "name": "Kaksiosainen UAS",
+        "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 199910.22271330102,
+        "distance_m": 279292.6779439885,
         "bearing": "SW",
         "inside": false,
         "point": [
-         25.52,
-         62.110000000000014
+         24.1,
+         61.749999999999986
         ],
         "land_kind": null
        }
@@ -5302,11 +5302,11 @@
        {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
-        "distance_m": 187637.3041440799,
-        "bearing": "SW",
+        "distance_m": 128359.08616313395,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.3,
+         28.15,
          62.35
         ],
         "land_kind": null
@@ -5314,11 +5314,11 @@
        {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 192956.58843347494,
-        "bearing": "SW",
+        "distance_m": 132384.87889869625,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.23,
+         28.19,
          62.315000000000005
         ],
         "land_kind": null
@@ -5362,11 +5362,11 @@
        {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
-        "distance_m": 187637.3041440799,
-        "bearing": "SW",
+        "distance_m": 128359.08616313395,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.3,
+         28.15,
          62.35
         ],
         "land_kind": null
@@ -5374,11 +5374,11 @@
        {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 192956.58843347494,
-        "bearing": "SW",
+        "distance_m": 132384.87889869625,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.23,
+         28.19,
          62.315000000000005
         ],
         "land_kind": null
@@ -5422,11 +5422,11 @@
        {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
-        "distance_m": 187637.3041440799,
-        "bearing": "SW",
+        "distance_m": 128359.08616313395,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.3,
+         28.15,
          62.35
         ],
         "land_kind": null
@@ -5434,11 +5434,11 @@
        {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 192956.58843347494,
-        "bearing": "SW",
+        "distance_m": 132384.87889869625,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.23,
+         28.19,
          62.315000000000005
         ],
         "land_kind": null
@@ -5487,11 +5487,11 @@
        {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
-        "distance_m": 187637.3041440799,
-        "bearing": "SW",
+        "distance_m": 128359.08616313395,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.3,
+         28.15,
          62.35
         ],
         "land_kind": null
@@ -5499,11 +5499,11 @@
        {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 192956.58843347494,
-        "bearing": "SW",
+        "distance_m": 132384.87889869625,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.23,
+         28.19,
          62.315000000000005
         ],
         "land_kind": null
@@ -5552,11 +5552,11 @@
        {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
-        "distance_m": 187637.3041440799,
-        "bearing": "SW",
+        "distance_m": 128359.08616313395,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.3,
+         28.15,
          62.35
         ],
         "land_kind": null
@@ -5564,11 +5564,11 @@
        {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 192956.58843347494,
-        "bearing": "SW",
+        "distance_m": 132384.87889869625,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.23,
+         28.19,
          62.315000000000005
         ],
         "land_kind": null
@@ -5653,11 +5653,11 @@
        {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
-        "distance_m": 187637.3041440799,
-        "bearing": "SW",
+        "distance_m": 128359.08616313395,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.3,
+         28.15,
          62.35
         ],
         "land_kind": null
@@ -5665,11 +5665,11 @@
        {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 192956.58843347494,
-        "bearing": "SW",
+        "distance_m": 132384.87889869625,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.23,
+         28.19,
          62.315000000000005
         ],
         "land_kind": null
@@ -5713,11 +5713,11 @@
        {
         "name": "EFTSA9 TESTI",
         "kind": "TSA",
-        "distance_m": 187637.3041440799,
-        "bearing": "SW",
+        "distance_m": 128359.08616313395,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.3,
+         28.15,
          62.35
         ],
         "land_kind": null
@@ -5725,11 +5725,11 @@
        {
         "name": "Nostettu UAS",
         "kind": "UAS_RESTRICTIVE",
-        "distance_m": 192956.58843347494,
-        "bearing": "SW",
+        "distance_m": 132384.87889869625,
+        "bearing": "S",
         "inside": false,
         "point": [
-         25.23,
+         28.19,
          62.315000000000005
         ],
         "land_kind": null

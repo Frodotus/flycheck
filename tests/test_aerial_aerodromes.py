@@ -39,7 +39,7 @@ def pm(name, *rings, desc="<![CDATA[ORG MAASK POC Matti Meikalainen SPOSTI matti
 
 
 SQ = "25.0,62.0,0 25.1,62.0,0 25.1,62.1,0 25.0,62.1,0 25.0,62.0,0"
-SQ2 = "26.0,62.0,0 26.1,62.0,0 26.1,62.1,0 26.0,62.1,0 26.0,62.0,0"
+SQ2 = "29.0,62.0,0 29.1,62.0,0 29.1,62.1,0 29.0,62.1,0 29.0,62.0,0"
 KML = '<?xml version="1.0"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document>{}</Document></kml>'
 
 
@@ -74,7 +74,7 @@ def test_parse_multigeometry_and_no_description_retained():
     areas = parse_aerial(kmz(KML.format(pm("PSPR Riihimäki", SQ, SQ2))))
     (a,) = areas
     assert a.name == "PSPR Riihimäki" and a.geom.geom_type == "MultiPolygon"
-    assert a.geom.contains(Point(25.05, 62.05)) and a.geom.contains(Point(26.05, 62.05))
+    assert a.geom.contains(Point(25.05, 62.05)) and a.geom.contains(Point(29.05, 62.05))
     assert set(vars(a)) == {"name", "geom"} or {f for f in a.__dataclass_fields__} == {"name", "geom"}
     assert "matti" not in repr(a).lower() and "MAASK" not in repr(a)
 

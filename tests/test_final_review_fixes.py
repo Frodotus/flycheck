@@ -271,7 +271,7 @@ def test_child_killed_keeps_old_cache_and_backoff(tmp_path):
     store = runner_store(tmp_path, Counting(py("import os,signal; os.kill(os.getpid(), signal.SIGKILL)")))
     assert store.refresh("powerlines") is False  # e.g. OOM-killed: only the child dies
     assert json.loads(f.read_text()) == LINE_FC
-    assert len(store.powerlines_in((24, 61, 27, 63))) == 2
+    assert len(store.powerlines_in((24, 61, 30, 63))) == 2
     assert (tmp_path / "powerlines.attempt").exists()
     store.refresh("powerlines")
     assert runs == [1]  # 7-day backoff still applies

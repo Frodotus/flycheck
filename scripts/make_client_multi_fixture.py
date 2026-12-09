@@ -37,7 +37,7 @@ def _sq(x0, y0, x1, y1):
 
 
 SUPPLEMENTS = {"type": "FeatureCollection", "features": [
-    {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": _sq(25.52, 62.11, 25.55, 62.13)},
+    {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": _sq(25.52, 60.0476, 25.55, 60.0676)},
      "properties": {"code": "EFR950", "name": "EFR950 TESTI", "airspaceclass": "TEMPO R", "lower": "GND",
                     "upper": "2000 FT MSL", "start": "2026-12-08T06:00:00Z", "end": "2026-12-09T18:00:00Z",
                     "active": True, "becomingActive": False}},
@@ -61,8 +61,8 @@ RESERVATIONS = {"type": "FeatureCollection", "features": [
 ]}
 
 ALL = list(CATEGORIES)
-CASES = [(62.12, 25.505, ALL, True), (61.95, 24.9, ALL, True), (62.05, 25.1, ALL, False),
-         (62.3015, 25.21, ALL, True), (60.1725, 24.935, ALL, True), (63.5, 28.0, ALL, True),
+CASES = [(60.06, 25.505, ALL, True), (61.95, 24.9, ALL, True), (62.05, 25.1, ALL, False),
+         (62.3015, 28.21, ALL, True), (60.1725, 24.935, ALL, True), (63.5, 28.0, ALL, True),
          (63.5, 28.0, ["a1_c0", "fpv_5"], False)]
 
 
