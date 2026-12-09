@@ -204,14 +204,14 @@
   .locate {
     position: absolute; z-index: 5;
     right: calc(10px + env(safe-area-inset-right));
-    bottom: calc(40px + env(safe-area-inset-bottom));
+    bottom: calc(20px + env(safe-area-inset-bottom));
     width: 52px; height: 52px; border-radius: 14px; font-size: 22px;
     color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center;
   }
   .layers {
     position: absolute; z-index: 5;
     right: calc(70px + env(safe-area-inset-right)); /* beside the locate button: the altitude bar sits above it */
-    bottom: calc(40px + env(safe-area-inset-bottom));
+    bottom: calc(20px + env(safe-area-inset-bottom));
     width: 52px; height: 52px; border-radius: 14px; color: var(--muted); cursor: pointer;
     display: flex; align-items: center; justify-content: center;
   }

@@ -13,7 +13,7 @@
 <style>
   .banner {
     position: absolute; z-index: 15; left: 50%; transform: translateX(-50%);
-    bottom: calc(88px + env(safe-area-inset-bottom));
+    bottom: calc(68px + env(safe-area-inset-bottom));
     display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; border-radius: 14px;
     max-width: calc(100% - 24px); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); font-size: 14px;
   }

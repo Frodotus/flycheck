@@ -62,13 +62,13 @@
 <style>
   .anchor {
     position: absolute; width: 0; height: 0; pointer-events: none;
-    right: calc(10px + env(safe-area-inset-right)); bottom: calc(110px + env(safe-area-inset-bottom));
+    right: calc(10px + env(safe-area-inset-right)); bottom: calc(90px + env(safe-area-inset-bottom));
   }
   .greyed { filter: grayscale(1); opacity: 0.6; }
   .gauge {
     /* below the panel (z 10): row values outrank the bar; App hides it when there is no room */
     position: absolute; z-index: 9; right: calc(10px + env(safe-area-inset-right));
-    bottom: calc(110px + env(safe-area-inset-bottom));
+    bottom: calc(90px + env(safe-area-inset-bottom));
     width: 40px; height: min(240px, 34dvh); border-radius: 16px;
   }
   .plane { position: absolute; top: 2px; left: 0; right: 0; text-align: center; font-size: 15px; filter: drop-shadow(0 1px 2px #000); }
