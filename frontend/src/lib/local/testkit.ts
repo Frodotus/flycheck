@@ -36,6 +36,8 @@ export interface MockNet {
   supplements: unknown
   announcements: unknown
   reservations: unknown
+  /** Flyk airspaces feed (R/D/P activity). */
+  airspaces: unknown
   elevation: number
   /** Layout served (default 2: current.json -> index/<set>/<sha>.json -> blobs/<sha>). */
   schema: 1 | 2
@@ -93,6 +95,9 @@ export function mockNet(): MockNet {
     supplements: fixture.feeds.supplements,
     announcements: fixture.feeds.announcements,
     reservations: fixture.feeds.reservations,
+    airspaces: { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: null, properties: {
+      name: 'EFR999 NOWHERE', code: 'EFR999', airspaceclass: 'Restricted', activity: 'H24', active: true, becomingActive: false, alwaysActive: true,
+    } }] },
     elevation: fixture.elevation_m,
     schema: 2,
     changed: {},
@@ -175,6 +180,7 @@ export function mockNet(): MockNet {
       if (url.includes('supplements')) return json(net.supplements)
       if (url.includes('announcements')) return json(net.announcements)
       if (url.includes('reservations')) return json(net.reservations)
+      if (url.includes('airspaces')) return json(net.airspaces)
       if (url.includes('elevation')) return json({ elevation: [net.elevation] })
       return new Response('not found', { status: 404 })
     }) as typeof fetch,

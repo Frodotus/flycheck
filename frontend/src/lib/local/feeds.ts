@@ -1,10 +1,10 @@
 // Flyk feeds fetched directly by the phone: supplements (temporary areas, with the engine's
-// acceptance rules), announcements and TSA/TRA reservations. Last-good state is persisted in the
+// acceptance rules), announcements, TSA/TRA reservations and R/D activity (airspaces feed). Last-good state is persisted in the
 // local db so a cold start (or a phone without network) keeps it and lets it age toward stale.
 // Contacts (name, phone) of announcements are kept only in memory, never persisted.
 import {
-  parseAnnouncements, parseReservations, parseTemporary, temporaryAreas, updateTemporary,
-  type Announcement, type Area, type Reservation, type TemporaryOutcome, type TemporaryState,
+  parseAnnouncements, parseAreaStatus, parseReservations, parseTemporary, temporaryAreas, updateTemporary,
+  type Announcement, type Area, type AreaStatus, type Reservation, type TemporaryOutcome, type TemporaryState,
 } from '@flycheck/engine'
 import { FEED_INTERVAL_S, FETCH_TIMEOUT_MS, STALE_FACTOR, getOk, readText, type LocalConfig } from './config'
 import type { LocalDb } from './idb'
@@ -13,7 +13,7 @@ import type { Contact } from '../types'
 type StoredAnnouncement = Omit<Announcement, 'start' | 'end'> & { start: string; end: string }
 interface Stamped<T> { at: string; value: T }
 
-export const FEED_KEYS = { temporary: 'temporary', announcements: 'announcements', reservations: 'reservations' } as const
+export const FEED_KEYS = { temporary: 'temporary', announcements: 'announcements', reservations: 'reservations', areaStatus: 'areaStatus' } as const
 
 export interface FeedsOptions {
   config: LocalConfig
@@ -27,6 +27,7 @@ export interface FeedLive {
   temporaryUnreadable: string[]
   announcements: Announcement[]
   reservations: Record<string, Reservation> | null
+  areaStatus: Record<string, AreaStatus> | null
 }
 
 const pyStr = (v: unknown): string => (v === null || v === undefined || v === '' || v === false || v === 0 ? '' : String(v))
@@ -54,6 +55,7 @@ export class Feeds {
   private temporary: TemporaryState | null = null
   private announcements: Stamped<StoredAnnouncement[]> | null = null
   private reservations: Stamped<Record<string, Reservation>> | null = null
+  private areaStatus: Stamped<Record<string, AreaStatus>> | null = null
   private contacts = new Map<string, Contact>()
   private inflight: Promise<void> | null = null
 
@@ -61,19 +63,21 @@ export class Feeds {
 
   /** Restore the persisted last-good state (does not override newer in-memory state). */
   async load(): Promise<void> {
-    const [t, a, r] = await Promise.all([
+    const [t, a, r, st] = await Promise.all([
       this.o.db.get<TemporaryState>(FEED_KEYS.temporary),
       this.o.db.get<Stamped<StoredAnnouncement[]>>(FEED_KEYS.announcements),
       this.o.db.get<Stamped<Record<string, Reservation>>>(FEED_KEYS.reservations),
+      this.o.db.get<Stamped<Record<string, AreaStatus>>>(FEED_KEYS.areaStatus),
     ])
     this.temporary ??= t ?? null
     this.announcements ??= a ?? null
     this.reservations ??= r ?? null
+    this.areaStatus ??= st ?? null
   }
 
-  /** Fetch all three feeds now (concurrent calls share one refresh); never rejects. */
+  /** Fetch all Flyk feeds now (concurrent calls share one refresh); never rejects. */
   refresh(): Promise<void> {
-    this.inflight ??= Promise.all([this.refreshTemporary(), this.refreshAnnouncements(), this.refreshReservations()])
+    this.inflight ??= Promise.all([this.refreshTemporary(), this.refreshAnnouncements(), this.refreshReservations(), this.refreshAreaStatus()])
       .then(() => undefined)
       .finally(() => {
         this.inflight = null
@@ -124,6 +128,17 @@ export class Feeds {
     await this.o.db.put(FEED_KEYS.reservations, this.reservations)
   }
 
+  private async refreshAreaStatus(): Promise<void> {
+    let value: Record<string, AreaStatus>
+    try {
+      value = parseAreaStatus(await this.get(this.o.config.areaStatusUrl))
+    } catch {
+      return // last good kept, ageing toward stale (then the rules fall back to "check NOTAM")
+    }
+    this.areaStatus = { at: this.o.clock().toISOString(), value }
+    await this.o.db.put(FEED_KEYS.areaStatus, this.areaStatus)
+  }
+
   /** Feeds whose last good data is at most STALE_FACTOR x interval old at `now`. */
   fresh(now: Date): Set<string> {
     const out = new Set<string>()
@@ -132,6 +147,7 @@ export class Feeds {
     if (ok(this.temporary?.acceptedAt)) out.add('temporary')
     if (ok(this.announcements?.at)) out.add('flyk')
     if (ok(this.reservations?.at)) out.add('reservations')
+    if (ok(this.areaStatus?.at)) out.add('areaStatus')
     return out
   }
 
@@ -142,6 +158,7 @@ export class Feeds {
       temporaryUnreadable: [...(this.temporary?.unreadable ?? [])],
       announcements: (this.announcements?.value ?? []).map((a) => ({ ...a, start: new Date(a.start), end: new Date(a.end) })),
       reservations: this.reservations?.value ?? null,
+      areaStatus: this.areaStatus?.value ?? null,
     }
   }
 

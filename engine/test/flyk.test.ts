@@ -2,7 +2,7 @@ import { broken, feat, fc, one, ring, LAT, LON, type Obj } from './feedHelpers'
 import { describe, expect, it } from 'vitest'
 import { evaluate } from '../src/verdict'
 import type { Context, Profile } from '../src/models'
-import { parseIsoTime, parseAlt, parseAnnouncements, parseReservations, parseTemporary, temporaryIdent } from '../src/flyk'
+import { parseAreaStatus, parseIsoTime, parseAlt, parseAnnouncements, parseReservations, parseTemporary, temporaryIdent } from '../src/flyk'
 import { temporaryActivity } from '../src/verdict'
 
 import supplements from './fixtures/supplements_sample.json'
@@ -350,5 +350,42 @@ describe('parseIsoTime strictness', () => {
   it('accepts valid', () => {
     expect(parseIsoTime('2024-02-29T00:00:00Z')).not.toBeNull()
     expect(parseIsoTime('2026-12-08')!.toISOString()).toBe('2026-12-08T00:00:00.000Z')
+  })
+})
+
+describe('parseAreaStatus (Flyk airspaces feed)', () => {
+  const feed = (...props: Obj[]) => ({ type: 'FeatureCollection', features: props.map((properties) => ({ type: 'Feature', properties })) })
+  const af = (name: string, code: string | undefined, cls: string, flags: Obj = {}): Obj =>
+    ({ name, ...(code === undefined ? {} : { code }), airspaceclass: cls, activity: 'NOTAM', active: false, becomingActive: false, alwaysActive: false, ...flags })
+  const GOOD = Array.from({ length: 120 }, (_, n) => af(`EFD${n} X`, `EFD${n}`, 'Danger'))
+  it('keeps restricted, danger and prohibited areas, keyed by code', () => {
+    const r = parseAreaStatus(feed(...GOOD,
+      af('EFR95 HÄLVÄLÄ', 'EFR95', 'Restricted'),
+      af('EFR148 TOIVAKKA', 'efr148', 'Restricted', { activity: 'H24', active: true, alwaysActive: true }),
+      af('EFP35 MEILAHTI', 'EFP35', 'Prohibited', { activity: 'H24', active: true, alwaysActive: true }),
+      af('EFTSA M58', 'EFTSAM58', 'TSA'), af('HELSINKI CTR', 'EFHK', 'D')))
+    expect(r.EFR95).toEqual({ active: false, becomingActive: false, alwaysActive: false, activity: 'NOTAM' })
+    expect(r.EFR148).toEqual({ active: true, becomingActive: false, alwaysActive: true, activity: 'H24' })
+    expect(r.EFP35).toBeDefined()
+    expect(r.EFTSAM58).toBeUndefined()
+    expect(r.EFHK).toBeUndefined() // class D airspace (a control zone), not a danger area
+  })
+  it('code missing: taken from the name', () => {
+    expect(parseAreaStatus(feed(...GOOD, af('EFR75 MÄKILUOTO', undefined, 'Restricted'))).EFR75).toBeDefined()
+  })
+  it('activity text optional', () => {
+    expect(parseAreaStatus(feed(...GOOD, af('EFR1 A', 'EFR1', 'Restricted', { activity: undefined }))).EFR1.activity).toBeNull()
+  })
+  it('bad flags leave the area unmatched; a code seen with bad flags never matches', () => {
+    expect(parseAreaStatus(feed(...GOOD, af('EFR1 A', 'EFR1', 'Restricted', { active: null }))).EFR1).toBeUndefined()
+    expect(parseAreaStatus(feed(...GOOD, af('EFR1 A', 'EFR1', 'Restricted'), af('EFR1 A', 'EFR1', 'Restricted', { active: 'yes' }))).EFR1).toBeUndefined()
+  })
+  it('the same code twice: active if either says so', () => {
+    expect(parseAreaStatus(feed(...GOOD, af('EFR1 A', 'EFR1', 'Restricted'), af('EFR1 A', 'EFR1', 'Restricted', { active: true }))).EFR1.active).toBe(true)
+  })
+  it('rejects html, empty and mostly unusable feeds', () => {
+    expect(() => parseAreaStatus('<html>Service unavailable</html>')).toThrow()
+    expect(() => parseAreaStatus(feed())).toThrow()
+    expect(() => parseAreaStatus(feed(...GOOD.slice(0, 10), ...Array.from({ length: 5 }, (_, n) => af(`EFR${n} A`, `EFR${n}`, 'Restricted', { active: null }))))).toThrow()
   })
 })

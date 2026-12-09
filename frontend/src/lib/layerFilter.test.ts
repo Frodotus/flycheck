@@ -56,6 +56,19 @@ describe('reservation', () => {
   })
 })
 
+describe('restricted area activity (Flyk airspaces feed)', () => {
+  const r = (reservation: unknown) => ({ kind: 'R', reservation, floor_m: 0, floor_ref: 'SFC' })
+  it('inactive: faint dashed but still shown', () => {
+    expect(shown('airspace-line', r('inactive'))).toBe(false)
+    expect(shown('airspace-line-dashed', r('inactive'))).toBe(true)
+    expect(air(r('inactive'))).toBe(true)
+  })
+  it.each(['active', 'becoming', 'unknown', null])('%s: normal solid line', (v) => {
+    expect(shown('airspace-line', r(v))).toBe(true)
+    expect(shown('airspace-line-dashed', r(v))).toBe(false)
+  })
+})
+
 describe('floor rule', () => {
   it.each(['AGL', 'SFC'])('%s floor above max hides, at max shows', (ref) => {
     expect(air({ kind: 'CTR', floor_m: 121, floor_ref: ref })).toBe(false)

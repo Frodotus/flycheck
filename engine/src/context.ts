@@ -2,7 +2,7 @@
 // lennatys/context.py build_context and the StaticStore + LiveData source of
 // lennatys/build/static_store.py).
 import type {
-  Aerodrome, AerialArea, Aircraft, Announcement, Area, Context, DensityCell, LanduseHit, Reservation,
+  Aerodrome, AerialArea, Aircraft, Announcement, Area, AreaStatus, Context, DensityCell, LanduseHit, Reservation,
 } from './models'
 import type { StaticData } from './staticData'
 
@@ -14,6 +14,7 @@ export interface ContextSource {
   announcements(): Announcement[]
   traffic(lat: number, lon: number): Aircraft[] | null
   reservations(now: Date): Record<string, Reservation> | null
+  areaStatus?(now: Date): Record<string, AreaStatus> | null
   temporaryUnreadable(): string[]
   aerial(): AerialArea[]
   aerodromes(): Aerodrome[]
@@ -34,6 +35,7 @@ export function contextFrom(src: ContextSource, lat: number, lon: number, now: D
     stale,
     now,
     reservations: src.reservations(now),
+    areaStatus: src.areaStatus ? src.areaStatus(now) : null,
     temporaryUnreadable: src.temporaryUnreadable(),
     aerial: src.aerial(),
     aerodromes: src.aerodromes(),
@@ -52,18 +54,21 @@ export interface LiveData {
   temporaryUnreadable: string[]
   announcements: Announcement[]
   reservations: Record<string, Reservation> | null
+  /** R / D / P activity by area code (Flyk airspaces feed). */
+  areaStatus?: Record<string, AreaStatus> | null
   terrainM: number | null
   traffic: Aircraft[] | null
   fresh: ReadonlySet<string>
 }
 
-export const LIVE_FEEDS = ['temporary', 'flyk', 'reservations'] as const
-export const REPORTED_LIVE = ['temporary', 'flyk'] as const // reservations are optional in the live Store too
+export const LIVE_FEEDS = ['temporary', 'flyk', 'reservations', 'areaStatus'] as const
+// reservations and areaStatus are optional: without them the rules fall back to "check NOTAM"
+export const REPORTED_LIVE = ['temporary', 'flyk'] as const
 // Not reported in Context.stale (not used by the rules / optional); population is reported via density.
 export const NOT_REPORTED: ReadonlySet<string> = new Set(['obstacles', 'powerlines', 'landuse'])
 
 export const emptyLiveData = (): LiveData => ({
-  temporary: [], temporaryUnreadable: [], announcements: [], reservations: null, terrainM: null, traffic: null,
+  temporary: [], temporaryUnreadable: [], announcements: [], reservations: null, areaStatus: null, terrainM: null, traffic: null,
   fresh: new Set(),
 })
 
@@ -81,6 +86,7 @@ export function staticSource(data: StaticData, live: LiveData, now: Date): Conte
     announcements: () => [...live.announcements],
     traffic: () => live.traffic,
     reservations: () => (live.fresh.has('reservations') ? live.reservations : null),
+    areaStatus: () => (live.fresh.has('areaStatus') ? live.areaStatus ?? null : null),
     temporaryUnreadable: () => [...live.temporaryUnreadable],
     aerial: () => data.aerial(),
     aerodromes: () => data.aerodromes(),

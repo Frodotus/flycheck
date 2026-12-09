@@ -8,9 +8,9 @@
 // as stale (never green).
 import {
   DENSE_RESIDENTS, LANDUSE_LAYER_MARGIN_M, MAX_AGE_S, NOT_REPORTED, REPORTED_LIVE, StaticData, buildContext, checkMulti as engineCheckMulti, edgeLabel,
-  currentVersion, indexFileShas, normaliseName, pointerIndexes, roundHalfEven, sha256Hex, temporaryActivity,
+  areaCode, currentVersion, indexFileShas, normaliseName, pointerIndexes, roundHalfEven, sha256Hex, temporaryActivity,
   type Aircraft as EngineAircraft, type Alt, type Announcement as EngineAnnouncement, type Area, type FetchLike,
-  type LiveData, type MultiResult as EngineMultiResult, type Reservation, type ZoneBand as EngineZoneBand,
+  type LiveData, type MultiResult as EngineMultiResult, type Reservation, type AreaStatus, type ZoneBand as EngineZoneBand,
 } from '@flycheck/engine'
 import {
   DEFAULT_WAIT_MS, FEED_INTERVAL_S, FETCH_TIMEOUT_MS, STATIC_RECHECK_S, STATIC_RETRY_S, configFromEnv, getOk, readBytes, readText,
@@ -466,11 +466,13 @@ export function createChecker(opts: CheckerOptions = {}): Checker {
     switch (name) {
       case 'airspace':
       case 'uas': {
-        const reservations = feeds.fresh(now).has('reservations') ? feeds.live().reservations : null
+        const fresh = feeds.fresh(now)
+        const reservations = fresh.has('reservations') ? feeds.live().reservations : null
+        const areaStatus = fresh.has('areaStatus') ? feeds.live().areaStatus : null
         for (const a of s.areas(name === 'airspace' ? 'openaip' : 'traficom')) {
           if (!hit(a.geom)) continue
           const props = areaProps(a)
-          if (name === 'airspace') props.reservation = reservationStatus(a, reservations)
+          if (name === 'airspace') props.reservation = reservationStatus(a, reservations, areaStatus)
           add(a.geom, props)
         }
         break
@@ -608,8 +610,8 @@ export function zoneOut(z: EngineZoneBand): ZoneBand {
     name: z.name, kind: z.kind, floor_m: z.floorM, ceiling_m: z.ceilingM,
     id: z.id, code: z.code, source: z.source,
     floor: { value_m: z.floor.valueM, ref: z.floor.ref }, ceiling: { value_m: z.ceiling.valueM, ref: z.ceiling.ref },
-    activation: z.activation, conditions: z.conditions, uas_max_agl_m: z.uasMaxAglM, temporary: z.temporary,
-    start: iso(z.start), end: iso(z.end),
+    activation: z.activation, activity: z.activity, conditions: z.conditions, uas_max_agl_m: z.uasMaxAglM,
+    temporary: z.temporary, start: iso(z.start), end: iso(z.end),
   }
 }
 
@@ -683,9 +685,16 @@ function areaProps(a: Area): Record<string, unknown> {
   }
 }
 
-function reservationStatus(a: Area, reservations: Record<string, Reservation> | null): string | null {
-  if (a.kind !== 'TSA') return null
-  const r = reservations ? reservations[normaliseName(a.name)] : undefined
+/** Live state of a TSA (reservations feed) or R / D area (airspaces feed, by code); null for other kinds. */
+function reservationStatus(
+  a: Area, reservations: Record<string, Reservation> | null, areaStatus: Record<string, AreaStatus> | null,
+): string | null {
+  let r: Reservation | undefined
+  if (a.kind === 'TSA') r = reservations ? reservations[normaliseName(a.name)] : undefined
+  else if (a.kind === 'R' || a.kind === 'D') {
+    const code = areaCode(a)
+    r = areaStatus && code && Object.hasOwn(areaStatus, code) ? areaStatus[code] : undefined
+  } else return null
   if (!r) return 'unknown'
   if (r.active || r.alwaysActive) return 'active'
   return r.becomingActive ? 'becoming' : 'inactive'

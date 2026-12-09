@@ -63,6 +63,8 @@ export interface ZoneBand {
   floor?: ZoneAlt
   ceiling?: ZoneAlt
   activation?: string
+  /** Published activation rule (H24, NOTAM, …) from the live feed. */
+  activity?: string | null
   conditions?: string | null
   uas_max_agl_m?: number | null
   temporary?: boolean

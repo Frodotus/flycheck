@@ -186,6 +186,23 @@
     "en": "Restricted area EFR1 – check activation (NOTAM)"
   },
   {
+    "code": "r_inactive",
+    "params": {
+      "name": "EFR1",
+      "activity": "NOTAM"
+    },
+    "fi": "Rajoitusalue EFR1 ei ole nyt aktiivinen",
+    "en": "Restricted area EFR1 is not active now"
+  },
+  {
+    "code": "r_becoming",
+    "params": {
+      "name": "EFR1"
+    },
+    "fi": "Rajoitusalue EFR1 aktivoitumassa – tarkista ennen lentoa",
+    "en": "Restricted area EFR1 becoming active – check before flying"
+  },
+  {
     "code": "r_area",
     "params": {
       "name": "EFR1"

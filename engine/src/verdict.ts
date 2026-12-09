@@ -8,7 +8,7 @@ import {
   roundHalfEven, toLonLat, toXY, type AreaGeom, type PlanarGeom, type PolygonalGeom, type XY,
 } from './geo'
 import type {
-  Aircraft, Alt, Announcement, Area, CheckResult, Context, Edge, LanduseHit, Limits, NearestLimit, Profile,
+  Aircraft, Alt, Announcement, Area, AreaStatus, CheckResult, Context, Edge, LanduseHit, Limits, NearestLimit, Profile,
   ZoneBand,
 } from './models'
 import { render, type Reason } from './reasons'
@@ -151,6 +151,33 @@ function tsaReservation(a: Area, ctx: Context): [boolean, boolean] {
   return [false, res.becomingActive && !(res.active || res.alwaysActive)]
 }
 
+/** An area code such as EFR95, EFD555D or EFP35. */
+export const AREA_CODE = /^EF[RDP]\d+[A-Z]?$/
+
+/** The area's code (EFR95) from `code` or the first word of the name; null for other areas. */
+export function areaCode(a: Area): string | null {
+  for (const c of [a.code, a.name.trim().split(/\s+/)[0]]) {
+    const u = (c ?? '').replaceAll(' ', '').toUpperCase()
+    if (AREA_CODE.test(u)) return u
+  }
+  return null
+}
+
+/** Live state of a static R / D area per the Flyk airspaces feed; null = not known. */
+function rdStatus(a: Area, ctx: Context): { state: 'active' | 'becoming' | 'inactive'; s: AreaStatus } | null {
+  if ((a.kind !== 'R' && a.kind !== 'D') || a.temporary || ctx.areaStatus == null) return null
+  const code = areaCode(a)
+  if (code === null || !Object.hasOwn(ctx.areaStatus, code)) return null
+  const s = ctx.areaStatus[code]
+  const state = s.active || s.alwaysActive ? 'active' : s.becomingActive ? 'becoming' : 'inactive'
+  return { state, s }
+}
+
+/** Area with no effect now: an inactive TSA (reservations) or an inactive R / D (airspaces feed). */
+function feedInactive(a: Area, ctx: Context): boolean {
+  return tsaReservation(a, ctx)[0] || rdStatus(a, ctx)?.state === 'inactive'
+}
+
 function uasReason(a: Area): Reason {
   return a.kind === 'UAS_RESTRICTIVE'
     ? { code: 'uas_restrictive', params: { name: a.name } }
@@ -226,7 +253,14 @@ export function evaluateRanked(lat: number, lon: number, profile: Profile, ctx: 
     }
     const [tsaInactive, becoming] = tsaReservation(a, ctx)
     if (tsaInactive) continue // feed says: not active, not about to be
+    const rd = rdStatus(a, ctx)
     const floorOrNull = agl(a.floor, ctx.terrainM)
+    if (rd?.state === 'inactive') { // no effect now; say so for a restricted area the pilot could reach
+      if (a.kind === 'R' && (floorOrNull == null || floorOrNull <= effMax)) {
+        info.push({ code: 'r_inactive', params: { name: a.name, activity: rd.s.activity } })
+      }
+      continue
+    }
     if (BAND_KINDS.has(a.kind) && floorOrNull != null) {
       const top = agl(a.ceiling, ctx.terrainM)
       if (top == null || top > 0) {
@@ -234,7 +268,8 @@ export function evaluateRanked(lat: number, lon: number, profile: Profile, ctx: 
           name: a.name, kind: a.kind, floorM: Math.max(0.0, floorOrNull),
           ceilingM: top == null || !Number.isFinite(top) ? null : top,
           id: a.id, code: a.code ?? null, source: a.source, floor: a.floor, ceiling: a.ceiling,
-          activation: a.activation, conditions: a.conditions ?? null, uasMaxAglM: a.uasMaxAglM ?? null,
+          activation: rd == null ? a.activation : rd.state === 'becoming' ? 'becoming' : rd.s.alwaysActive ? 'permanent' : 'active',
+          activity: rd?.s.activity ?? null, conditions: a.conditions ?? null, uasMaxAglM: a.uasMaxAglM ?? null,
           temporary: a.temporary ?? false, start: a.start ?? null, end: a.end ?? null,
         })
       }
@@ -276,7 +311,9 @@ export function evaluateRanked(lat: number, lon: number, profile: Profile, ctx: 
     else if (a.temporary && k === 'R') rows.push(['ei', { code: 'temp_r', params: n }])
     else if (a.temporary && k === 'OTHER') rows.push(['tarkista', { code: 'temp_other', params: n }])
     else if (k === 'R') {
-      if (a.activation === 'unknown') rows.push(['tarkista', { code: 'r_unknown', params: n }])
+      if (rd?.state === 'becoming') rows.push(['tarkista', { code: 'r_becoming', params: n }])
+      else if (rd?.state === 'active') rows.push(['ei', { code: 'r_area', params: n }])
+      else if (a.activation === 'unknown') rows.push(['tarkista', { code: 'r_unknown', params: n }])
       else rows.push(['ei', { code: 'r_area', params: n }])
     } else if (k === 'TSA') {
       const tsaMax = Math.max(0.0, floor)
@@ -347,7 +384,7 @@ function nearestLimit(lat: number, lon: number, ctx: Context, effMax: number): N
   let best: [number, Area] | null = null
   for (const a of ctx.areas) {
     if (!LIMIT_KINDS.has(a.kind)) continue
-    if (tsaReservation(a, ctx)[0]) continue // inactive TSA: no effect, no edge
+    if (feedInactive(a, ctx)) continue // inactive TSA / R: no effect, no edge
     if (!relevant(a, agl(a.floor, ctx.terrainM), effMax, ctx.now)) continue
     const d = distanceToAreaM(a, lat, lon)
     if (d <= CONTAINS_TOLERANCE_M) continue
@@ -410,7 +447,7 @@ export function nearestEdges(lat: number, lon: number, ctx: Context, profile: Pr
   const found: Edge[] = []
   for (const a of ctx.areas) {
     if (!LIMIT_KINDS.has(a.kind)) continue
-    if (tsaReservation(a, ctx)[0]) continue // inactive TSA: no effect, no edge
+    if (feedInactive(a, ctx)) continue // inactive TSA / R: no effect, no edge
     if (!relevant(a, agl(a.floor, ctx.terrainM), effMax, ctx.now)) continue
     const g = planar(a.geom)
     // shapely: contains() is strict; a point on the boundary has d == 0 either way and is skipped

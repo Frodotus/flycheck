@@ -12,6 +12,8 @@ export interface LocalConfig {
   supplementsUrl: string
   announcementsUrl: string
   reservationsUrl: string
+  /** Flyk airspaces feed: live state of restricted / danger areas. */
+  areaStatusUrl: string
   /** Open-Meteo elevation API (gets the checked position). */
   elevationUrl: string
 }
@@ -22,6 +24,7 @@ export const DEFAULTS: LocalConfig = {
   supplementsUrl: 'https://flyk.com/api/supplements.geojson',
   announcementsUrl: 'https://flyk.com/api/announcements/announcements.geojson',
   reservationsUrl: 'https://flyk.com/api/reservations.geojson',
+  areaStatusUrl: 'https://flyk.com/api/airspaces.geojson',
   elevationUrl: 'https://api.open-meteo.com/v1/elevation',
 }
 
@@ -42,11 +45,12 @@ export function configFromEnv(env: Record<string, unknown>): LocalConfig {
     supplementsUrl: s('VITE_FLYK_SUPPLEMENTS_URL') ?? DEFAULTS.supplementsUrl,
     announcementsUrl: s('VITE_FLYK_ANNOUNCEMENTS_URL') ?? DEFAULTS.announcementsUrl,
     reservationsUrl: s('VITE_FLYK_RESERVATIONS_URL') ?? DEFAULTS.reservationsUrl,
+    areaStatusUrl: s('VITE_FLYK_AIRSPACES_URL') ?? DEFAULTS.areaStatusUrl,
     elevationUrl: s('VITE_OPEN_METEO_URL') ?? DEFAULTS.elevationUrl,
   }
 }
 
-/** Flyk supplements, announcements and reservations refresh (only while the page is visible). */
+/** Flyk supplements, announcements, reservations and area activity refresh (only while the page is visible). */
 export const FEED_INTERVAL_S = 120
 /** Feeds count as fresh for this many intervals after their last good fetch (as the server). */
 export const STALE_FACTOR = 3

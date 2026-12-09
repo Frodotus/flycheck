@@ -273,12 +273,23 @@ describe('StaticData integrity and live inputs', () => {
     expect(ctx.reservations).toBeNull()
   })
 
+  it('R/D activity is used only while the airspaces feed is fresh; it is never reported stale', async () => {
+    const s = await open()
+    const st = { EFR95: { active: false, becomingActive: false, alwaysActive: false, activity: 'NOTAM' } }
+    const fresh = buildContext(s, { ...emptyLiveData(), areaStatus: st, fresh: new Set(['areaStatus']) }, 60.1725, 24.935, NOW)
+    expect(fresh.areaStatus).toEqual(st)
+    const old = buildContext(s, { ...emptyLiveData(), areaStatus: st, fresh: new Set() }, 60.1725, 24.935, NOW)
+    expect(old.areaStatus).toBeNull()
+    expect(old.stale.has('areaStatus')).toBe(false)
+  })
+
   it('no live data: temporary/flyk stale, terrain/traffic unknown', async () => {
     const ctx = buildContext(await open(), null, 60.1725, 24.935, NOW)
     expect([...ctx.stale].sort()).toEqual(['flyk', 'temporary'])
     expect(ctx.terrainM).toBeNull()
     expect(ctx.traffic).toBeNull()
     expect(ctx.reservations).toBeNull()
+    expect(ctx.areaStatus).toBeNull()
     expect(ctx.announcements).toEqual([])
     expect(ctx.temporaryUnreadable).toEqual([])
   })

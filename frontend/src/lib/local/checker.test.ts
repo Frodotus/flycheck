@@ -43,7 +43,7 @@ const POINT_TOL_DEG = 1e-6 / 111_000
  * distances ~1e-13 relative, points ~1e-14 deg): 1e-9 relative, and 1e-6 m for edge point lon/lat.
  * Integers, strings, codes, booleans and keys exactly.
  */
-const ZONE_DETAIL_KEYS = ['id', 'code', 'source', 'floor', 'ceiling', 'activation', 'conditions', 'uas_max_agl_m', 'temporary', 'start', 'end']
+const ZONE_DETAIL_KEYS = ['id', 'code', 'source', 'floor', 'ceiling', 'activation', 'activity', 'conditions', 'uas_max_agl_m', 'temporary', 'start', 'end']
 
 function expectSame(got: unknown, want: unknown, path = '$'): void {
   const isPoint = /\.point\[[01]\]$/.test(path)
@@ -483,7 +483,7 @@ describe('map-layer safety cases (ported from the removed Python layer tests)', 
     let st = await statuses(c)
     expect(st['EFTSA9 TESTI']).toBe('becoming')
     expect(st.EFTSAV36).toBe('inactive')
-    for (const [name, v] of Object.entries(st)) if (!name.startsWith('EFTSA')) expect(v, name).toBeNull()
+    for (const [name, v] of Object.entries(st)) if (!/^EF(TSA|R|D)/.test(name)) expect(v, name).toBeNull()
     expect(st['EFUT CTR']).toBeNull()
 
     net.reservations = resFeed(['EF TSA9 TESTI', false, false, true]) // EFTSAV36 no longer listed
@@ -492,6 +492,31 @@ describe('map-layer safety cases (ported from the removed Python layer tests)', 
     st = await statuses(c)
     expect(st['EFTSA9 TESTI']).toBe('active')
     expect(st.EFTSAV36).toBe('unknown')
+  })
+
+  const airFeed = (...rows: [string, string, boolean, boolean][]) => ({
+    type: 'FeatureCollection',
+    features: rows.map(([code, cls, active, alwaysActive]) => ({
+      type: 'Feature', geometry: null,
+      properties: { name: `${code} X`, code, airspaceclass: cls, activity: 'NOTAM', active, becomingActive: false, alwaysActive },
+    })),
+  })
+  it('airspace: R and D carry their live state by code; P and CTR do not; stale -> unknown', async () => {
+    const net = mockNet()
+    net.airspaces = airFeed(['EFR43', 'Restricted', false, false], ['EFD524A', 'Danger', true, false], ['EFP25', 'Prohibited', true, true])
+    const { c, at } = make(net)
+    await c.ready()
+    let st = await statuses(c)
+    expect(st['EFR43 HÄSTÖ-BUSÖ']).toBe('inactive')
+    expect(st.EFD524A).toBe('active')
+    expect(st['EFR901 REIKA']).toBe('unknown') // not in the feed
+    expect(st['EFP25 OLKILUOTO']).toBeNull()
+    expect(st['EFUT CTR']).toBeNull()
+    net.use((u) => (u.includes('airspaces') ? new Response('down', { status: 503 }) : undefined))
+    at(10 * MIN)
+    await c.refresh()
+    st = await statuses(c)
+    expect([st['EFR43 HÄSTÖ-BUSÖ'], st.EFD524A]).toEqual(['unknown', 'unknown'])
   })
 
   it('airspace: a stale or missing reservations feed is unknown, never inactive', async () => {
@@ -1016,12 +1041,12 @@ describe('zoneOut (wire form of an altitude-bar zone)', () => {
     expect(zoneOut({
       name: 'T', kind: 'R', floorM: 0, ceilingM: 200, id: 'x', code: 'EFR1', source: 'flyk',
       floor: { valueM: 0, ref: 'SFC' }, ceiling: { valueM: 300, ref: 'MSL' }, activation: 'active',
-      conditions: null, uasMaxAglM: null, temporary: true,
+      activity: 'NOTAM', conditions: null, uasMaxAglM: null, temporary: true,
       start: new Date('2026-12-07T08:00:00Z'), end: new Date('2026-12-07T10:00:00Z'),
     })).toEqual({
       name: 'T', kind: 'R', floor_m: 0, ceiling_m: 200, id: 'x', code: 'EFR1', source: 'flyk',
       floor: { value_m: 0, ref: 'SFC' }, ceiling: { value_m: 300, ref: 'MSL' }, activation: 'active',
-      conditions: null, uas_max_agl_m: null, temporary: true,
+      activity: 'NOTAM', conditions: null, uas_max_agl_m: null, temporary: true,
       start: '2026-12-07T08:00:00Z', end: '2026-12-07T10:00:00Z',
     })
   })

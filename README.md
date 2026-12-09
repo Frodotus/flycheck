@@ -175,7 +175,7 @@ Owner steps (each is an outward action):
 | UAS geographical zones | Traficom | no licence stated for the dataset; © Traficom |
 | P/R/D areas, aerodromes, obstacles (eAIP) | Fintraffic ANS | free for further refining and research, no resale as such ([eAIP GEN 0.1](https://www.ais.fi/en/about-website)); © Fintraffic ANS |
 | Aerial photography restrictions | Puolustusvoimat | no published terms; file published for aerial photographers |
-| Flight announcements, reservations, temporary areas | Flyk | no published terms or API; public map data |
+| Flight announcements, reservations, restricted/danger-area activity, temporary areas | Flyk | no published terms or API; public map data |
 | Land use, power lines, obstacles | OpenStreetMap (Geofabrik extract) | ODbL 1.0 |
 | Population density | Statistics Finland 1 km grid | CC BY 4.0 |
 | Terrain elevation, weather | Open-Meteo | CC BY 4.0 |

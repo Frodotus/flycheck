@@ -26,8 +26,12 @@ const all = (...p: Array<Expr | null>): Expr => {
 
 /** TSA that is not confirmed active: drawn faint and dashed. */
 export const FAINT_TSA: Expr = ['all', ['==', kind, 'TSA'], ['!=', ['get', 'reservation'], 'active']]
-/** Features drawn faint (D and unconfirmed TSA). */
-export const FAINT: Expr = ['any', ['==', kind, 'D'], FAINT_TSA]
+/** Restricted area the live feed reports inactive: drawn faint and dashed, never hidden. */
+const INACTIVE_R: Expr = ['all', ['==', kind, 'R'], ['==', ['get', 'reservation'], 'inactive']]
+/** Dashed outline: unconfirmed TSA or inactive R. */
+export const DASHED_AREA: Expr = ['any', FAINT_TSA, INACTIVE_R]
+/** Features drawn faint (D, unconfirmed TSA, inactive R). */
+export const FAINT: Expr = ['any', ['==', kind, 'D'], DASHED_AREA]
 
 /** Visibility filter for the airspace source. */
 export function airspaceVisible(s: LayerSettings, max: number | null): Expr {
@@ -101,8 +105,8 @@ export function layerFilters(s: LayerSettings, max: number | null): Record<strin
   const t = temporaryVisible(s, max)
   return {
     [LAYER_IDS.fill]: ['all', a, ['!=', kind, 'CTR']], // CTR: outline only
-    [LAYER_IDS.line]: ['all', a, ['!', FAINT_TSA]],
-    [LAYER_IDS.dashed]: ['all', a, FAINT_TSA],
+    [LAYER_IDS.line]: ['all', a, ['!', DASHED_AREA]],
+    [LAYER_IDS.dashed]: ['all', a, DASHED_AREA],
     [LAYER_IDS.uasFill]: u,
     [LAYER_IDS.uasLine]: u,
     [LAYER_IDS.tempFill]: ['all', t, TEMP_FILLED],

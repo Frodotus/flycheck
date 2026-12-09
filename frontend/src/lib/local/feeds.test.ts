@@ -62,11 +62,11 @@ describe('announcements and reservations', () => {
     let now = NOW
     const f = new Feeds({ config: DEFAULTS, fetch: net.fetch, db: memoryDb(), clock: () => now })
     await f.refresh()
-    expect([...f.fresh(now)].sort()).toEqual(['flyk', 'reservations', 'temporary'])
+    expect([...f.fresh(now)].sort()).toEqual(['areaStatus', 'flyk', 'reservations', 'temporary'])
     net.offline = true
     now = new Date(NOW.getTime() + 3 * FEED_INTERVAL_S * 1000)
     await f.refresh()
-    expect([...f.fresh(now)].sort()).toEqual(['flyk', 'reservations', 'temporary']) // 3 x interval: still fresh
+    expect([...f.fresh(now)].sort()).toEqual(['areaStatus', 'flyk', 'reservations', 'temporary']) // 3 x interval: still fresh
     now = new Date(NOW.getTime() + 3 * FEED_INTERVAL_S * 1000 + 1000)
     expect([...f.fresh(now)]).toEqual([])
     expect(f.live().announcements).toHaveLength(1)
@@ -80,9 +80,10 @@ describe('announcements and reservations', () => {
     await a.refresh()
     const b = new Feeds({ config: DEFAULTS, fetch: net.fetch, db, clock: () => NOW })
     await b.load()
-    expect([...b.fresh(NOW)].sort()).toEqual(['flyk', 'reservations', 'temporary'])
+    expect([...b.fresh(NOW)].sort()).toEqual(['areaStatus', 'flyk', 'reservations', 'temporary'])
     expect(b.live().announcements.map((x) => x.id)).toEqual(['ann-1'])
     expect(b.live().temporary).toHaveLength(2)
+    expect(b.live().areaStatus).toMatchObject({ EFR999: { active: true } })
     expect(b.contact('ann-1')).toBeNull() // contacts are never persisted
   })
 })
@@ -99,7 +100,7 @@ describe('Flyk responses never reach the disk cache (names and phone numbers)', 
       }) as typeof fetch,
     })
     await f.refresh()
-    const urls = [DEFAULTS.supplementsUrl, DEFAULTS.announcementsUrl, DEFAULTS.reservationsUrl]
+    const urls = [DEFAULTS.supplementsUrl, DEFAULTS.announcementsUrl, DEFAULTS.reservationsUrl, DEFAULTS.areaStatusUrl]
     expect(seen.map(([u]) => u).sort()).toEqual([...urls].sort())
     for (const [, init] of seen) expect(init?.cache).toBe('no-store')
   })

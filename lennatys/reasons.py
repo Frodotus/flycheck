@@ -21,7 +21,8 @@ Codes (one per reason the rules produce; params in brackets):
   terrain_missing [name]
   tsa_becoming [name]
   uas_raised_floor [kind, name, floor_m, max_m]  kind: UAS_RESTRICTIVE | UAS_PROHIBITING
-  prohibited, temp_unknown, temp_r, temp_d, temp_other, r_unknown, r_area, d_area [name]
+  prohibited, temp_unknown, temp_r, temp_d, temp_other, r_unknown, r_becoming, r_area, d_area [name]
+  r_inactive [name, activity] (TS engine only: Flyk airspaces feed)
   tsa_floor [name, floor_m, max_m]
   rmz, uas_restrictive, uas_prohibiting, uas_allowing [name]
   unknown_area [kind, name]               kind: AreaKind
@@ -123,6 +124,8 @@ _FI = {
     "temp_d": lambda p: f"Väliaikainen vaara-alue {p['name']} – ei rajoita lennättämistä",
     "temp_other": lambda p: f"Väliaikainen alue {p['name']} – tarkista NOTAM",
     "r_unknown": lambda p: f"Rajoitusalue {p['name']} – tarkista aktivointi (NOTAM)",
+    "r_inactive": lambda p: f"Rajoitusalue {p['name']} ei ole nyt aktiivinen",
+    "r_becoming": lambda p: f"Rajoitusalue {p['name']} aktivoitumassa – tarkista ennen lentoa",
     "r_area": lambda p: f"Rajoitusalue {p['name']}",
     "d_area": lambda p: f"Vaara-alue {p['name']} – ei rajoita lennättämistä",
     "tsa_floor": lambda p: f"TSA {p['name']} alaraja {_m(p['floor_m'])} m – max {_m(p['max_m'])} m",
@@ -197,6 +200,8 @@ _EN = {
     "temp_d": lambda p: f"Temporary danger area {p['name']} – does not restrict flying",
     "temp_other": lambda p: f"Temporary area {p['name']} – check NOTAM",
     "r_unknown": lambda p: f"Restricted area {p['name']} – check activation (NOTAM)",
+    "r_inactive": lambda p: f"Restricted area {p['name']} is not active now",
+    "r_becoming": lambda p: f"Restricted area {p['name']} becoming active – check before flying",
     "r_area": lambda p: f"Restricted area {p['name']}",
     "d_area": lambda p: f"Danger area {p['name']} – does not restrict flying",
     "tsa_floor": lambda p: f"TSA {p['name']} floor {_m(p['floor_m'])} m – max {_m(p['max_m'])} m",

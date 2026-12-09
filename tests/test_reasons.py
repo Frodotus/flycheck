@@ -37,6 +37,8 @@ CASES = [
     (R("temp_d", {"name": "EFD1"}), "Väliaikainen vaara-alue EFD1 – ei rajoita lennättämistä"),
     (R("temp_other", {"name": "L"}), "Väliaikainen alue L – tarkista NOTAM"),
     (R("r_unknown", {"name": "EFR1"}), "Rajoitusalue EFR1 – tarkista aktivointi (NOTAM)"),
+    (R("r_inactive", {"name": "EFR1", "activity": "NOTAM"}), "Rajoitusalue EFR1 ei ole nyt aktiivinen"),
+    (R("r_becoming", {"name": "EFR1"}), "Rajoitusalue EFR1 aktivoitumassa – tarkista ennen lentoa"),
     (R("r_area", {"name": "EFR1"}), "Rajoitusalue EFR1"),
     (R("d_area", {"name": "EFD1"}), "Vaara-alue EFD1 – ei rajoita lennättämistä"),
     (R("tsa_floor", {"name": "T", "floor_m": 50.0, "max_m": 50.0}), "TSA T alaraja 50 m – max 50 m"),

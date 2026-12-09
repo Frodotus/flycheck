@@ -75,6 +75,15 @@ export interface Reservation {
   alwaysActive: boolean
 }
 
+/** Live state of a restricted / danger / prohibited area (Flyk airspaces feed). */
+export interface AreaStatus {
+  active: boolean
+  becomingActive: boolean
+  alwaysActive: boolean
+  /** Published activity rule as Flyk gives it: "H24", "NOTAM", a schedule…; null if absent. */
+  activity: string | null
+}
+
 export interface Limits {
   allowed: boolean
   maxAglM: number | null
@@ -115,6 +124,8 @@ export interface Context {
   stale: Set<string>
   now: Date
   reservations: Record<string, Reservation> | null
+  /** R / D / P state by area code (EFR95); null or absent = feed missing or stale. */
+  areaStatus?: Record<string, AreaStatus> | null
   temporaryUnreadable: string[]
   aerial: AerialArea[]
   aerodromes: Aerodrome[]
@@ -140,7 +151,10 @@ export interface ZoneBand {
   source: string
   floor: Alt
   ceiling: Alt
-  activation: Area['activation']
+  /** 'becoming': the live feed says it is about to be activated. */
+  activation: Area['activation'] | 'becoming'
+  /** The published activity rule (H24, NOTAM, …) when the live feed knows the area. */
+  activity: string | null
   conditions: string | null
   uasMaxAglM: number | null
   temporary: boolean

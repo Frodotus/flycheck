@@ -24,6 +24,7 @@
       case 'permanent': return $T('zone.permanent')
       case 'active': return $T('zone.active')
       case 'inactive': return $T('zone.inactive')
+      case 'becoming': return $T('zone.becoming')
       default: return $T('zone.unknownActivation')
     }
   }
@@ -49,6 +50,7 @@
               : $T('zone.range', { floor: Math.round(z.floor_m), ceiling: Math.round(z.ceiling_m) })}</dd>
             {#if z.uas_max_agl_m != null}<dt>{$T('zone.uasMax')}</dt><dd>{Math.round(z.uas_max_agl_m)} m</dd>{/if}
             {#if valid}<dt>{$T('zone.valid')}</dt><dd>{valid}</dd>{/if}
+            {#if z.activity}<dt>{$T('zone.activity')}</dt><dd>{z.activity}</dd>{/if}
             {#if z.source}<dt>{$T('zone.source')}</dt><dd>{SOURCES[z.source] ?? z.source}</dd>{/if}
           </dl>
           {#if z.conditions}<p class="cond">{z.conditions}</p>{/if}

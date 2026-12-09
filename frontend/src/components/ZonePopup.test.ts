@@ -61,6 +61,13 @@ describe('ZonePopup', () => {
     expect(screen.getByText(/7\.12\. 10:00–12:00/)).toBeTruthy()
     expect(screen.getByText('Flyk')).toBeTruthy()
   })
+  it('restricted area with live activity: state and the activation rule', () => {
+    const R = { ...KELJO, name: 'EFR95 HÄLVÄLÄ', kind: 'R', source: 'openaip', conditions: null, activation: 'becoming', activity: 'NOTAM' }
+    render(ZonePopup, { zones: [R], onClose: vi.fn() })
+    expect(screen.getByText('Aktivoitumassa')).toBeTruthy()
+    expect(screen.getByText('Aktivointi')).toBeTruthy()
+    expect(screen.getByText('NOTAM')).toBeTruthy()
+  })
   it('activation not known (TSA without a reservation feed) says so', () => {
     render(ZonePopup, { zones: [{ ...KELJO, kind: 'TSA', activation: 'unknown', source: 'openaip', conditions: null }], onClose: vi.fn() })
     expect(screen.getByText('Ei tiedossa')).toBeTruthy()

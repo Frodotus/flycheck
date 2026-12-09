@@ -4,12 +4,12 @@
  * test_final_review_fixes.py / test_aerial_aerodromes.py (same data inline, same expectations).
  */
 import { describe, expect, it } from 'vitest'
-import { evaluate, evaluateRanked, nearestEdges, normaliseName, temporaryActivity } from '../src/verdict'
+import { areaCode, evaluate, evaluateRanked, nearestEdges, normaliseName, temporaryActivity } from '../src/verdict'
 import { toLonLat, toXY, type PolygonGeom } from '../src/geo'
 import { profileOf } from '../src/categories'
 import { edgeLabel } from '../src/reasons'
 import type {
-  Aerodrome, Aircraft, Alt, Announcement, Area, AreaKind, Context, DensityCell, LanduseHit, Profile, Reservation,
+  Aerodrome, Aircraft, Alt, Announcement, Area, AreaKind, AreaStatus, Context, DensityCell, LanduseHit, Profile, Reservation,
 } from '../src/models'
 
 const LAT = 62.0
@@ -52,6 +52,7 @@ function area(kind: AreaKind, name = 'X', o: AreaOpts = {}): Area {
 interface CtxOpts {
   density?: DensityCell | null; terrain?: number | null; stale?: string[]; traffic?: Aircraft[] | null
   ann?: Announcement[]; landuse?: LanduseHit[] | null; reservations?: Record<string, Reservation> | null
+  areaStatus?: Record<string, AreaStatus> | null
   temporaryUnreadable?: string[]; aerodromes?: Aerodrome[]; aerial?: Context['aerial']
 }
 function ctx(areas: Area[] = [], o: CtxOpts = {}): Context {
@@ -59,7 +60,7 @@ function ctx(areas: Area[] = [], o: CtxOpts = {}): Context {
     areas, density: o.density === undefined ? { gridId: 'g', residents: 10 } : o.density,
     terrainM: o.terrain === undefined ? 100.0 : o.terrain, announcements: o.ann ?? [],
     traffic: o.traffic === undefined ? [] : o.traffic, stale: new Set(o.stale ?? []), now: NOW,
-    reservations: o.reservations ?? null, temporaryUnreadable: o.temporaryUnreadable ?? [],
+    reservations: o.reservations ?? null, areaStatus: o.areaStatus ?? null, temporaryUnreadable: o.temporaryUnreadable ?? [],
     aerial: o.aerial ?? [], aerodromes: o.aerodromes ?? [], landuse: o.landuse === undefined ? [] : o.landuse,
   }
 }
@@ -403,7 +404,7 @@ describe('zones (vertical bands)', () => {
     expect(ev([a], FPV, { density: HOME_DENSE }).zones[0]).toEqual({
       name: 'C', kind: 'UAS_RESTRICTIVE', floorM: 120, ceilingM: expect.any(Number),
       id: 'id-C', code: null, source: 'traficom', floor: agl(120), ceiling: msl(609.6),
-      activation: 'permanent', conditions: 'Ehdot', uasMaxAglM: 60, temporary: false, start: null, end: null,
+      activation: 'permanent', activity: null, conditions: 'Ehdot', uasMaxAglM: 60, temporary: false, start: null, end: null,
     })
   })
   it('none / raised floor band / MSL converted / above max listed', () => {
@@ -558,6 +559,66 @@ describe('TSA reservations', () => {
     const r = tsa('EFTSAM58', { EFTSAM58: R(false, true, false) }, agl(5000))
     expect(r.verdict).toBe('voit')
     expect(r.reasons.some((x) => x.includes('aktivoitumassa'))).toBe(false)
+  })
+})
+
+describe('R/D activity from the Flyk airspace feed', () => {
+  const S = (active: boolean, becomingActive: boolean, alwaysActive: boolean, activity: string | null = 'NOTAM'): AreaStatus =>
+    ({ active, becomingActive, alwaysActive, activity })
+  const R95 = () => area('R', 'EFR95 HÄLVÄLÄ', { activation: 'unknown' })
+  const zone = (r: ReturnType<typeof ev>) => r.zones.find((z) => z.name === 'EFR95 HÄLVÄLÄ')
+  it('areaCode: the code from the name (or the area code)', () => {
+    expect(areaCode(R95())).toBe('EFR95')
+    expect(areaCode(area('D', 'EFD555D'))).toBe('EFD555D')
+    expect(areaCode(area('R', 'efr73a pohjankangas'))).toBe('EFR73A')
+    expect(areaCode(area('TSA', 'EFTSA M58'))).toBeNull()
+    expect(areaCode(area('R', 'Toivakka'))).toBeNull()
+  })
+  it('inactive R: no limit, no band, an info line instead', () => {
+    const r = ev([R95()], RC, { areaStatus: { EFR95: S(false, false, false) } })
+    expect([r.verdict, r.maxAglM]).toEqual(['voit', 300])
+    expect(zone(r)).toBeUndefined()
+    expect(r.reasonCodes).toContainEqual({ code: 'r_inactive', params: { name: 'EFR95 HÄLVÄLÄ', activity: 'NOTAM' } })
+    expect(r.reasons).toContain('Rajoitusalue EFR95 HÄLVÄLÄ ei ole nyt aktiivinen')
+  })
+  it('active R: no; always active R: no, shown as permanent; both carry the activity rule', () => {
+    const a = ev([R95()], RC, { areaStatus: { EFR95: S(true, false, false) } })
+    expect([a.verdict, a.reasons[0]]).toEqual(['ei', 'Rajoitusalue EFR95 HÄLVÄLÄ'])
+    expect(zone(a)).toMatchObject({ activation: 'active', activity: 'NOTAM' })
+    const h = ev([R95()], RC, { areaStatus: { EFR95: S(true, false, true, 'H24') } })
+    expect(h.verdict).toBe('ei')
+    expect(zone(h)).toMatchObject({ activation: 'permanent', activity: 'H24' })
+  })
+  it('becoming active R: check before flying', () => {
+    const b = ev([R95()], RC, { areaStatus: { EFR95: S(false, true, false) } })
+    expect([b.verdict, b.reasons[0]]).toEqual(['tarkista', 'Rajoitusalue EFR95 HÄLVÄLÄ aktivoitumassa – tarkista ennen lentoa'])
+    expect(zone(b)).toMatchObject({ activation: 'becoming' })
+  })
+  it('no feed, or the area not in it: unchanged (check NOTAM)', () => {
+    for (const areaStatus of [null, { EFR96: S(false, false, false) }]) {
+      const u = ev([R95()], RC, { areaStatus })
+      expect([u.verdict, u.reasons[0]]).toEqual(['tarkista', 'Rajoitusalue EFR95 HÄLVÄLÄ – tarkista aktivointi (NOTAM)'])
+      expect(zone(u)).toMatchObject({ activation: 'unknown', activity: null })
+    }
+  })
+  it('matched by code, whatever the spelling of the name', () => {
+    const r = ev([area('R', 'EFR75 MAKILUOTO', { activation: 'unknown' })], RC, { areaStatus: { EFR75: S(false, false, false) } })
+    expect(r.verdict).toBe('voit')
+  })
+  it('inactive D: no info line; active D: info as before', () => {
+    const d = area('D', 'EFD153 HÄLVÄLÄ', { activation: 'unknown' })
+    expect(ev([d], RC, { areaStatus: { EFD153: S(false, false, false) } }).reasonCodes.map((c) => c.code)).not.toContain('d_area')
+    expect(ev([d], RC, { areaStatus: { EFD153: S(true, false, false) } }).reasonCodes.map((c) => c.code)).toContain('d_area')
+  })
+  it('temporary areas ignore the feed (they carry their own state)', () => {
+    const t = { ...R95(), temporary: true, activation: 'active' as const }
+    expect(ev([t], RC, { areaStatus: { EFR95: S(false, false, false) } }).verdict).toBe('ei')
+  })
+  it('inactive R is not an edge and takes no slot', () => {
+    const RC15 = profileOf('rc_1_5', true)
+    const z = (m: number, name: string) => area('R', name, { activation: 'unknown', geom: box(LON + lonM(m), LAT - 0.005, LON + lonM(m + 1000), LAT + 0.005) })
+    const es = nearestEdges(LAT, LON, ctx([z(300, 'EFR1 A'), z(900, 'EFR2 B')], { areaStatus: { EFR1: S(false, false, false) } }), RC15)
+    expect(es.map((e) => e.name)).toEqual(['EFR2 B'])
   })
 })
 

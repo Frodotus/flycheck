@@ -2,8 +2,8 @@
 // feed. Ports of lennatys/sources/{flyk,reservations,temporary}.py. Pure functions: the caller
 // fetches the body and passes the text (or the parsed JSON) in.
 import type { AreaGeom, LinealPuntalGeom, PolygonalGeom } from './geo'
-import { normaliseName } from './verdict'
-import type { Alt, Announcement, Area, AreaKind, Reservation } from './models'
+import { AREA_CODE, normaliseName } from './verdict'
+import type { Alt, Announcement, Area, AreaKind, AreaStatus, Reservation } from './models'
 
 export const LAT_RANGE: [number, number] = [58.5, 70.5] // sanity box for Finland
 export const LON_RANGE: [number, number] = [18.5, 32.5]
@@ -151,6 +151,57 @@ export function parseReservations(json: unknown): Record<string, Reservation> {
   if (skipped / considered > MAX_RESERVATION_SKIP_RATIO)
     throw new Error(`reservations: ${skipped}/${considered} features unusable (> 1%)`)
   return out
+}
+
+// --- R / D / P activity (airspaces feed) -----------------------------------------------------
+
+const STATUS_CLASSES = ['Restricted', 'Danger', 'Prohibited']
+function statusKey(p: Record<string, unknown>): string | null {
+  const c = typeof p.code === 'string' ? p.code.replaceAll(' ', '').toUpperCase() : ''
+  if (AREA_CODE.test(c)) return c
+  const first = typeof p.name === 'string' ? p.name.trim().split(/\s+/)[0].toUpperCase() : ''
+  return AREA_CODE.test(first) ? first : null
+}
+
+/** area code -> AreaStatus. Throws if the body is not a usable feed (same acceptance as reservations). */
+export function parseAreaStatus(json: unknown): Record<string, AreaStatus> {
+  let features: unknown
+  try {
+    const doc = parseJson(json)
+    features = isObj(doc) ? doc.features : undefined
+  } catch (e) {
+    throw new Error(`airspaces: not a GeoJSON feed: ${e}`)
+  }
+  if (!Array.isArray(features)) throw new Error('airspaces: no features list')
+  const by = new Map<string, AreaStatus>()
+  const bad = new Set<string>()
+  let considered = 0
+  let skipped = 0
+  for (const f of features) {
+    const p = isObj(f) ? f.properties : undefined
+    if (!isObj(p) || typeof p.airspaceclass !== 'string' || !STATUS_CLASSES.includes(p.airspaceclass)) continue
+    const key = statusKey(p)
+    if (key === null) continue // no code to match by: ignored, never a reason to reject the feed
+    considered++
+    const flags = [p.active, p.becomingActive, p.alwaysActive]
+    if (!flags.every((v) => typeof v === 'boolean')) {
+      bad.add(key)
+      skipped++
+      continue
+    }
+    const prev = by.get(key)
+    by.set(key, {
+      active: (prev?.active ?? false) || (flags[0] as boolean),
+      becomingActive: (prev?.becomingActive ?? false) || (flags[1] as boolean),
+      alwaysActive: (prev?.alwaysActive ?? false) || (flags[2] as boolean),
+      activity: prev?.activity ?? (typeof p.activity === 'string' && p.activity.trim() ? p.activity.trim() : null),
+    })
+  }
+  for (const k of bad) by.delete(k)
+  if (by.size === 0) throw new Error('airspaces: no parseable features')
+  if (skipped / considered > MAX_RESERVATION_SKIP_RATIO)
+    throw new Error(`airspaces: ${skipped}/${considered} features unusable (> 1%)`)
+  return Object.fromEntries(by)
 }
 
 // --- temporary areas (supplements feed) ------------------------------------------------------

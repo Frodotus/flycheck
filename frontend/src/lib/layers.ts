@@ -15,7 +15,7 @@ import type { LayerSpecification } from 'maplibre-gl'
 import type { Edge, FeatureCollection, LayerName } from './types'
 import { formatDistance } from './format'
 import { t, type Lang } from './i18n'
-import { FAINT, FAINT_TSA, TEMP_ACTIVE, TEMP_BECOMING, TEMP_SOLID, TEMP_DASHED, TEMP_FILLED } from './layerFilter'
+import { DASHED_AREA, FAINT, TEMP_ACTIVE, TEMP_BECOMING, TEMP_SOLID, TEMP_DASHED, TEMP_FILLED } from './layerFilter'
 
 export const MAP_STYLE = 'https://tiles.openfreemap.org/styles/dark'
 export const DENSITY_MIN_ZOOM = 11
@@ -99,7 +99,7 @@ export function airspaceLayers(): LayerSpecification[] {
     },
     {
       id: 'airspace-line', ...line,
-      filter: ['!', FAINT_TSA] as never,
+      filter: ['!', DASHED_AREA] as never,
       paint: {
         'line-color': colour,
         'line-width': ['case', ['==', ['get', 'kind'], 'CTR'], 1, 2] as never,
@@ -108,7 +108,7 @@ export function airspaceLayers(): LayerSpecification[] {
     },
     {
       id: 'airspace-line-dashed', ...line,
-      filter: FAINT_TSA as never,
+      filter: DASHED_AREA as never,
       paint: { 'line-color': colour, 'line-width': 1.5, 'line-opacity': 0.4, 'line-dasharray': [3, 2] },
     },
   ]
