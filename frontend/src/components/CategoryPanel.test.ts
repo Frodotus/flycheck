@@ -147,6 +147,10 @@ describe('CategoryPanel', () => {
     const { container } = render(CategoryPanel, p)
     const btn = screen.getByRole('button', { name: 'Valikko' })
     expect(container.querySelector('.hd')!.contains(btn)).toBe(true)
+    // the eye comes first, ☰ sits in the corner
+    const eye = screen.getByRole('button', { name: 'Tarkkailija' })
+    expect(eye.compareDocumentPosition(btn) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(container.querySelector('.hd')!.lastElementChild).toBe(btn)
     await fireEvent.click(btn)
     expect(p.onOpenMenu).toHaveBeenCalled()
     expect(p.onOpenCategories).not.toHaveBeenCalled()

@@ -95,11 +95,11 @@
         style="background: {view.status.color}; box-shadow: 0 0 10px {view.status.color}"></span>
       <span class="ptext">{place}</span>
     </button>
+    {#if showSpotter}<SpotterToggle on={spotter} onToggle={onToggleSpotter} />{/if}
     <button type="button" class="menu" aria-label={$T('panel.menu')} onclick={onOpenMenu}>
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor"
         stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
     </button>
-    {#if showSpotter}<SpotterToggle on={spotter} onToggle={onToggleSpotter} />{/if}
   </div>
 
   {#if !result}
