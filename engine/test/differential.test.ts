@@ -251,7 +251,9 @@ function compare(got: MultiResult, want: GExpect, T: (i: Idx) => unknown, a3Dege
       }),
     }
   }
-  if (show(got.place) !== show(want.place)) out.push(`place ${show(got.place)} != ${show(want.place)}`)
+  // place.areas (the header chips) is TS-only: Python has no such list, so compare density and dense
+  const place = { density: got.place.density, dense: got.place.dense }
+  if (show(place) !== show(want.place)) out.push(`place ${show(place)} != ${show(want.place)}`)
   if (got.shared.verdict !== want.shared.verdict) out.push(`shared.verdict ${got.shared.verdict} != ${want.shared.verdict}`)
   textsDiff('shared.reasons', got.shared.reasons, S(want.shared.reasons), out)
   reasonsDiff('shared.reasonCodes', got.shared.reasonCodes, R(want.shared.reasonCodes), out)
