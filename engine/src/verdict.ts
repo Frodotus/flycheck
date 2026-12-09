@@ -260,6 +260,8 @@ export function evaluateRanked(lat: number, lon: number, profile: Profile, ctx: 
   }
 
   const inside = ctx.areas.filter((a) => inEffect(a, ctx.now) && containsArea(a, lat, lon))
+  // Restrictive zones exempt model-flying sites / allowing zones (Traficom's zone texts): there, check
+  const inAllowing = inside.some((a) => a.kind === 'UAS_ALLOWING')
 
   for (const a of inside) {
     if (a.kind === 'NOTAM') continue // unclassified temporary item: map only
@@ -345,7 +347,8 @@ export function evaluateRanked(lat: number, lon: number, profile: Profile, ctx: 
     } else if (k === 'RMZ') info.push({ code: 'rmz', params: n })
     else if (k === 'UAS_RESTRICTIVE') {
       if (a.uasMaxAglM != null) maxAgl = Math.min(maxAgl, a.uasMaxAglM)
-      rows.push(['tarkista', uasReason(a)])
+      // needs permission: a "no" by default (the reason says permission makes it possible)
+      rows.push([inAllowing ? 'tarkista' : 'ei', uasReason(a)])
     } else if (k === 'UAS_PROHIBITING') rows.push(['ei', uasReason(a)])
     else if (k === 'UAS_ALLOWING') info.push({ code: 'uas_allowing', params: n })
     else rows.push(['tarkista', { code: 'unknown_area', params: { kind: String(a.kind), name: a.name } }]) // never green

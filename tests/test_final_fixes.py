@@ -47,7 +47,7 @@ def test_c1_restrictive_zone_msl_ceiling_clamps_max():
     # ceiling 250 m MSL over 150 m terrain → 100 m AGL; no uas_max_agl_m set
     r = ev([area(AreaKind.UAS_RESTRICTIVE, "Z", ceiling=Alt(250, "MSL"))],
            density=DENSE_CELL, terrain=TERRAIN)
-    assert r.verdict == "tarkista"
+    assert r.verdict == "ei"  # needs permission
     assert r.max_agl_m == pytest.approx(100)
 
 

@@ -2822,7 +2822,7 @@
       "label": "FPV / monikopteri ≤ 1,5 kg",
       "verdict": "voit",
       "reasons": [
-       "Rajoittava UAS-vyöhyke Nostettu UAS – vain vyöhykkeen ehdoilla/luvalla – alaraja 30 m, max 30 m",
+       "Rajoittava UAS-vyöhyke Nostettu UAS – alaraja 30 m, max 30 m",
        "Haja-asutusalue (asukastiheyden perusteella)"
       ],
       "reason_codes": [
@@ -2899,7 +2899,7 @@
       "label": "FPV / monikopteri 1,5–5 kg",
       "verdict": "voit",
       "reasons": [
-       "Rajoittava UAS-vyöhyke Nostettu UAS – vain vyöhykkeen ehdoilla/luvalla – alaraja 30 m, max 30 m",
+       "Rajoittava UAS-vyöhyke Nostettu UAS – alaraja 30 m, max 30 m",
        "Haja-asutusalue (asukastiheyden perusteella)"
       ],
       "reason_codes": [
@@ -2976,7 +2976,7 @@
       "label": "Kiinteäsiipinen FPV ≤ 1,5 kg",
       "verdict": "voit",
       "reasons": [
-       "Rajoittava UAS-vyöhyke Nostettu UAS – vain vyöhykkeen ehdoilla/luvalla – alaraja 30 m, max 30 m",
+       "Rajoittava UAS-vyöhyke Nostettu UAS – alaraja 30 m, max 30 m",
        "Haja-asutusalue (asukastiheyden perusteella)"
       ],
       "reason_codes": [
@@ -3053,7 +3053,7 @@
       "label": "Kiinteäsiipinen FPV 1,5–5 kg",
       "verdict": "voit",
       "reasons": [
-       "Rajoittava UAS-vyöhyke Nostettu UAS – vain vyöhykkeen ehdoilla/luvalla – alaraja 30 m, max 30 m",
+       "Rajoittava UAS-vyöhyke Nostettu UAS – alaraja 30 m, max 30 m",
        "Haja-asutusalue (asukastiheyden perusteella)"
       ],
       "reason_codes": [
@@ -3130,7 +3130,7 @@
       "label": "RC-lennokki / helikopteri ≤ 1,5 kg",
       "verdict": "voit",
       "reasons": [
-       "Rajoittava UAS-vyöhyke Nostettu UAS – vain vyöhykkeen ehdoilla/luvalla – alaraja 30 m, max 30 m",
+       "Rajoittava UAS-vyöhyke Nostettu UAS – alaraja 30 m, max 30 m",
        "Haja-asutusalue (asukastiheyden perusteella)"
       ],
       "reason_codes": [
@@ -3207,7 +3207,7 @@
       "label": "RC-lennokki / helikopteri 1,5–10 kg",
       "verdict": "voit",
       "reasons": [
-       "Rajoittava UAS-vyöhyke Nostettu UAS – vain vyöhykkeen ehdoilla/luvalla – alaraja 30 m, max 30 m",
+       "Rajoittava UAS-vyöhyke Nostettu UAS – alaraja 30 m, max 30 m",
        "Haja-asutusalue (asukastiheyden perusteella)"
       ],
       "reason_codes": [
@@ -3284,7 +3284,7 @@
       "label": "Vapaasti lentävä ≤ 1 kg",
       "verdict": "voit",
       "reasons": [
-       "Rajoittava UAS-vyöhyke Nostettu UAS – vain vyöhykkeen ehdoilla/luvalla – alaraja 30 m, max 30 m",
+       "Rajoittava UAS-vyöhyke Nostettu UAS – alaraja 30 m, max 30 m",
        "Haja-asutusalue (asukastiheyden perusteella)"
       ],
       "reason_codes": [
@@ -3428,7 +3428,7 @@
       "label": "Pienoisraketti ≤ 1 kg",
       "verdict": "voit",
       "reasons": [
-       "Rajoittava UAS-vyöhyke Nostettu UAS – vain vyöhykkeen ehdoilla/luvalla – alaraja 30 m, max 30 m",
+       "Rajoittava UAS-vyöhyke Nostettu UAS – alaraja 30 m, max 30 m",
        "Haja-asutusalue (asukastiheyden perusteella)"
       ],
       "reason_codes": [
@@ -3505,7 +3505,7 @@
       "label": "Avoin A1 · C0 / < 250 g",
       "verdict": "voit",
       "reasons": [
-       "Rajoittava UAS-vyöhyke Nostettu UAS – vain vyöhykkeen ehdoilla/luvalla – alaraja 30 m, max 30 m",
+       "Rajoittava UAS-vyöhyke Nostettu UAS – alaraja 30 m, max 30 m",
        "Haja-asutusalue (asukastiheyden perusteella)"
       ],
       "reason_codes": [
@@ -3582,7 +3582,7 @@
       "label": "Avoin A1 · C1",
       "verdict": "voit",
       "reasons": [
-       "Rajoittava UAS-vyöhyke Nostettu UAS – vain vyöhykkeen ehdoilla/luvalla – alaraja 30 m, max 30 m",
+       "Rajoittava UAS-vyöhyke Nostettu UAS – alaraja 30 m, max 30 m",
        "Haja-asutusalue (asukastiheyden perusteella)"
       ],
       "reason_codes": [
@@ -3659,7 +3659,7 @@
       "label": "Avoin A2 · C2",
       "verdict": "voit",
       "reasons": [
-       "Rajoittava UAS-vyöhyke Nostettu UAS – vain vyöhykkeen ehdoilla/luvalla – alaraja 30 m, max 30 m",
+       "Rajoittava UAS-vyöhyke Nostettu UAS – alaraja 30 m, max 30 m",
        "Haja-asutusalue (asukastiheyden perusteella)",
        "A2: vähintään 30 m sivullisiin ihmisiin (hidas tila 5 m)"
       ],
@@ -3742,7 +3742,7 @@
       "verdict": "ei",
       "reasons": [
        "Asuinalue Reika – olet alueella, A3 vaatii 150 m etäisyyden",
-       "Rajoittava UAS-vyöhyke Nostettu UAS – vain vyöhykkeen ehdoilla/luvalla – alaraja 30 m, max 30 m",
+       "Rajoittava UAS-vyöhyke Nostettu UAS – alaraja 30 m, max 30 m",
        "Haja-asutusalue (asukastiheyden perusteella)",
        "A3: pidä 150 m etäisyys asuin-, liike-, teollisuus- ja virkistysalueisiin"
       ],

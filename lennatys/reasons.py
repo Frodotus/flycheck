@@ -91,10 +91,14 @@ def _label_en(p: dict) -> str:
     return f"Open {p['subcategory']} · {p['uas_class']}"
 
 
+def _uas_name(p: dict) -> str:
+    return f"{'Rajoittava' if p['kind'] == 'UAS_RESTRICTIVE' else 'Kieltävä'} UAS-vyöhyke {p['name']}"
+
+
 def _uas(p: dict) -> str:
     if p["kind"] == "UAS_RESTRICTIVE":
-        return f"Rajoittava UAS-vyöhyke {p['name']} – vain vyöhykkeen ehdoilla/luvalla"
-    return f"Kieltävä UAS-vyöhyke {p['name']}"
+        return f"{_uas_name(p)} – ei ilman lupaa; luvalla tai vyöhykkeen ehdoin voit lentää"
+    return _uas_name(p)
 
 
 def _becoming(p: dict) -> str:
@@ -117,7 +121,7 @@ _FI = {
     "ctr_info": lambda p: f"{p['name']} – noudata UAS-vyöhykkeen ehtoja",
     "terrain_missing": lambda p: f"Maaston korkeus puuttuu – {p['name']}",
     "tsa_becoming": lambda p: f"TSA {p['name']} aktivoitumassa – tarkista ennen lentoa",
-    "uas_raised_floor": lambda p: f"{_uas(p)} – alaraja {_m(p['floor_m'])} m, max {_m(p['max_m'])} m",
+    "uas_raised_floor": lambda p: f"{_uas_name(p)} – alaraja {_m(p['floor_m'])} m, max {_m(p['max_m'])} m",
     "prohibited": lambda p: f"Kieltoalue {p['name']}",
     "temp_unknown": lambda p: f"Väliaikainen alue {p['name']} – aktiivisuus ei tiedossa, tarkista NOTAM",
     "temp_r": lambda p: f"Väliaikainen rajoitusalue {p['name']}",
@@ -166,10 +170,14 @@ def _landuse_en(p: dict) -> str:
     return _LANDUSE_EN.get(p["land_kind"], "Residential area") + (f" {p['name']}" if p.get("name") else "")
 
 
+def _uas_name_en(p: dict) -> str:
+    return f"{'Restrictive' if p['kind'] == 'UAS_RESTRICTIVE' else 'Prohibiting'} UAS geographical zone {p['name']}"
+
+
 def _uas_en(p: dict) -> str:
     if p["kind"] == "UAS_RESTRICTIVE":
-        return f"Restrictive UAS geographical zone {p['name']} – only under the zone's conditions/authorisation"
-    return f"Prohibiting UAS geographical zone {p['name']}"
+        return f"{_uas_name_en(p)} – not without permission; with permission or under the zone's conditions you can fly"
+    return _uas_name_en(p)
 
 
 def _becoming_en(p: dict) -> str:
@@ -193,7 +201,7 @@ _EN = {
     "ctr_info": lambda p: f"{p['name']} – follow the UAS geographical zone conditions",
     "terrain_missing": lambda p: f"Terrain elevation missing – {p['name']}",
     "tsa_becoming": lambda p: f"TSA {p['name']} activating – check before flight",
-    "uas_raised_floor": lambda p: f"{_uas_en(p)} – floor {_m(p['floor_m'])} m, max {_m(p['max_m'])} m",
+    "uas_raised_floor": lambda p: f"{_uas_name_en(p)} – floor {_m(p['floor_m'])} m, max {_m(p['max_m'])} m",
     "prohibited": lambda p: f"Prohibited area {p['name']}",
     "temp_unknown": lambda p: f"Temporary area {p['name']} – activity unknown, check NOTAM",
     "temp_r": lambda p: f"Temporary restricted area {p['name']}",

@@ -44,14 +44,15 @@ const aerodrome = (p: P): string => (p.icao ? `${p.icao} ${p.name}` : p.name)
 const labelFi = (p: P): string => (p.rule_set === 'sil16' ? `SIL16 · ${p.aircraft}` : `Avoin ${p.subcategory} · ${p.uas_class}`)
 const labelEn = (p: P): string => (p.rule_set === 'sil16' ? `SIL16 · ${p.aircraft}` : `Open ${p.subcategory} · ${p.uas_class}`)
 
+const uasName = (p: P): string => `${p.kind === 'UAS_RESTRICTIVE' ? 'Rajoittava' : 'Kieltävä'} UAS-vyöhyke ${p.name}`
 const uas = (p: P): string =>
-  p.kind === 'UAS_RESTRICTIVE'
-    ? `Rajoittava UAS-vyöhyke ${p.name} – vain vyöhykkeen ehdoilla/luvalla`
-    : `Kieltävä UAS-vyöhyke ${p.name}`
+  p.kind === 'UAS_RESTRICTIVE' ? `${uasName(p)} – ei ilman lupaa; luvalla tai vyöhykkeen ehdoin voit lentää` : uasName(p)
+const uasNameEn = (p: P): string =>
+  `${p.kind === 'UAS_RESTRICTIVE' ? 'Restrictive' : 'Prohibiting'} UAS geographical zone ${p.name}`
 const uasEn = (p: P): string =>
   p.kind === 'UAS_RESTRICTIVE'
-    ? `Restrictive UAS geographical zone ${p.name} – only under the zone's conditions/authorisation`
-    : `Prohibiting UAS geographical zone ${p.name}`
+    ? `${uasNameEn(p)} – not without permission; with permission or under the zone's conditions you can fly`
+    : uasNameEn(p)
 
 const HELSINKI = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Europe/Helsinki', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
@@ -89,7 +90,7 @@ const FI: Record<string, (p: P) => string> = {
   ctr_info: (p) => `${p.name} – noudata UAS-vyöhykkeen ehtoja`,
   terrain_missing: (p) => `Maaston korkeus puuttuu – ${p.name}`,
   tsa_becoming: (p) => `TSA ${p.name} aktivoitumassa – tarkista ennen lentoa`,
-  uas_raised_floor: (p) => `${uas(p)} – alaraja ${mFmt(p.floor_m)} m, max ${mFmt(p.max_m)} m`,
+  uas_raised_floor: (p) => `${uasName(p)} – alaraja ${mFmt(p.floor_m)} m, max ${mFmt(p.max_m)} m`,
   prohibited: (p) => `Kieltoalue ${p.name}`,
   temp_unknown: (p) => `Väliaikainen alue ${p.name} – aktiivisuus ei tiedossa, tarkista NOTAM`,
   temp_r: (p) => `Väliaikainen rajoitusalue ${p.name}`,
@@ -131,7 +132,7 @@ const EN: Record<string, (p: P) => string> = {
   ctr_info: (p) => `${p.name} – follow the UAS geographical zone conditions`,
   terrain_missing: (p) => `Terrain elevation missing – ${p.name}`,
   tsa_becoming: (p) => `TSA ${p.name} activating – check before flight`,
-  uas_raised_floor: (p) => `${uasEn(p)} – floor ${mFmt(p.floor_m)} m, max ${mFmt(p.max_m)} m`,
+  uas_raised_floor: (p) => `${uasNameEn(p)} – floor ${mFmt(p.floor_m)} m, max ${mFmt(p.max_m)} m`,
   prohibited: (p) => `Prohibited area ${p.name}`,
   temp_unknown: (p) => `Temporary area ${p.name} – activity unknown, check NOTAM`,
   temp_r: (p) => `Temporary restricted area ${p.name}`,

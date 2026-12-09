@@ -123,8 +123,8 @@
       "floor_m": 40.4,
       "max_m": 40.4
     },
-    "fi": "Rajoittava UAS-vyöhyke Z – vain vyöhykkeen ehdoilla/luvalla – alaraja 40 m, max 40 m",
-    "en": "Restrictive UAS geographical zone Z – only under the zone's conditions/authorisation – floor 40 m, max 40 m"
+    "fi": "Rajoittava UAS-vyöhyke Z – alaraja 40 m, max 40 m",
+    "en": "Restrictive UAS geographical zone Z – floor 40 m, max 40 m"
   },
   {
     "code": "uas_raised_floor",
@@ -241,8 +241,8 @@
     "params": {
       "name": "Z"
     },
-    "fi": "Rajoittava UAS-vyöhyke Z – vain vyöhykkeen ehdoilla/luvalla",
-    "en": "Restrictive UAS geographical zone Z – only under the zone's conditions/authorisation"
+    "fi": "Rajoittava UAS-vyöhyke Z – ei ilman lupaa; luvalla tai vyöhykkeen ehdoin voit lentää",
+    "en": "Restrictive UAS geographical zone Z – not without permission; with permission or under the zone's conditions you can fly"
   },
   {
     "code": "uas_prohibiting",

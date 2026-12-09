@@ -125,7 +125,9 @@ describe('verdict: area table', () => {
   it('UAS restrictive / prohibiting / allowing', () => {
     const r = ev([area('UAS_RESTRICTIVE', 'Z1', { uasMax: 50 })])
     expect([r.verdict, r.maxAglM, r.reasons[0]])
-      .toEqual(['tarkista', 50, 'Rajoittava UAS-vyöhyke Z1 – vain vyöhykkeen ehdoilla/luvalla'])
+      .toEqual(['ei', 50, 'Rajoittava UAS-vyöhyke Z1 – ei ilman lupaa; luvalla tai vyöhykkeen ehdoin voit lentää'])
+    const f = ev([area('UAS_RESTRICTIVE', 'Z1'), area('UAS_ALLOWING', 'Kenttä')]) // model-flying site inside: exempt
+    expect(f.verdict).toBe('tarkista')
     const p = ev([area('UAS_PROHIBITING', 'Z2')])
     expect([p.verdict, p.reasons[0]]).toEqual(['ei', 'Kieltävä UAS-vyöhyke Z2'])
     const a = ev([area('UAS_ALLOWING', 'Z3')])
@@ -261,7 +263,7 @@ describe('verdict: CTR and raised floors (design §11)', () => {
       FPV, { density: HOME_DENSE, terrain: 150 })
     expect([r.verdict, r.maxAglM]).toEqual(['voit', 120])
     expect(r.reasons.slice(0, 2)).toEqual([
-      CTR_INFO, `Rajoittava UAS-vyöhyke ${name} – vain vyöhykkeen ehdoilla/luvalla – alaraja 120 m, max 120 m`])
+      CTR_INFO, `Rajoittava UAS-vyöhyke ${name} – alaraja 120 m, max 120 m`])
     expect(r.reasonCodes[1]).toEqual({
       code: 'uas_raised_floor', params: { kind: 'UAS_RESTRICTIVE', name, floor_m: 120, max_m: 120 },
     })
@@ -281,13 +283,13 @@ describe('verdict: CTR and raised floors (design §11)', () => {
     const k = ev([area('UAS_RESTRICTIVE', 'Z', { floor: msl(250) })], RC, { terrain: 150 })
     expect(k.verdict).toBe('voit')
     expect(k.maxAglM).toBeCloseTo(100)
-    expect(k.reasons).toContain('Rajoittava UAS-vyöhyke Z – vain vyöhykkeen ehdoilla/luvalla – alaraja 100 m, max 100 m')
+    expect(k.reasons).toContain('Rajoittava UAS-vyöhyke Z – alaraja 100 m, max 100 m')
   })
   it('two raised floors: lowest wins', () => {
     const r = ev([area('UAS_RESTRICTIVE', 'A', { floor: agl(60) }), area('UAS_PROHIBITING', 'B', { floor: agl(40) })])
     expect([r.verdict, r.maxAglM]).toEqual(['voit', 40])
     expect(r.reasons).toEqual([
-      'Rajoittava UAS-vyöhyke A – vain vyöhykkeen ehdoilla/luvalla – alaraja 60 m, max 60 m',
+      'Rajoittava UAS-vyöhyke A – alaraja 60 m, max 60 m',
       'Kieltävä UAS-vyöhyke B – alaraja 40 m, max 40 m', SPARSE])
   })
   it('raised floor with unknown activation still lowers max', () => {
@@ -296,7 +298,7 @@ describe('verdict: CTR and raised floors (design §11)', () => {
   })
   it('restrictive SFC zone unchanged', () => {
     const r = ev([area('CTR', 'EFJY CTR'), area('UAS_RESTRICTIVE', 'Z', { uasMax: 50 })])
-    expect([r.verdict, r.maxAglM, r.reasons[0]]).toEqual(['tarkista', 50, 'Rajoittava UAS-vyöhyke Z – vain vyöhykkeen ehdoilla/luvalla'])
+    expect([r.verdict, r.maxAglM, r.reasons[0]]).toEqual(['ei', 50, 'Rajoittava UAS-vyöhyke Z – ei ilman lupaa; luvalla tai vyöhykkeen ehdoin voit lentää'])
     expect(r.reasons).toContain(CTR_INFO)
   })
   it('CTR is not the nearest limit', () => {

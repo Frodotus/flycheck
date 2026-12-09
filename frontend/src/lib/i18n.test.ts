@@ -82,9 +82,9 @@ describe('English screens', () => {
   it('CategoryPanel has no Finnish', () => {
     const row = makeRow({
       category: 'fpv_1_5', label: 'FPV / monikopteri ≤ 1,5 kg', verdict: 'tarkista',
-      reasons: ['Rajoittava UAS-vyöhyke X – vain vyöhykkeen ehdoilla/luvalla'],
+      reasons: ['Rajoittava UAS-vyöhyke X – ei ilman lupaa; luvalla tai vyöhykkeen ehdoin voit lentää'],
       reason_codes: [rc('uas_restrictive', { name: 'X' })],
-      reason: 'Rajoittava UAS-vyöhyke X – vain vyöhykkeen ehdoilla/luvalla', reason_code: rc('uas_restrictive', { name: 'X' }),
+      reason: 'Rajoittava UAS-vyöhyke X – ei ilman lupaa; luvalla tai vyöhykkeen ehdoin voit lentää', reason_code: rc('uas_restrictive', { name: 'X' }),
     })
     const blocked = makeRow({ category: 'rc_1_5', label: 'RC', verdict: 'ei', max_agl_m: null, reason: 'Kieltoalue Y', reason_code: rc('prohibited', { name: 'Y' }), reasons: ['Kieltoalue Y'] })
     const r = makeMulti({ rows: [row, blocked] })

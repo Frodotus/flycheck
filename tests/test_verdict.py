@@ -149,10 +149,21 @@ def test_area_rmz_info():
 
 
 def test_area_uas_restrictive_inside():
+    # a zone that needs permission is a "no" by default; the reason says permission makes it possible
     r = ev([area(AreaKind.UAS_RESTRICTIVE, "Z1", uas_max=50)])
-    assert r.verdict == "tarkista"
+    assert r.verdict == "ei"
     assert r.max_agl_m == 50
-    assert r.reasons[0] == "Rajoittava UAS-vyöhyke Z1 – vain vyöhykkeen ehdoilla/luvalla"
+    assert r.reasons[0] == RESTRICTIVE_Z1
+
+
+RESTRICTIVE_Z1 = "Rajoittava UAS-vyöhyke Z1 – ei ilman lupaa; luvalla tai vyöhykkeen ehdoin voit lentää"
+
+
+def test_area_uas_restrictive_inside_an_allowing_zone_is_check():
+    # Traficom's restrictive zones exempt model-flying sites / allowing zones: follow that field's rules
+    r = ev([area(AreaKind.UAS_RESTRICTIVE, "Z1"), area(AreaKind.UAS_ALLOWING, "Kenttä")])
+    assert r.verdict == "tarkista"
+    assert RESTRICTIVE_Z1 in r.reasons
 
 
 def test_area_uas_prohibiting_inside():
@@ -350,7 +361,7 @@ def test_home_like_raised_floor_restrictive_zone():
     assert r.max_agl_m == 120
     assert r.reasons[:2] == [
         CTR_INFO,
-        f"Rajoittava UAS-vyöhyke {name} – vain vyöhykkeen ehdoilla/luvalla – alaraja 120 m, max 120 m",
+        f"Rajoittava UAS-vyöhyke {name} – alaraja 120 m, max 120 m",
     ]
 
 
@@ -381,7 +392,7 @@ def test_raised_floor_msl_known_terrain_lowers_max():
     r = ev([area(AreaKind.UAS_RESTRICTIVE, "Z", floor=Alt(250, "MSL"))], terrain=150.0)
     assert r.verdict == "voit"
     assert r.max_agl_m == pytest.approx(100)
-    assert "Rajoittava UAS-vyöhyke Z – vain vyöhykkeen ehdoilla/luvalla – alaraja 100 m, max 100 m" \
+    assert "Rajoittava UAS-vyöhyke Z – alaraja 100 m, max 100 m" \
         in r.reasons
 
 
@@ -391,7 +402,7 @@ def test_two_raised_floor_zones_lowest_wins():
     assert r.verdict == "voit"
     assert r.max_agl_m == 40
     assert r.reasons == [
-        "Rajoittava UAS-vyöhyke A – vain vyöhykkeen ehdoilla/luvalla – alaraja 60 m, max 60 m",
+        "Rajoittava UAS-vyöhyke A – alaraja 60 m, max 60 m",
         "Kieltävä UAS-vyöhyke B – alaraja 40 m, max 40 m",
         SPARSE,
     ]
@@ -405,9 +416,9 @@ def test_raised_floor_unknown_activation_still_lowers_max():
 
 def test_restrictive_zone_sfc_unchanged():
     r = ev([area(AreaKind.CTR, "EFJY CTR"), area(AreaKind.UAS_RESTRICTIVE, "Z", uas_max=50)])
-    assert r.verdict == "tarkista"
+    assert r.verdict == "ei"
     assert r.max_agl_m == 50
-    assert r.reasons[0] == "Rajoittava UAS-vyöhyke Z – vain vyöhykkeen ehdoilla/luvalla"
+    assert r.reasons[0] == "Rajoittava UAS-vyöhyke Z – ei ilman lupaa; luvalla tai vyöhykkeen ehdoin voit lentää"
     assert CTR_INFO in r.reasons
 
 

@@ -164,6 +164,8 @@ def evaluate_ranked(lat: float, lon: float, profile: Profile,
                                                   "limit_kg": limits.max_kg, "dense": dense})))
 
     inside = [a for a in ctx.areas if _in_effect(a, ctx.now) and contains(a, lat, lon)]
+    # Restrictive zones exempt model-flying sites / allowing zones (Traficom's zone texts): there, check
+    in_allowing = any(a.kind == AreaKind.UAS_ALLOWING for a in inside)
 
     for a in inside:
         if a.kind == AreaKind.NOTAM:  # unclassified temporary item: map only
@@ -241,7 +243,8 @@ def evaluate_ranked(lat: float, lon: float, profile: Profile,
         elif k == AreaKind.UAS_RESTRICTIVE:
             if a.uas_max_agl_m is not None:
                 max_agl = min(max_agl, a.uas_max_agl_m)
-            rows.append(("tarkista", _uas_reason(a)))
+            # needs permission: a "no" by default (the reason says permission makes it possible)
+            rows.append(("tarkista" if in_allowing else "ei", _uas_reason(a)))
         elif k == AreaKind.UAS_PROHIBITING:
             rows.append(("ei", _uas_reason(a)))
         elif k == AreaKind.UAS_ALLOWING:
