@@ -166,9 +166,9 @@ Rules:
 - Works offline for the last result (service worker), clearly marked stale.
 
 ### 6.4 Privacy
-Announcement popups show time, altitude, radius and description. Name/phone are
-shown only on explicit tap ("Näytä yhteystiedot") because they are already public
-to every Flyk user and useful for coordination. Nothing personal is logged or
+Announcement popups (opened by tapping an announcement) show time, altitude, radius,
+description and the name/phone, which are already public to every Flyk user and useful
+for coordination. Nothing personal is logged or
 stored beyond the in-memory cache.
 
 ### 6.5 Access and hosting

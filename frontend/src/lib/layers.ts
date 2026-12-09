@@ -238,6 +238,15 @@ export function powerlineLayers(): LayerSpecification[] {
 
 export const DRONE_IMAGE = 'drone'
 
+/** Filters for the focused announcement's highlight layers; null = nothing focused. */
+export function announcementFocusFilter(id: string | null): { point: unknown[]; line: unknown[] } {
+  const is = ['==', ['to-string', ['get', 'id']], id ?? '\u0000none']
+  return {
+    point: ['all', ['==', ['geometry-type'], 'Point'], is],
+    line: ['all', ['==', ['geometry-type'], 'Polygon'], is],
+  }
+}
+
 export function announcementLayers(): LayerSpecification[] {
   return [
     {
@@ -249,6 +258,20 @@ export function announcementLayers(): LayerSpecification[] {
       id: 'announcements-line', type: 'line', source: SOURCES.announcements,
       filter: ['==', ['geometry-type'], 'Polygon'],
       paint: { 'line-color': ANNOUNCEMENT_COLOUR, 'line-width': 2, 'line-dasharray': [2, 2] },
+    },
+    {
+      // the announcement whose popup is open (announcementFocusFilter): solid outline + ring under the drone
+      id: 'announcements-focus-line', type: 'line', source: SOURCES.announcements,
+      filter: announcementFocusFilter(null).line,
+      paint: { 'line-color': '#ffffff', 'line-width': 3, 'line-opacity': 0.9 },
+    },
+    {
+      id: 'announcements-focus', type: 'circle', source: SOURCES.announcements,
+      filter: announcementFocusFilter(null).point,
+      paint: {
+        'circle-radius': 17, 'circle-color': ANNOUNCEMENT_COLOUR, 'circle-opacity': 0.35,
+        'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2.5,
+      },
     },
     {
       id: 'announcements-point', type: 'symbol', source: SOURCES.announcements,

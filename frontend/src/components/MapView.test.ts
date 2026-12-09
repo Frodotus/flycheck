@@ -295,6 +295,17 @@ describe('MapView', () => {
     expect(arg.features[0].properties).toMatchObject({ floor_m: 50, floor_ref: 'AGL' })
   })
 
+  it('the focused announcement is highlighted, and the highlight follows the prop', async () => {
+    const p = { ...props(), focusedAnnouncement: 'ann-7' }
+    const { rerender } = render(MapView, p)
+    h.handlers.load()
+    await tick()
+    expect(JSON.stringify(h.filters['announcements-focus'])).toContain('"ann-7"')
+    expect(JSON.stringify(h.filters['announcements-focus-line'])).toContain('"ann-7"')
+    await rerender({ ...p, focusedAnnouncement: null })
+    await tick()
+    expect(JSON.stringify(h.filters['announcements-focus'])).not.toContain('ann-7')
+  })
   it('attribution control is compact', () => {
     render(MapView, props())
     expect(h.attrOpts).toEqual({ compact: true })

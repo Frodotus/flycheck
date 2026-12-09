@@ -69,6 +69,7 @@
   edges={row?.edges ?? []}
   showLanduse={row?.category === 'a3_c3'}
   onTap={(lat, lon) => app.tapPoint(lat, lon)}
+  focusedAnnouncement={announcement ? String(announcement.id) : null}
   onAnnouncementClick={(p) => { sheet = null; zonePopup = null; announcement = p }}
 />
 <CategoryPanel

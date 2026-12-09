@@ -48,7 +48,7 @@
 <p>Taustakartan karttatiilien palvelin (OpenFreeMap) näkee suunnilleen, mitä aluetta kartalla katsot. Aineistopalvelin (data.flycheck.fi, Cloudflare) näkee suunnilleen sekä katsomasi alueen että tarkistamiesi paikkojen alueen (noin 10–15 km:n tarkkuudella), myös GPS-sijaintisi ympäristön, koska se lähettää vain näiden alueiden tiedot. Tarkkaa sijaintiasi kumpikaan ei saa. Verkkosovellus tulee osoitteesta flycheck.fi (Cloudflare Pages).</p>
 
 <h2>Flyk</h2>
-<p>Flyk-ilmoitukset, varaukset ja väliaikaiset alueet haetaan suoraan Flykistä ilman sijaintiasi. Ilmoitusten yhteystiedot näytetään vain napautuksesta; niitä ei tallenneta laitteelle.</p>
+<p>Flyk-ilmoitukset, varaukset ja väliaikaiset alueet haetaan suoraan Flykistä ilman sijaintiasi. Ilmoitusten yhteystiedot näytetään ilmoituksen tiedoissa; niitä ei tallenneta laitteelle.</p>
 
 <h2>Tallennus laitteella ja säilytysaika</h2>
 <p>Laitteen paikalliseen tallennustilaan (IndexedDB) tallentuvat: ladatut ilmatila-, este- ja väestöaineistot, viimeisimmät tilatiedot, väliaikaisten alueiden tila sekä tarkistamiesi pisteiden maaston korkeudet ruutuina (noin 100 m) aikaleimoineen. Korkeudet säilyvät enintään 30 vuorokauden ajan, ja vanhat poistetaan sovelluksen käynnistyessä. Tiedot poistuvat, kun poistat sovelluksen tai tyhjennät sen tiedot. Sovellus ei käytä evästeitä seurantaan. Palvelinlokien säilytysaika on kolmansien osapuolten määrittämä: Open-Meteo säilyttää lokeja enintään 90 vuorokautta.</p>
@@ -92,7 +92,7 @@
 <p>The background map tile server (OpenFreeMap) sees roughly which area you are viewing on the map. The data server (data.flycheck.fi, Cloudflare) sees roughly both the area you are viewing and the area of the places you check (to about 10–15 km), including the surroundings of your GPS position, because it sends only those areas' data. Neither gets your exact position. The web app is served from flycheck.fi (Cloudflare Pages).</p>
 
 <h2>Flyk</h2>
-<p>Flyk announcements, reservations and temporary areas are fetched straight from Flyk without your position. The contact details of announcements are shown only when you tap, and never stored on the device.</p>
+<p>Flyk announcements, reservations and temporary areas are fetched straight from Flyk without your position. The contact details of announcements are shown in the announcement details and never stored on the device.</p>
 
 <h2>Storage on your device and retention</h2>
 <p>The local storage of the device (IndexedDB) holds: downloaded airspace, obstacle and population data, the latest status, the state of temporary areas, and the terrain heights of the places you checked, as squares of about 100 m with a timestamp. The heights are kept up to 30 days, and older ones are deleted when the app starts. All of it is removed when you uninstall the app or clear its data. The app uses no cookies for tracking. Retention of server logs is set by the third parties: Open-Meteo keeps logs for up to 90 days.</p>

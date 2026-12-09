@@ -8,7 +8,7 @@
   import { getLayer, onDataChange } from '../lib/local/app'
   import type { Aircraft, Edge, LayerName } from '../lib/types'
   import {
-    ANNOUNCEMENT_COLOUR, DRONE_IMAGE, MAP_STYLE, PLANE_IMAGE, SOURCES, allLayers,
+    ANNOUNCEMENT_COLOUR, DRONE_IMAGE, MAP_STYLE, announcementFocusFilter, PLANE_IMAGE, SOURCES, allLayers,
     announcementCollection, edgeCollection, flattenFloor, flattenTemporary, layersToFetch, sourceSpecs,
     collapseAttribution,
   } from '../lib/layers'
@@ -19,7 +19,7 @@
   type Bbox = [number, number, number, number]
   type LatLon = { lat: number; lon: number }
   let {
-    position = null, checkPoint = null, aircraft = [], settings = DEFAULT_LAYER_SETTINGS, profileMax = null, edgeOrigin = null, edges = [], showLanduse = false, onTap, onBoundsChange, onAnnouncementClick,
+    position = null, checkPoint = null, aircraft = [], settings = DEFAULT_LAYER_SETTINGS, profileMax = null, edgeOrigin = null, edges = [], showLanduse = false, focusedAnnouncement = null, onTap, onBoundsChange, onAnnouncementClick,
   }: {
     position?: LatLon | null
     checkPoint?: LatLon | null
@@ -35,6 +35,8 @@
     onTap: (lat: number, lon: number) => void
     onBoundsChange?: (bbox: Bbox, zoom: number) => void
     onAnnouncementClick?: (props: Record<string, unknown>) => void
+    /** id of the announcement whose popup is open: highlighted on the map */
+    focusedAnnouncement?: string | null
   } = $props()
 
   let el: HTMLDivElement
@@ -199,6 +201,13 @@
   $effect(() => {
     const on = showLanduse
     if (on !== lastLanduse && ready && map) { lastLanduse = on; scheduleReload() }
+  })
+
+  $effect(() => {
+    if (!ready || !map) return
+    const f = announcementFocusFilter(focusedAnnouncement)
+    map.setFilter('announcements-focus', f.point as never)
+    map.setFilter('announcements-focus-line', f.line as never)
   })
 
   // filters/visibility follow settings and profile max without re-creating the map

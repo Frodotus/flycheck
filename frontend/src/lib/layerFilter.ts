@@ -123,6 +123,8 @@ export function layerVisibility(s: LayerSettings, a3Selected = false): Record<st
     'announcements-fill': s.announcements,
     'announcements-line': s.announcements,
     'announcements-point': s.announcements,
+    'announcements-focus': s.announcements,
+    'announcements-focus-line': s.announcements,
     'traffic-plane': s.traffic,
     'aerial-fill': s.aerial,
     'aerial-line': s.aerial,

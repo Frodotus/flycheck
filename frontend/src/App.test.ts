@@ -134,7 +134,7 @@ describe('App', () => {
     expect(vi.mocked(checkMulti).mock.calls.at(-1)!.slice(2)).toEqual([['rc_1_5'], false])
   })
 
-  it('announcement click opens popup with hidden contact', async () => {
+  it('announcement click opens the popup with its contact shown (or the not-available note)', async () => {
     render(App)
     h.query = [{ properties: {
       id: 'n1', start: '2026-12-07T08:00:00Z', end: '2026-12-07T10:00:00Z',
@@ -143,7 +143,8 @@ describe('App', () => {
     h.handlers.click({ lngLat: { lat: 61, lng: 25 }, point: { x: 0, y: 0 } }); await flush()
     h.query = []
     expect(screen.getByText('Kuvauslento')).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Näytä yhteystiedot' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Näytä yhteystiedot' })).toBeNull()
+    expect(screen.getByText('Yhteystietoja ei saatu')).toBeTruthy() // the test app has no Flyk feed in memory
   })
 
   it('no sign-in gate: failing check, traffic and layers keep the map and panel', async () => {

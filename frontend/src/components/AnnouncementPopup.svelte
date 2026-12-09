@@ -16,15 +16,8 @@
   const maxAlt = $derived(num(a.max_alt_m))
   const radius = $derived(num(a.radius_m))
 
-  let contact = $state<Contact | null>(null)
-  let failed = $state(false)
-
-  // Only after the explicit tap, and only from memory (the Flyk feed fetched this session; contacts
-  // are never stored on the device).
-  function showContact() {
-    contact = getContact(String(a.id))
-    failed = contact === null
-  }
+  // From memory only (the Flyk feed fetched this session; contacts are never stored on the device).
+  const contact = $derived<Contact | null>(getContact(String(a.id)))
 </script>
 
 <Sheet title={$T('ann.title')} {onClose}>
@@ -42,8 +35,7 @@
       <a href="tel:{contact.phone.replace(/[^\d+]/g, '')}">{contact.phone}</a>
     </div>
   {:else}
-    <button type="button" class="btn" onclick={showContact}>{$T('ann.showContact')}</button>
-    {#if failed}<p class="err">{$T('ann.noContact')}</p>{/if}
+    <p class="err">{$T('ann.noContact')}</p>
   {/if}
 </Sheet>
 
@@ -53,10 +45,6 @@
   .kv dt { color: #9aa4b2; }
   .kv dd { margin: 0; font-weight: 700; }
   .desc { margin: 12px 0; }
-  .btn {
-    width: 100%; min-height: 48px; border-radius: 12px; border: none; margin-top: 8px;
-    background: #a78bfa; color: #0b0f14; font: inherit; font-weight: 700; cursor: pointer;
-  }
   .contact { margin-top: 12px; font-size: 16px; display: grid; gap: 6px; }
   .contact a { color: #93c5fd; font-weight: 700; font-size: 18px; min-height: 44px; display: inline-flex; align-items: center; }
   .err { color: #f87171; }
