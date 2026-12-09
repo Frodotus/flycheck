@@ -262,12 +262,12 @@ export function announcementLayers(): LayerSpecification[] {
     {
       // the announcement whose popup is open (announcementFocusFilter): solid outline + ring under the drone
       id: 'announcements-focus-line', type: 'line', source: SOURCES.announcements,
-      filter: announcementFocusFilter(null).line,
+      filter: announcementFocusFilter(null).line as never,
       paint: { 'line-color': '#ffffff', 'line-width': 3, 'line-opacity': 0.9 },
     },
     {
       id: 'announcements-focus', type: 'circle', source: SOURCES.announcements,
-      filter: announcementFocusFilter(null).point,
+      filter: announcementFocusFilter(null).point as never,
       paint: {
         'circle-radius': 17, 'circle-color': ANNOUNCEMENT_COLOUR, 'circle-opacity': 0.35,
         'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2.5,
