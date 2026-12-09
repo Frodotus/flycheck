@@ -1,4 +1,4 @@
-# FlyCheck
+# FlyCheck.fi
 
 Can I fly here? FlyCheck is a free, open source web app (and later phone app) for drone and
 model-aircraft pilots in Finland. It answers *can I fly here, now, with this aircraft* from
