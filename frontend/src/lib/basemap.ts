@@ -8,8 +8,8 @@ export const MML_ATTRIBUTION = '© Maanmittauslaitos (CC BY 4.0)'
 export const MML_HOST = 'avoin-karttakuva.maanmittauslaitos.fi'
 
 const MML_LAYERS = {
-  topo: { layer: 'maastokartta', ext: 'png', maxzoom: 16 },
-  aerial: { layer: 'ortokuva', ext: 'jpg', maxzoom: 19 },
+  topo: { layer: 'maastokartta', ext: 'png', maxzoom: 18 },
+  aerial: { layer: 'ortokuva', ext: 'jpg', maxzoom: 18 },
 } as const
 
 /** Stand-in when a base style cannot be loaded (offline): no tiles, so it always loads and our layers come back. */

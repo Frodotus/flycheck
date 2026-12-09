@@ -39,3 +39,12 @@ describe('BLANK_STYLE', () => {
     expect(BLANK_STYLE.glyphs).toMatch(/^https:\/\/tiles\.openfreemap\.org\/fonts\//)
   })
 })
+
+describe('MML zoom range', () => {
+  it('both layers stop at zoom 18 (the WGS84_Pseudo-Mercator matrix set ends there; 19 is 404)', () => {
+    for (const b of ['topo', 'aerial'] as const) {
+      const s = mapStyle(b, 'light', 'K') as unknown as { sources: Record<string, { maxzoom: number }> }
+      expect(Object.values(s.sources)[0].maxzoom).toBe(18)
+    }
+  })
+})
