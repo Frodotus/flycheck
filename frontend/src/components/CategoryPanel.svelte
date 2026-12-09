@@ -1,15 +1,16 @@
 <script lang="ts">
   import SpotterToggle from './SpotterToggle.svelte'
+  import CircleLine from './CircleLine.svelte'
   import { CATEGORY_SHORT, FPV_CATEGORIES } from '../lib/categories'
-  import { ink, shortReason } from '../lib/format'
+  import { ink, shortAreaName, shortReason } from '../lib/format'
   import { T, categoryLabel, categoryShort, lang, reasonText } from '../lib/i18n'
   import { rowDisplay, type Mode, type View } from '../lib/state.svelte'
-  import type { CategoryRow, MultiResult, PlaceArea } from '../lib/types'
+  import type { CategoryRow, CircleWire, MultiResult, PlaceArea, Verdict } from '../lib/types'
   import { ZONE_BAR_COLOURS } from '../lib/altitude'
   import { AERIAL_COLOUR, AIRSPACE_COLOURS } from '../lib/layers'
 
   let {
-    view, mode, spotter, selectedId, onSelect, onToggleSpotter, onOpenDetails, onOpenCategories, onOpenMenu, onShare,
+    view, mode, spotter, selectedId, onSelect, onToggleSpotter, onOpenDetails, onOpenCategories, onOpenMenu, onShare, circle = null,
     categories, bottom = $bindable(0),
   }: {
     view: View
@@ -22,6 +23,8 @@
     /** Share the checked location (absent: no location yet, no button). */
     onShare?: () => void
     onOpenCategories: () => void
+    /** Toimintailmoitus circle drawn on the map (null: none). */
+    circle?: { radiusM: number; result: CircleWire | null; verdict: Verdict | null; failed: boolean; onRemove: () => void } | null
     onOpenMenu: () => void
     /** Ticked categories: the spotter toggle is only shown with an FPV one (omitted: shown). */
     categories?: readonly string[]
@@ -50,7 +53,7 @@
   const placeKey = (e: KeyboardEvent) => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpenDetails() }
   }
-  const areaShort = (a: PlaceArea) => a.name.replace(/^UAS-ilmatilavyöhyke\s+/i, 'UAS ')
+  const areaShort = (a: PlaceArea) => shortAreaName(a.name)
   const areaColour = (a: PlaceArea): string =>
     a.kind === 'AERIAL' ? AERIAL_COLOUR
       : ZONE_BAR_COLOURS[a.kind] ?? (AIRSPACE_COLOURS as Record<string, string>)[a.kind] ?? '#9ca3af'
@@ -195,6 +198,9 @@
       </svg>
     </button>
   </div>
+  {#if circle}
+    <CircleLine radiusM={circle.radiusM} result={circle.result} verdict={circle.verdict} failed={circle.failed} onRemove={circle.onRemove} />
+  {/if}
   {#if result}
     {#if why}
       <button type="button" class="why" data-testid="why" style="color: {ink(disp(selected!).colour)}"

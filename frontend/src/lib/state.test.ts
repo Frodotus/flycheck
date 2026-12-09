@@ -4,6 +4,7 @@ import { makeMulti, makeRow } from '../test/fixtures'
 const dataChange = vi.hoisted(() => ({ cbs: new Set<(what: string) => void>() }))
 vi.mock('./local/app', () => ({
   checkMulti: vi.fn(),
+  checkCircle: vi.fn(),
   getTraffic: vi.fn(),
   getContact: vi.fn(),
   getLayer: vi.fn(),
@@ -13,7 +14,7 @@ vi.mock('./local/app', () => ({
   }),
 }))
 
-import { checkMulti, getTraffic } from './local/app'
+import { checkCircle, checkMulti, getTraffic } from './local/app'
 import {
   AppState, CHECK_INTERVAL_MS, deriveView, distanceM, pickRow, requestKey, rowColor, type CheckRecord,
 } from './state.svelte'
@@ -488,5 +489,91 @@ describe('AppState', () => {
     s.setGps(P0.lat, P0.lon); await flush()
     await s.refreshTraffic()
     expect(s.aircraft).toEqual([])
+  })
+})
+
+describe('AppState: toimintailmoitus circle', () => {
+  let s: AppState
+  const wire = (radius_m: number) => ({ radius_m, verdict: 'tarkista' as const, hits: [], announcements: [], landuse_short: false })
+  beforeEach(() => {
+    vi.useFakeTimers()
+    localStorage.clear()
+    vi.mocked(checkMulti).mockReset().mockResolvedValue(makeMulti())
+    vi.mocked(getTraffic).mockReset().mockResolvedValue({ available: true, aircraft: [] })
+    vi.mocked(checkCircle).mockReset().mockImplementation(async (_la, _lo, r) => wire(r))
+    s = new AppState()
+  })
+  afterEach(() => { s.stop(); vi.useRealTimers() })
+
+  it('setCircle while dragging checks at most every 100 ms and always on done', async () => {
+    s.setGps(P0.lat, P0.lon); await flush()
+    s.setCircle(500, false); s.setCircle(600, false); s.setCircle(700, false); await flush()
+    expect(checkCircle).toHaveBeenCalledTimes(1)
+    await vi.advanceTimersByTimeAsync(100)
+    s.setCircle(800, false); await flush()
+    expect(checkCircle).toHaveBeenCalledTimes(2)
+    s.setCircle(900, true); await flush()
+    expect(checkCircle).toHaveBeenCalledTimes(3)
+    expect(vi.mocked(checkCircle).mock.calls.at(-1)!.slice(0, 3)).toEqual([P0.lat, P0.lon, 900])
+    expect(s.circleRadius).toBe(900)
+    expect(s.circle?.radius_m).toBe(900)
+  })
+
+  it('moving GPS position re-checks with the same radius', async () => {
+    s.setGps(P0.lat, P0.lon); await flush()
+    s.setCircle(1200, true); await flush()
+    s.setGps(P0.lat + 0.0003, P0.lon); await flush()
+    expect(vi.mocked(checkCircle).mock.calls.at(-1)!.slice(0, 3)).toEqual([P0.lat + 0.0003, P0.lon, 1200])
+  })
+
+  it('a failing checkCircle sets circleFailed and keeps verdict null', async () => {
+    vi.mocked(checkCircle).mockRejectedValue(new Error('no data'))
+    s.setGps(P0.lat, P0.lon); await flush()
+    s.setCircle(1000, true); await flush()
+    expect(s.circleFailed).toBe(true)
+    expect(s.circle).toBeNull()
+  })
+
+  it('clearCircle clears radius and result; a late answer is dropped', async () => {
+    const late = deferred<ReturnType<typeof wire>>()
+    vi.mocked(checkCircle).mockReturnValueOnce(late.promise)
+    s.setGps(P0.lat, P0.lon); await flush()
+    s.setCircle(1000, true)
+    s.clearCircle()
+    late.resolve(wire(1000)); await flush()
+    expect(s.circleRadius).toBeNull()
+    expect(s.circle).toBeNull()
+  })
+
+  it('the circle is never greener than the point answer (inaccurate fix caps it; no answer greys it)', async () => {
+    vi.mocked(checkCircle).mockImplementation(async (_la, _lo, r) => ({ ...wire(r), verdict: 'voit' as const }))
+    s.setGps(P0.lat, P0.lon, 10); await flush()
+    s.setCircle(1000, true); await flush()
+    expect(s.circleVerdict).toBe('voit')
+    s.setGps(P0.lat, P0.lon, 300); await flush() // accuracy worse than 100 m: the view is degraded
+    expect(s.view.degraded).toBe(true)
+    expect(s.circleVerdict).toBe('tarkista')
+    s.record = null // no answer for the point
+    expect(s.circleVerdict).toBeNull()
+  })
+
+  it('a new point drops the old circle answer at once and re-checks without waiting for the point check', async () => {
+    s.setGps(P0.lat, P0.lon); await flush()
+    s.setCircle(1000, true); await flush()
+    expect(s.circle).not.toBeNull()
+    const slow = deferred<ReturnType<typeof makeMulti>>()
+    vi.mocked(checkMulti).mockReturnValueOnce(slow.promise)
+    s.tapPoint(61, 25)
+    expect(s.circle).toBeNull()
+    await flush()
+    expect(vi.mocked(checkCircle).mock.calls.at(-1)!.slice(0, 3)).toEqual([61, 25, 1000])
+    expect(s.circle?.radius_m).toBe(1000)
+    slow.resolve(makeMulti())
+  })
+
+  it('uses the selected category', async () => {
+    s.setGps(P0.lat, P0.lon); await flush()
+    s.setCircle(1000, true); await flush()
+    expect(vi.mocked(checkCircle).mock.calls.at(-1)![3]).toBe(s.selectedRow?.category ?? s.categories[0])
   })
 })

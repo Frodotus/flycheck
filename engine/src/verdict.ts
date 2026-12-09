@@ -89,7 +89,7 @@ function nearestPointBearing(a: Area, lat: number, lon: number): string {
   return bearing8(p[0], p[1], nx, ny)
 }
 
-function distM(lat1: number, lon1: number, lat2: number, lon2: number): number {
+export function distM(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const [x1, y1] = toXY(lat1, lon1)
   const [x2, y2] = toXY(lat2, lon2)
   return Math.hypot(x1 - x2, y1 - y2)
@@ -468,6 +468,11 @@ function a3BoundaryEdge(p: XY, h: LanduseHit): Edge | null {
 /** Up to n nearest limiting-zone edges relevant to the profile, nearest first.
  * Inside a zone the distance is to the way out (boundary), not 0. */
 export function nearestEdges(lat: number, lon: number, ctx: Context, profile: Profile, n = 3): Edge[] {
+  return zoneEdges(lat, lon, ctx, profile).sort((x, y) => x.distanceM - y.distanceM).slice(0, n)
+}
+
+/** Every limiting-zone edge relevant to the profile (plus the A3 land-use edge), in no particular order. */
+export function zoneEdges(lat: number, lon: number, ctx: Context, profile: Profile): Edge[] {
   const effMax = effMaxOf(profileLimits(profile, isDense(ctx)))
   const p = toXY(lat, lon)
   const found: Edge[] = []
@@ -490,6 +495,5 @@ export function nearestEdges(lat: number, lon: number, ctx: Context, profile: Pr
     const edge = a3BoundaryEdge(p, ctx.landuse[0]) // nearest area (inside first)
     if (edge !== null) found.push(edge)
   }
-  found.sort((x, y) => x.distanceM - y.distanceM)
-  return found.slice(0, n)
+  return found
 }

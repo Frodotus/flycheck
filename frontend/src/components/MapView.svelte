@@ -4,13 +4,14 @@
   import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
   import type { Map as MlMap, Marker, StyleSpecification } from 'maplibre-gl'
   import 'maplibre-gl/dist/maplibre-gl.css'
-  import { onMount } from 'svelte'
+  import { onMount, untrack } from 'svelte'
   import { lang } from '../lib/i18n'
   import { fadeAttribution } from '../lib/attribution'
+  import { attachRadiusDrag, formatRadius } from '../lib/circle'
   import { getLayer, onDataChange } from '../lib/local/app'
-  import type { Aircraft, Edge, LayerName } from '../lib/types'
+  import type { Aircraft, Edge, LayerName, Verdict } from '../lib/types'
   import {
-    ANNOUNCEMENT_COLOUR, ART16_IMAGE, NO_PHOTO_IMAGE, OBSTACLE_COLOUR, OBSTACLE_LIT_COLOUR, DRONE_IMAGE, MAP_STYLE, announcementFocusFilter, PLANE_IMAGE, SOURCES, allLayers, onLightMap,
+    ANNOUNCEMENT_COLOUR, ART16_IMAGE, NO_PHOTO_IMAGE, OBSTACLE_COLOUR, OBSTACLE_LIT_COLOUR, DRONE_IMAGE, MAP_STYLE, announcementFocusFilter, PLANE_IMAGE, SOURCES, allLayers, flightCircle, onLightMap,
     announcementCollection, edgeCollection, flattenFloor, flattenTemporary, layersToFetch, sourceSpecs,
   } from '../lib/layers'
   import { layerFilters, layerVisibility } from '../lib/layerFilter'
@@ -25,7 +26,7 @@
   type Bbox = [number, number, number, number]
   type LatLon = { lat: number; lon: number }
   let {
-    position = null, initialView = null, checkPoint = null, aircraft = [], settings = DEFAULT_LAYER_SETTINGS, profileMax = null, edgeOrigin = null, edges = [], showLanduse = false, focusedAnnouncement = null, mapStyle = MAP_STYLE, lightMap = false, onBaseMapError, onTap, onBoundsChange, onAnnouncementClick, onItemClick,
+    position = null, initialView = null, checkPoint = null, aircraft = [], settings = DEFAULT_LAYER_SETTINGS, profileMax = null, edgeOrigin = null, edges = [], showLanduse = false, focusedAnnouncement = null, mapStyle = MAP_STYLE, lightMap = false, circle = null, onCircleDraw, onBaseMapError, onTap, onBoundsChange, onAnnouncementClick, onItemClick,
   }: {
     position?: LatLon | null
     /** Opening view from a shared link (centre, optional zoom); the first GPS fix does not move it. */
@@ -53,6 +54,10 @@
     lightMap?: boolean
     /** The base map's tile server refused us (MML key invalid or revoked). */
     onBaseMapError?: () => void
+    /** Toimintailmoitus circle around edgeOrigin (verdict null: not checked yet / failed). */
+    circle?: { radiusM: number; verdict: Verdict | null } | null
+    /** Dragging from the location marker: the radius (m, rounded), done on release. */
+    onCircleDraw?: (radiusM: number, done: boolean) => void
   } = $props()
 
   let el: HTMLDivElement
@@ -260,18 +265,62 @@
     }
   })
 
+  // Toimintailmoitus circle: press the marker of the checked point and drag outwards. Only the marker the
+  // check is centred on draws (in point mode the GPS dot is not the centre).
+  let dragLabel = $state<{ x: number; y: number; text: string } | null>(null)
+  function clientToLatLon(x: number, y: number) {
+    const r = el.getBoundingClientRect()
+    const ll = map!.unproject([x - r.left, y - r.top])
+    return { lat: ll.lat, lon: ll.lng }
+  }
+  function radiusDrag(marker: HTMLElement): () => void {
+    let lastXY = { x: 0, y: 0 }
+    const track = (e: PointerEvent) => { lastXY = { x: e.clientX, y: e.clientY } }
+    window.addEventListener('pointermove', track)
+    const detach = attachRadiusDrag(marker, {
+      centre: () => edgeOrigin,
+      toLatLon: clientToLatLon,
+      onRadius: (m) => {
+        dragLabel = { ...lastXY, text: formatRadius(m, $lang) }
+        onCircleDraw?.(m, false)
+      },
+      onEnd: (m) => { dragLabel = null; onCircleDraw?.(m, true) },
+      onTap: (x, y) => { const ll = clientToLatLon(x, y); onTap(ll.lat, ll.lon) },
+    })
+    return () => { window.removeEventListener('pointermove', track); detach(); dragLabel = null }
+  }
+
+  // the GPS dot is built once (GPS fixes arrive every second or so and would end a drag in progress):
+  // its existence and its draggability follow these booleans; fixes only move it
+  const hasPosition = $derived(position != null)
+  const gpsCentred = $derived(checkPoint == null)
   $effect(() => {
     if (!map) return
     meMarker?.remove(); meMarker = undefined
-    if (position) meMarker = new GlMarker({ element: dot('me-dot') })
-      .setLngLat([position.lon, position.lat]).addTo(map)
+    if (!hasPosition) return
+    const at = untrack(() => position!)
+    const elm = dot('me-dot')
+    meMarker = new GlMarker({ element: elm }).setLngLat([at.lon, at.lat]).addTo(map)
+    if (gpsCentred) return radiusDrag(elm)
+  })
+  $effect(() => {
+    if (position) meMarker?.setLngLat([position.lon, position.lat])
   })
 
   $effect(() => {
     if (!map) return
     checkMarker?.remove(); checkMarker = undefined
-    if (checkPoint) checkMarker = new GlMarker({ element: dot('check-pin') })
-      .setLngLat([checkPoint.lon, checkPoint.lat]).addTo(map)
+    if (!checkPoint) return
+    const elm = dot('check-pin')
+    checkMarker = new GlMarker({ element: elm }).setLngLat([checkPoint.lon, checkPoint.lat]).addTo(map)
+    return radiusDrag(elm)
+  })
+
+  $effect(() => {
+    if (!ready) return
+    setData(SOURCES.circle, circle && edgeOrigin
+      ? flightCircle(edgeOrigin.lon, edgeOrigin.lat, circle.radiusM, circle.verdict)
+      : { type: 'FeatureCollection', features: [] })
   })
 
   // selecting / leaving an A3 category: fetch (or drop) the areas for the current view
@@ -336,6 +385,9 @@
 </script>
 
 <div class="map" bind:this={el}></div>
+{#if dragLabel}
+  <div class="circle-label" data-testid="circle-label" style="left: {dragLabel.x}px; top: {dragLabel.y}px">{dragLabel.text}</div>
+{/if}
 
 <style>
   .map { position: absolute; inset: 0; }
@@ -346,5 +398,15 @@
   :global(.check-pin) {
     width: 18px; height: 18px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
     background: #f97316; border: 2px solid #fff; box-shadow: 0 1px 4px #000;
+  }
+  /* finger-sized press target for drawing the circle; the dot looks the same */
+  :global(.me-dot), :global(.check-pin) { touch-action: none; cursor: crosshair; }
+  :global(.me-dot)::before, :global(.check-pin)::before {
+    content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%);
+  }
+  .circle-label {
+    position: fixed; z-index: 8; transform: translate(14px, -130%); pointer-events: none;
+    padding: 3px 8px; border-radius: 8px; font-size: 14px; font-weight: 700;
+    background: var(--glass-strong); color: var(--fg); border: 1px solid var(--line-strong);
   }
 </style>

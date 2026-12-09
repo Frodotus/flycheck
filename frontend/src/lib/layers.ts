@@ -12,8 +12,8 @@
 import { OBSTACLE_KINDS } from './obstacleIcons'
 import { AERODROME_KINDS, type AerodromeKind } from './aerodromeIcons'
 import type { LayerSpecification } from 'maplibre-gl'
-import type { Edge, FeatureCollection, LayerName } from './types'
-import { formatDistance } from './format'
+import type { Edge, FeatureCollection, LayerName, Verdict } from './types'
+import { formatDistance, verdictColor } from './format'
 import { t, type Lang } from './i18n'
 import { DASHED_AREA, FAINT, TEMP_ACTIVE, TEMP_BECOMING, TEMP_SOLID, TEMP_DASHED, TEMP_FILLED } from './layerFilter'
 
@@ -50,7 +50,7 @@ export const SOURCES = {
   airspace: 'airspace', uas: 'uas', announcements: 'announcements',
   density: 'density', traffic: 'traffic',
   temporary: 'temporary', aerial: 'aerial', aerodromes: 'aerodromes',
-  obstacles: 'obstacles', powerlines: 'powerlines', landuse: 'landuse', edges: 'edges',
+  obstacles: 'obstacles', powerlines: 'powerlines', landuse: 'landuse', edges: 'edges', circle: 'flight-circle',
 } as const
 
 const EMPTY_FC = { type: 'FeatureCollection' as const, features: [] }
@@ -386,8 +386,28 @@ export function edgeCollection(
 export const allLayers = (): LayerSpecification[] => [
   ...densityLayers(), ...landuseLayers(), ...uasLayers(), ...airspaceLayers(), ...temporaryLayers(), ...aerialLayers(),
   ...powerlineLayers(), ...obstacleLayers(), ...aerodromeLayers(),
-  ...announcementLayers(), ...edgeLayers(), ...trafficLayers(),
+  ...announcementLayers(), ...circleLayers(), ...edgeLayers(), ...trafficLayers(),
 ]
+
+export const CIRCLE_UNKNOWN_COLOUR = '#9ca3af'
+
+/** The pilot's toimintailmoitus circle, coloured by the worst verdict it touches (null: not known yet). */
+export function flightCircle(lon: number, lat: number, radiusM: number, verdict: Verdict | null): FeatureCollection {
+  return {
+    type: 'FeatureCollection',
+    features: [{
+      type: 'Feature', geometry: circlePolygon(lon, lat, radiusM),
+      properties: { colour: verdict ? verdictColor(verdict) : CIRCLE_UNKNOWN_COLOUR },
+    }],
+  } as FeatureCollection
+}
+
+export function circleLayers(): LayerSpecification[] {
+  return [
+    { id: 'flight-circle-fill', type: 'fill', source: SOURCES.circle, paint: { 'fill-color': ['get', 'colour'], 'fill-opacity': 0.12 } },
+    { id: 'flight-circle-line', type: 'line', source: SOURCES.circle, paint: { 'line-color': ['get', 'colour'], 'line-width': 2 } },
+  ]
+}
 
 export function circlePolygon(lon: number, lat: number, radiusM: number, n = 64) {
   const dLat = radiusM / 111320

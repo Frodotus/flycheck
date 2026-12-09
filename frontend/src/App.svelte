@@ -133,6 +133,10 @@
   onBaseMapError={() => prefs.setBasemap('street')}
   onAnnouncementClick={(p) => { sheet = null; zonePopup = null; mapItem = null; announcement = p }}
   onItemClick={(it) => { sheet = null; zonePopup = null; announcement = null; mapItem = it }}
+  circle={app.circleRadius !== null
+    ? { radiusM: app.circleRadius, verdict: app.circleVerdict }
+    : null}
+  onCircleDraw={(r, done) => app.setCircle(r, done)}
 />
 <CategoryPanel
   view={app.view}
@@ -147,6 +151,9 @@
   onOpenCategories={() => (sheet = 'categories')}
   onOpenMenu={() => (sheet = 'menu')}
   onShare={app.target ? share : undefined}
+  circle={app.circleRadius !== null
+    ? { radiusM: app.circleRadius, result: app.circle, verdict: app.circleVerdict, failed: app.circleFailed, onRemove: () => app.clearCircle() }
+    : null}
 />
 <AltitudeBar
   maxAgl={row?.max_agl_m ?? null}

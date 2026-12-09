@@ -6,6 +6,7 @@ import { makeMulti, makeRow } from './test/fixtures'
 vi.mock('maplibre-gl', () => import('./test/maplibre-mock'))
 vi.mock('./lib/local/app', () => ({
   checkMulti: vi.fn(),
+  checkCircle: vi.fn(async (_a: number, _b: number, r: number) => ({ radius_m: r, verdict: 'voit', hits: [], announcements: [], landuse_short: false })),
   getTraffic: vi.fn(),
   getContact: vi.fn(),
   getLayer: vi.fn(async () => ({ type: 'FeatureCollection', features: [] })),
@@ -103,6 +104,22 @@ describe('App', () => {
     expect(disposeAppChecker).not.toHaveBeenCalled()
     r.unmount()
     expect(disposeAppChecker).toHaveBeenCalledTimes(1)
+  })
+
+  it('drawing from the marker shows the circle line; ✕ removes it', async () => {
+    render(App)
+    fix(60, 24); await flush()
+    h.handlers.load?.(); await flush()
+    const dotEl = h.markerEls.filter((e) => e.classList.contains('me-dot')).at(-1)!
+    const ev = (t: string, y: number) => new MouseEvent(t, { clientX: 0, clientY: y, bubbles: true })
+    dotEl.dispatchEvent(ev('pointerdown', 0))
+    window.dispatchEvent(ev('pointermove', 133))
+    window.dispatchEvent(ev('pointerup', 133))
+    await flush()
+    expect(screen.getByTestId('circle-text').textContent).toBe('1,3 km – ei rajoittavia alueita')
+    screen.getByRole('button', { name: 'Poista ympyrä' }).click()
+    await flush()
+    expect(screen.queryByTestId('circle-line')).toBeNull()
   })
 
   it('always renders the category rows', async () => {

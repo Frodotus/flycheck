@@ -3,7 +3,7 @@
 // is visible, current.json every 30 min). State and components call these functions; tests mock
 // this module.
 import { createChecker, type ChangeKind, type Checker } from './checker'
-import type { Contact, FeatureCollection, LayerName, MultiResult, TrafficResponse } from '../types'
+import type { CircleWire, Contact, FeatureCollection, LayerName, MultiResult, TrafficResponse } from '../types'
 
 let instance: Checker | null = null
 
@@ -14,6 +14,9 @@ export function appChecker(): Checker {
 
 export const checkMulti = (lat: number, lon: number, categories: string[], spotter: boolean): Promise<MultiResult> =>
   appChecker().checkMulti(lat, lon, categories, spotter)
+
+export const checkCircle = (lat: number, lon: number, radiusM: number, category: string, spotter: boolean): Promise<CircleWire> =>
+  appChecker().checkCircle(lat, lon, radiusM, category, spotter)
 
 export const getTraffic = (lat: number, lon: number): Promise<TrafficResponse> => appChecker().traffic(lat, lon)
 

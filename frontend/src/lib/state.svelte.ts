@@ -23,7 +23,7 @@
 // Shape notes for Task 5 (offline): `record` is the last good result and
 // `failure` the last error (with `error`), both tagged; an offline
 // display can be derived from them without changes here.
-import { checkMulti, getTraffic, onDataChange } from './local/app'
+import { checkCircle, checkMulti, getTraffic, onDataChange } from './local/app'
 import {
   loadCategories, loadSpotter, normalizeCategories, saveCategories, saveSpotter,
 } from './categories'
@@ -31,7 +31,7 @@ import { verdictColor, verdictLabel } from './format'
 import { currentPosition, watchPosition, type GeoErrorKind, type GeoFix } from './geo'
 import { FI, lang as langStore, t, type Lang } from './i18n'
 import { fromStore } from 'svelte/store'
-import type { Aircraft, CategoryRow, MultiResult, Verdict } from './types'
+import type { Aircraft, CategoryRow, CircleWire, MultiResult, Verdict } from './types'
 
 export type LatLon = { lat: number; lon: number }
 export type Mode = 'gps' | 'point'
@@ -230,6 +230,9 @@ export function deriveView(v: ViewInput): View {
 
 const browserOnline = () => typeof navigator === 'undefined' || navigator.onLine !== false
 
+/** Circle re-checks while dragging: at most one per this many ms. */
+export const CIRCLE_CHECK_MS = 100
+
 export class AppState {
   categories = $state<string[]>(loadCategories())
   spotter = $state<boolean>(loadSpotter())
@@ -261,6 +264,18 @@ export class AppState {
   }))
   status = $derived<Status>(this.view.status)
   selectedRow = $derived<CategoryRow | null>(pickRow(this.view.result?.rows ?? [], this.selected))
+
+  /** Toimintailmoitus circle radius (m) drawn by the pilot; null = no circle. */
+  circleRadius = $state<number | null>(null)
+  circle = $state<CircleWire | null>(null)
+  circleFailed = $state(false)
+  /** The circle's colour: never greener than the point answer (degraded caps at tarkista; no answer or
+   *  offline greys it, as does a failed circle check). */
+  circleVerdict = $derived<Verdict | null>(
+    this.circleFailed || !this.circle || !this.view.result || this.view.offline ? null
+      : this.view.degraded && this.circle.verdict === 'voit' ? 'tarkista' : this.circle.verdict)
+  private circleSeq = 0
+  private circleAt = -Infinity
 
   private lastChecked: LatLon | null = null
   private seq = 0
@@ -305,12 +320,56 @@ export class AppState {
       this.now = Date.now()
       this.failure = { ...tag, at: this.now, seq: mine, error: e }
     }
+    // new centre, categories or spotter (and the selected row may have changed): the circle follows
+    if (this.circleRadius !== null) void this.checkCircleNow()
+  }
+
+  /** Drawing the circle: re-check at most every CIRCLE_CHECK_MS while dragging, always when done. */
+  setCircle(radiusM: number, done: boolean) {
+    this.circleRadius = radiusM
+    const now = Date.now()
+    if (!done && now - this.circleAt < CIRCLE_CHECK_MS) return
+    this.circleAt = now
+    void this.checkCircleNow()
+  }
+
+  clearCircle() {
+    this.circleSeq++ // drop anything in flight
+    this.circleRadius = null
+    this.circle = null
+    this.circleFailed = false
+  }
+
+  private async checkCircleNow(): Promise<void> {
+    const mine = ++this.circleSeq
+    const t = this.target, r = this.circleRadius
+    const category = this.selectedRow?.category ?? this.categories[0] ?? null
+    if (!t || r === null || !category) return
+    try {
+      const res = await checkCircle(t.lat, t.lon, r, category, this.spotter)
+      if (mine !== this.circleSeq) return
+      this.circle = res
+      this.circleFailed = false
+    } catch {
+      if (mine !== this.circleSeq) return
+      this.circle = null
+      this.circleFailed = true
+    }
   }
 
   /** New target, categories or spotter: re-check now (old results stop matching by their tags). */
   private retarget() {
     void this.check()
     void this.refreshTraffic()
+    this.recheckCircle()
+  }
+
+  /** The circle's centre, type or spotter changed: its old answer no longer applies (grey until re-checked). */
+  private recheckCircle() {
+    if (this.circleRadius === null) return
+    this.circle = null
+    this.circleFailed = false
+    void this.checkCircleNow()
   }
 
   setGps(lat: number, lon: number, accuracy: number | null = null, timestamp: number = Date.now()) {
@@ -392,6 +451,7 @@ export class AppState {
 
   select(id: string | null) {
     this.selected = id
+    this.recheckCircle()
   }
 
   async refreshTraffic(): Promise<void> {

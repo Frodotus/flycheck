@@ -43,6 +43,9 @@ export function formatTimeRange(start: string, end: string): string {
 }
 
 /** Row-sized version of a reason: the part before the first " – " explanation. */
+/** "UAS-ilmatilavyöhyke A Jyväskylä" → "UAS A Jyväskylä" (chips, circle line). */
+export const shortAreaName = (name: string): string => name.replace(/^UAS-ilmatilavyöhyke\s+/i, 'UAS ')
+
 export function shortReason(r: string | null | undefined): string {
   if (!r) return ''
   const i = r.indexOf(' – ')

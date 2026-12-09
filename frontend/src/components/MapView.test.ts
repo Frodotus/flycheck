@@ -24,11 +24,12 @@ const h = vi.hoisted(() => ({
   paint: {} as Record<string, unknown>,
   attrOpts: undefined as unknown,
   controls: [] as unknown[],
+  markerEls: [] as HTMLElement[],
 }))
 
 vi.mock('maplibre-gl', () => {
   class Map {
-    constructor(o: { style: unknown }) { h.ctorStyle = o.style; h.styles = []; h.workerSetBeforeMap = h.workerUrl !== undefined; h.handlers = {}; h.sources = {}; h.markers = []; h.constructed++; h.controls = []; h.mapRemove = vi.fn(); h.easeTo = vi.fn() }
+    constructor(o: { style: unknown }) { h.ctorStyle = o.style; h.styles = []; h.workerSetBeforeMap = h.workerUrl !== undefined; h.handlers = {}; h.sources = {}; h.markers = []; h.constructed++; h.controls = []; h.markerEls = []; h.mapRemove = vi.fn(); h.easeTo = vi.fn() }
     on(ev: string, fn: (e?: unknown) => void) { h.handlers[ev] = fn }
     once(ev: string, fn: (e?: unknown) => void) { h.handlers[ev] = fn }
     setStyle(s: unknown) { h.styles.push(s); h.sources = {} }
@@ -51,11 +52,12 @@ vi.mock('maplibre-gl', () => {
     getLayer(id: string) { return h.hasLayer ? { id } : undefined }
     queryRenderedFeatures(g: unknown, o: { layers: string[] }) { h.queried = { g, layers: o.layers }; return h.query }
     easeTo(o: unknown) { h.easeTo(o) }
+    unproject(p: [number, number]) { return { lng: 25, lat: 62 + (p[1] * 10) / 111_195 } } // 1 px = 10 m north
     remove() { h.mapRemove() }
   }
   class Marker {
     rec = { lngLat: undefined as number[] | undefined, removed: false }
-    constructor() { h.markers.push(this.rec) }
+    constructor(o?: { element?: HTMLElement }) { h.markers.push(this.rec); if (o?.element) h.markerEls.push(o.element) }
     setLngLat(l: number[]) { this.rec.lngLat = l; return this }
     addTo() { return this }
     remove() { this.rec.removed = true }
@@ -356,6 +358,58 @@ describe('MapView', () => {
     expect(calls.at(-1)![0].features[0].properties.label).toBe('850 m')
     await r.rerender({ ...props(), edgeOrigin: { lat: 60.2, lon: 25 }, edges: [] })
     expect(h.sources.edges.setData.mock.calls.at(-1)![0].features).toEqual([])
+  })
+
+  // --- toimintailmoitus circle ---
+  it('circle prop draws the flight-circle source around edgeOrigin; null clears it', async () => {
+    const p = { ...props(), edgeOrigin: { lat: 62, lon: 25 }, circle: { radiusM: 1000, verdict: 'tarkista' as const } }
+    const r = render(MapView, p)
+    h.handlers.load(); await tick()
+    const last = () => h.sources['flight-circle'].setData.mock.calls.at(-1)![0]
+    expect(last().features).toHaveLength(1)
+    expect(last().features[0].properties.colour).toBe('#facc15')
+    await r.rerender({ ...p, circle: null })
+    expect(last().features).toEqual([])
+  })
+
+  it('dragging from the check pin calls onCircleDraw with the radius, done on release', async () => {
+    const onCircleDraw = vi.fn()
+    const onTap = vi.fn()
+    render(MapView, { ...props(), onTap, checkPoint: { lat: 62, lon: 25 }, edgeOrigin: { lat: 62, lon: 25 }, onCircleDraw })
+    h.handlers.load(); await tick()
+    const pin = h.markerEls.find((e) => e.classList.contains('check-pin'))!
+    const ev = (t: string, y: number) => new MouseEvent(t, { clientX: 0, clientY: y, bubbles: true })
+    pin.dispatchEvent(ev('pointerdown', 0))
+    window.dispatchEvent(ev('pointermove', 133))
+    expect(onCircleDraw).toHaveBeenLastCalledWith(1300, false)
+    await tick()
+    expect(document.querySelector('[data-testid="circle-label"]')?.textContent).toBe('1,3 km')
+    window.dispatchEvent(ev('pointerup', 133))
+    expect(onCircleDraw).toHaveBeenLastCalledWith(1300, true)
+    await tick()
+    expect(document.querySelector('[data-testid="circle-label"]')).toBeNull()
+    // a press without a drag is the map tap it always was
+    pin.dispatchEvent(ev('pointerdown', 0))
+    window.dispatchEvent(ev('pointerup', 0))
+    expect(onTap).toHaveBeenCalledWith(62, 25)
+  })
+
+  it('a GPS fix arriving mid-drag does not break drawing from the GPS dot', async () => {
+    const onCircleDraw = vi.fn()
+    const p = { ...props(), position: { lat: 62, lon: 25 }, edgeOrigin: { lat: 62, lon: 25 }, onCircleDraw }
+    const r = render(MapView, p)
+    h.handlers.load(); await tick()
+    const dots = () => h.markerEls.filter((e) => e.classList.contains('me-dot'))
+    const dotEl = dots().at(-1)!
+    const ev = (t: string, y: number) => new MouseEvent(t, { clientX: 0, clientY: y, bubbles: true })
+    dotEl.dispatchEvent(ev('pointerdown', 0))
+    window.dispatchEvent(ev('pointermove', 50))
+    await r.rerender({ ...p, position: { lat: 62.00001, lon: 25 }, edgeOrigin: { lat: 62.00001, lon: 25 } })
+    await tick()
+    expect(dots()).toHaveLength(1) // moved, not rebuilt
+    window.dispatchEvent(ev('pointermove', 133))
+    window.dispatchEvent(ev('pointerup', 133))
+    expect(onCircleDraw).toHaveBeenLastCalledWith(expect.any(Number), true)
   })
 
   // --- A3 areas ---

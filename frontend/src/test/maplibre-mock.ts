@@ -5,6 +5,7 @@ export const h = {
   easeTo: [] as unknown[],
   filters: {} as Record<string, unknown>,
   options: null as null | { center?: [number, number]; zoom?: number },
+  markerEls: [] as HTMLElement[],
 }
 
 const bounds = { getWest: () => 24, getSouth: () => 60, getEast: () => 24.2, getNorth: () => 60.1 }
@@ -32,9 +33,11 @@ export class Map {
   getLayer() { return { id: 'announcements-point' } }
   queryRenderedFeatures() { return h.query }
   easeTo(o: unknown) { h.easeTo.push(o) }
+  unproject(p: [number, number]) { return { lng: 24, lat: 60 + (p[1] * 10) / 111_195 } } // 1 px = 10 m north
   remove() {}
 }
 export class Marker {
+  constructor(o?: { element?: HTMLElement }) { if (o?.element) h.markerEls.push(o.element) }
   setLngLat() { return this }
   addTo() { return this }
   remove() {}

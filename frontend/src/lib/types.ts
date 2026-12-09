@@ -160,3 +160,15 @@ export interface FeatureCollection {
     properties: Record<string, unknown> | null
   }>
 }
+
+/** Toimintailmoitus circle check (local checker checkCircle); names are fi labels like edge names. */
+export interface CircleHitWire { name: string; kind: string; distance_m: number; inside: boolean; verdict: Verdict }
+export interface CircleWire {
+  radius_m: number
+  verdict: Verdict
+  /** nearest first */
+  hits: CircleHitWire[]
+  announcements: { id: string; lat: number; lon: number; radius_m: number }[]
+  /** A3: the circle reaches past the loaded residential data (never shown clear). */
+  landuse_short: boolean
+}

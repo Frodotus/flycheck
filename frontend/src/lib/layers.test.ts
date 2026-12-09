@@ -353,3 +353,19 @@ describe('onLightMap: overlays readable on a light base map', () => {
     expect((by('edges-line').paint['line-color'] as unknown[])[0]).toBe('match')
   })
 })
+
+describe('toimintailmoitus circle layer', () => {
+  it('flightCircle colours by verdict and greys an unknown one', async () => {
+    const { flightCircle, SOURCES, allLayers } = await import('./layers')
+    const { verdictColor } = await import('./format')
+    const fc = flightCircle(25, 62, 1000, 'ei')
+    const f = fc.features[0] as unknown as { properties: { colour: string }; geometry: { coordinates: number[][][] } }
+    expect(f.properties.colour).toBe(verdictColor('ei'))
+    const ring = f.geometry.coordinates[0]
+    expect(ring[0]).toEqual(ring[ring.length - 1])
+    expect((flightCircle(25, 62, 1000, null).features[0] as unknown as typeof f).properties.colour).toBe('#9ca3af')
+    expect(SOURCES.circle).toBe('flight-circle')
+    expect(allLayers().filter((l) => (l as { source?: string }).source === 'flight-circle').map((l) => l.id).sort())
+      .toEqual(['flight-circle-fill', 'flight-circle-line'])
+  })
+})

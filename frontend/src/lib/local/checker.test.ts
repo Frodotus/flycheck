@@ -1051,3 +1051,20 @@ describe('zoneOut (wire form of an altitude-bar zone)', () => {
     })
   })
 })
+
+describe('checkCircle (toimintailmoitus circle)', () => {
+  it('checkCircle returns the zones the circle touches, labelled like edges', async () => {
+    const { c } = make(mockNet())
+    await c.ready()
+    const cat = ALL[0]
+    const multi = await c.checkMulti(GREEN.lat, GREEN.lon, [cat], true)
+    const edge = multi.rows[0].edges[0]
+    expect(edge).toBeTruthy()
+    const r = await c.checkCircle(GREEN.lat, GREEN.lon, edge.distance_m + 100, cat, true)
+    expect(r.radius_m).toBe(edge.distance_m + 100)
+    expect(r.hits[0].name).toBe(edge.name)
+    expect(r.hits[0].distance_m).toBe(edge.distance_m)
+    const small = await c.checkCircle(GREEN.lat, GREEN.lon, Math.max(1, edge.distance_m - 100), cat, true)
+    expect(small.hits.map((h) => h.name)).not.toContain(edge.name)
+  })
+})

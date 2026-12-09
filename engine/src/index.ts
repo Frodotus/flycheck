@@ -1,6 +1,7 @@
 // Public entry of @flycheck/engine (the frontend imports from here).
 export * from './buffer'
 export * from './categories'
+export * from './circle'
 export * from './context'
 export * from './flyk'
 export * from './geo'

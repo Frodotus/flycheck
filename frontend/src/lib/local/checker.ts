@@ -7,7 +7,7 @@
 // wait ends (static sets, the point's grid cells, feeds) is unavailable, which the engine reports
 // as stale (never green).
 import {
-  DENSE_RESIDENTS, LANDUSE_LAYER_MARGIN_M, MAX_AGE_S, NOT_REPORTED, REPORTED_LIVE, StaticData, buildContext, checkMulti as engineCheckMulti, edgeLabel,
+  DENSE_RESIDENTS, LANDUSE_LAYER_MARGIN_M, MAX_AGE_S, NOT_REPORTED, REPORTED_LIVE, StaticData, buildContext, checkMulti as engineCheckMulti, checkCircle as engineCheckCircle, profileOf, edgeLabel,
   areaCode, currentVersion, indexFileShas, normaliseName, pointerIndexes, roundHalfEven, sha256Hex, temporaryActivity,
   type Aircraft as EngineAircraft, type Alt, type Announcement as EngineAnnouncement, type Area, type FetchLike,
   type LiveData, type MultiResult as EngineMultiResult, type Reservation, type AreaStatus, type ZoneBand as EngineZoneBand,
@@ -21,7 +21,7 @@ import { openDb, type LocalDb } from './idb'
 import { withSnapshot } from './snapshot'
 import { Terrain } from './terrain'
 import { isApp } from '../geo'
-import type {
+import type { CircleWire,
   Aircraft, Announcement, Contact, FeatureCollection, LayerName, MultiResult, TrafficResponse, ZoneBand,
 } from '../types'
 
@@ -59,6 +59,8 @@ export interface Checker {
   /** Resolves once the first static open and feed refresh have finished (tests, splash). */
   ready(): Promise<void>
   checkMulti(lat: number, lon: number, categories: string[], spotter: boolean): Promise<MultiResult>
+  /** Toimintailmoitus circle: zones and announcements a circle around the point touches, for one category. */
+  checkCircle(lat: number, lon: number, radiusM: number, category: string, spotter: boolean): Promise<CircleWire>
   layer(name: LayerName, bbox: [number, number, number, number]): Promise<FeatureCollection>
   /** Contact of a Flyk announcement, from memory only (shown after an explicit tap). */
   contact(id: string): Contact | null
@@ -411,6 +413,33 @@ export function createChecker(opts: CheckerOptions = {}): Checker {
     return toWire(engineCheckMulti(lat, lon, ids, spotter, buildContext(s, live, lat, lon, now)))
   }
 
+  async function checkCircle(lat: number, lon: number, radiusM: number, category: string, spotter: boolean): Promise<CircleWire> {
+    // as checkMulti (one deadline, the point's cells and terrain), without traffic
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const deadline = new Promise<void>((resolve) => {
+      timer = setTimeout(resolve, waitMs)
+    })
+    const until = <T>(p: Promise<T>, fallback: T): Promise<T> =>
+      Promise.race([p.catch(() => fallback), deadline.then(() => fallback)])
+    await boot
+    const terrainP = until(terrain.elevation(lat, lon), null)
+    await until(first, undefined)
+    const s = store!
+    await until(s.ensureArea(lat, lon), undefined)
+    const terrainM = await terrainP
+    clearTimeout(timer)
+    const now = clock()
+    const live: LiveData = { ...feeds.live(), terrainM, traffic: null, fresh: feeds.fresh(now) }
+    const r = engineCheckCircle(lat, lon, radiusM, profileOf(category, spotter), buildContext(s, live, lat, lon, now))
+    return {
+      radius_m: r.radiusM, verdict: r.verdict, landuse_short: r.landuseShort,
+      hits: r.hits.map((h) => ({
+        name: edgeLabel(h.edge, 'fi'), kind: h.edge.kind, distance_m: h.edge.distanceM, inside: h.edge.inside, verdict: h.verdict,
+      })),
+      announcements: r.announcements.map((a) => ({ id: a.id, lat: a.lat, lon: a.lon, radius_m: a.radiusM })),
+    }
+  }
+
   function status(): CheckerStatus {
     const now = clock()
     if (!store || !feeds) return { stale: [...REPORTED_STATIC, ...REPORTED_LIVE].sort(), version: null }
@@ -550,6 +579,7 @@ export function createChecker(opts: CheckerOptions = {}): Checker {
   return {
     ready: () => first,
     checkMulti,
+    checkCircle,
     layer,
     contact: (id) => (feeds ? feeds.contact(id) : null),
     traffic,
