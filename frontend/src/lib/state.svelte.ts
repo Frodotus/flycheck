@@ -16,7 +16,7 @@
 // is only used for ageing, and a result "from the future" (clock stepped back)
 // counts as expired.
 //
-// Answers come from the local checker (./local/app: the engine on the phone, no server API), so
+// Answers come from the local checker (./local/app: the engine on the device, no server API), so
 // there is no sign-in and no 401: a failure is only ever "Tietoja puuttuu". A local answer says
 // nothing about the network, so `online` follows the browser (navigator.onLine and its events).
 //

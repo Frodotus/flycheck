@@ -1,4 +1,4 @@
-// The local checker: answers "can I fly here?" on the phone with the engine (@flycheck/engine),
+// The local checker: answers "can I fly here?" on the device with the engine (@flycheck/engine),
 // from the published static data (versioned, lazily loaded grid, sha-verified, cached in the
 // local db), the Flyk feeds and Open-Meteo fetched directly, and traffic through an optional
 // relay. checkMulti returns exactly the JSON of the server's /api/check/multi.

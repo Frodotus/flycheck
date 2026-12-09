@@ -1,4 +1,4 @@
-// The app's one local checker: every answer and map layer is computed on the phone by the engine
+// The app's one local checker: every answer and map layer is computed on the device by the engine
 // (no server API). Created on first use with auto refresh (Flyk feeds every 120 s while the page
 // is visible, current.json every 30 min). State and components call these functions; tests mock
 // this module.

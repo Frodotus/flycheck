@@ -35,7 +35,8 @@
             {#if s.licence}
               {$T('about.licence')}: <a href={s.licence.url} target="_blank" rel="noopener noreferrer">{s.licence.name}</a>
             {:else}
-              {$T('about.terms')}
+              {@const [before, after = ''] = $T(`about.terms.${s.id}`).split('{link}')}
+              {before}{#if s.terms?.link}<a href={s.terms.link.url} target="_blank" rel="noopener noreferrer">{s.terms.link.name}</a>{/if}{after}
             {/if}
           </span>
         </li>

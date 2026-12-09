@@ -16,7 +16,38 @@ const LICENSED: [RegExp, string][] = [
 ]
 const NAMED = [/Traficom/, /Fintraffic/, /Puolustusvoimat/, /Flyk/, /Open-Meteo/, /adsb\.lol/]
 
+const TERMS = {
+  fi: [
+    [/^Traficom/, 'Aineistolle ei ole ilmoitettu lisenssiä · © Traficom'],
+    [/^Fintraffic/, 'Vapaasti jalostettavissa, ei jälleenmyyntiä (eAIP GEN 0.1) · © Fintraffic ANS'],
+    [/^Puolustusvoimat/, 'Ei julkaistuja käyttöehtoja; julkaistu ilmakuvaajille'],
+    [/^Flyk/, 'Ei julkaistuja käyttöehtoja; julkinen kartta-aineisto'],
+  ],
+  en: [
+    [/^Traficom/, 'No licence stated for this dataset · © Traficom'],
+    [/^Fintraffic/, 'Free for further refining, no resale (eAIP GEN 0.1) · © Fintraffic ANS'],
+    [/^(Finnish Defence Forces|Puolustusvoimat)/, 'No published terms; published for aerial photographers'],
+    [/^Flyk/, 'No published terms; public map data'],
+  ],
+} as const
+
 describe('AboutSheet', () => {
+  it.each(['fi', 'en'] as const)('sources without an open licence say exactly what is published (%s)', (l) => {
+    lang.set(l)
+    open()
+    const items = sources()
+    for (const [name, text] of TERMS[l]) {
+      const item = items.find((x) => name.test(x.trim()))
+      expect(item, String(name)).toBeDefined()
+      expect(item).toContain(text)
+    }
+    // never the unverified catch-all
+    expect(items.join('\n')).not.toMatch(/käyttöehdoin|terms of use/)
+    const gen = screen.getByRole('link', { name: 'eAIP GEN 0.1' }) as HTMLAnchorElement
+    expect(gen.href).toBe('https://www.ais.fi/en/about-website')
+    lang.set('fi')
+  })
+
   it.each(['fi', 'en'] as const)('lists every source with its licence (%s)', (l) => {
     lang.set(l)
     open()
@@ -30,8 +61,8 @@ describe('AboutSheet', () => {
     for (const name of NAMED) {
       const item = items.find((x) => name.test(x))
       expect(item, String(name)).toBeDefined()
-      // a licence or the provider's terms, never nothing
-      expect(item).toMatch(/CC BY|ODbL|käyttöehdo|terms of use/)
+      // a licence or a statement of what is (not) published, never nothing
+      expect(item).toMatch(/CC BY|ODbL|lisenssiä|licence stated|jalostettavissa|further refining|julkaistuja|published terms/)
     }
     if (l === 'en') expect(items.join('\n')).toContain('Statistics Finland')
   })

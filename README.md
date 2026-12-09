@@ -3,7 +3,7 @@
 Can I fly here? FlyCheck is a free, open source web app (and later phone app) for drone and
 model-aircraft pilots in Finland. It answers *can I fly here, now, with this aircraft* from
 open aviation data: airspace, UAS zones, temporary restrictions, aerodromes, obstacles, land use
-and population density. Everything is computed on the phone from published static data; the only
+and population density. Everything is computed on the device from published static data; the only
 server-side piece is a small relay for air traffic. It is advisory, not a legal authority: always
 check the official sources before flying.
 
@@ -48,10 +48,10 @@ Nothing else under `data_dir` is served; a missing file is a 404, never the app.
 
 ## About, privacy and offline
 
-The layer menu opens *Tietoja ja lisenssit / About and licences*: the privacy text (fi/en) and
+The ☰ menu opens *Tietoja ja tietosuoja / About and privacy*: the privacy text (fi/en) and
 every data source with its licence (OpenAIP CC BY-NC 4.0, OpenStreetMap ODbL 1.0, Statistics
-Finland CC BY 4.0, Open-Meteo CC BY 4.0, adsb.lol ODbL 1.0; Traficom, Fintraffic,
-Puolustusvoimat and Flyk under their terms of use). The exact position goes only to Open-Meteo
+Finland CC BY 4.0, Maanmittauslaitos CC BY 4.0, Open-Meteo CC BY 4.0, adsb.lol ODbL 1.0), or, for
+sources without an open licence, exactly what the provider publishes (see the table below). The exact position goes only to Open-Meteo
 (elevation) and the traffic relay; the data and map-tile hosts see roughly which area is
 viewed.
 
@@ -171,12 +171,16 @@ Owner steps (each is an outward action):
 | Data | Source | Licence / terms |
 | --- | --- | --- |
 | Airspace, aerodromes | OpenAIP | CC BY-NC 4.0 |
-| UAS zones, aerial restrictions, aerodrome and obstacle data | Traficom (UAS geographical zones, eAIP), Fintraffic / ANS Finland, Puolustusvoimat, Flyk (temporary areas) | their terms of use |
+| UAS geographical zones | Traficom | no licence stated for the dataset; © Traficom |
+| P/R/D areas, aerodromes, obstacles (eAIP) | Fintraffic ANS | free for further refining and research, no resale as such ([eAIP GEN 0.1](https://www.ais.fi/en/about-website)); © Fintraffic ANS |
+| Aerial photography restrictions | Puolustusvoimat | no published terms; file published for aerial photographers |
+| Flight announcements, reservations, temporary areas | Flyk | no published terms or API; public map data (permission to be requested) |
 | Land use, power lines, obstacles | OpenStreetMap (Geofabrik extract) | ODbL 1.0 |
 | Population density | Statistics Finland 1 km grid | CC BY 4.0 |
 | Terrain elevation, weather | Open-Meteo | CC BY 4.0 |
 | Air traffic | adsb.lol | ODbL 1.0 |
-| Map tiles | OpenStreetMap contributors | ODbL 1.0; tile usage policy of the OSM Foundation applies |
+| Street map tiles | OpenFreeMap (OpenStreetMap data) | ODbL 1.0 |
+| Topographic map, aerial photo | Maanmittauslaitos | CC BY 4.0 |
 
 The app lists each source with its licence in *Tietoja ja lisenssit / About and licences*.
 

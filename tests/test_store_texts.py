@@ -217,3 +217,18 @@ def test_no_personal_data_or_prices():
         emails = set(re.findall(r"[\w.+-]+@[\w.-]+\.\w+", t))
         assert emails <= {"privacy@flycheck.fi"}, (p.name, emails)  # only the project address
         assert not re.search(r"€|\$\d|USD|EUR\b", t), p.name
+
+
+def test_the_check_runs_on_the_device_not_only_a_phone():
+    """The web app runs on computers too: privacy statements say device ("laitteellasi")."""
+    i18n = (Path(__file__).parent.parent / "frontend" / "src" / "lib" / "i18n.ts").read_text(encoding="utf-8")
+    texts = {"privacy": PRIVACY.read_text(encoding="utf-8"), "i18n": i18n,
+             "listing-fi": (STORE / "listing-fi.md").read_text(encoding="utf-8"),
+             "listing-en": (STORE / "listing-en.md").read_text(encoding="utf-8")}
+    for name, t in texts.items():
+        assert "Tarkistus tehdään puhelimessa" not in t, name
+        assert "check runs on your phone" not in t, name
+    for name in ("privacy", "i18n"):
+        assert "Tarkistus tehdään laitteellasi" in texts[name] and "The check runs on your device" in texts[name], name
+    assert "Tarkistus tehdään laitteellasi" in texts["listing-fi"]
+    assert "The check runs on your device" in texts["listing-en"]

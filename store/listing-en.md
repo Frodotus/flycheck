@@ -21,7 +21,7 @@ What the app does
 
 Privacy
 - No accounts, no analytics, no ads.
-- The check runs on your phone. The exact position of every point you check (your GPS position or a point you tap) goes to Open-Meteo (terrain height). The same point, rounded to 0.01 degrees (about 1 km), goes to the FlyCheck relay api.flycheck.fi (air traffic nearby, adsb.lol).
+- The check runs on your device. The exact position of every point you check (your GPS position or a point you tap) goes to Open-Meteo (terrain height). The same point, rounded to 0.01 degrees (about 1 km), goes to the FlyCheck relay api.flycheck.fi (air traffic nearby, adsb.lol).
 - Your position is never sent to Flyk. FlyCheck itself stores nothing on a server and the relay does not log positions. The third-party services (Open-Meteo, OpenFreeMap, Maanmittauslaitos, Cloudflare) receive the request with your IP address and may keep server logs under their own policies (Open-Meteo: up to 90 days). adsb.lol receives only the rounded point from the relay, never your IP address.
 - The map and data servers see roughly the areas you view and check.
 - Downloaded data and the heights of checked points (up to 30 days) are kept on the device only; uninstalling the app removes them.
@@ -58,7 +58,7 @@ What the app does
 
 Privacy
 - No accounts, no analytics, no ads.
-- The check runs on your phone. The exact position of every point you check (your GPS position or a point you tap) goes to Open-Meteo (terrain height). The same point, rounded to 0.01 degrees (about 1 km), goes to the FlyCheck relay api.flycheck.fi (air traffic nearby, adsb.lol).
+- The check runs on your device. The exact position of every point you check (your GPS position or a point you tap) goes to Open-Meteo (terrain height). The same point, rounded to 0.01 degrees (about 1 km), goes to the FlyCheck relay api.flycheck.fi (air traffic nearby, adsb.lol).
 - Your position is never sent to Flyk. FlyCheck itself stores nothing on a server and the relay does not log positions. The third-party services (Open-Meteo, OpenFreeMap, Maanmittauslaitos, Cloudflare) receive the request with your IP address and may keep server logs under their own policies (Open-Meteo: up to 90 days). adsb.lol receives only the rounded point from the relay, never your IP address.
 - The map and data servers see roughly the areas you view and check.
 - Downloaded data and the heights of checked points (up to 30 days) are kept on the device only; uninstalling the app removes them.
