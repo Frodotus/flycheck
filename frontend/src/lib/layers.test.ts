@@ -3,7 +3,7 @@ import { expression } from '@maplibre/maplibre-gl-style-spec'
 import {
   airspaceLayers, announcementLayers, announcementCollection, announcementFocusFilter, ART16_IMAGE, DRONE_IMAGE, bboxString, circlePolygon,
   densityLayers, trafficLayers, uasLayers, AIRSPACE_COLOURS, UAS_COLOURS, DENSITY_MIN_ZOOM,
-  temporaryLayers, aerialLayers, aerodromeLayers, obstacleLayers, OBSTACLE_KINDS, powerlineLayers, allLayers, onLightMap, LIGHT_MAP_COLOURS,
+  temporaryLayers, aerialLayers, aerodromeLayers, obstacleLayers, OBSTACLE_KINDS, AERODROME_KINDS, AERODROME_KIND_BY_TYPE, powerlineLayers, allLayers, onLightMap, LIGHT_MAP_COLOURS,
   layersToFetch, sourceSpecs, POWERLINES_ATTRIBUTION, SOURCES, LANDUSE_EDGE_COLOUR,
 } from './layers'
 
@@ -127,10 +127,17 @@ describe('new layer specs (design §14)', () => {
     expect(json(l)).toContain('0.08')
     expect(get(l, 'aerial-line').paint).toMatchObject({ 'line-dasharray': expect.any(Array) })
   })
-  it('aerodromes: sky-blue circle, label at zoom 9 icao ?? name', () => {
+  it('aerodromes: openAIP type → icon kind (airport, airfield, heliport, closed)', () => {
+    expect(AERODROME_KIND_BY_TYPE).toEqual({ 0: 'airport', 3: 'airport', 5: 'airport', 9: 'airport', 4: 'heliport', 7: 'heliport', 8: 'closed' })
+  })
+  it('aerodromes: an icon per kind (airfield for any other type), never hidden; label at zoom 9 icao ?? name', () => {
     const l = aerodromeLayers()
-    expect(json(get(l, 'aerodromes-circle').paint)).toContain('#38bdf8')
-    expect(json(get(l, 'aerodromes-circle').paint)).toContain('#ffffff')
+    const icon = get(l, 'aerodromes-icon')
+    expect(icon.type).toBe('symbol')
+    expect(icon.layout).toMatchObject({ 'icon-allow-overlap': true })
+    const lay = json(icon.layout)
+    for (const k of AERODROME_KINDS) expect(lay).toContain(`"aerodrome-${k}"`)
+    expect(lay).toContain('"type"')
     const label = get(l, 'aerodromes-label')
     expect(label.minzoom).toBe(9)
     expect(json(label.layout)).toContain('icao')
@@ -342,7 +349,7 @@ describe('onLightMap: overlays readable on a light base map', () => {
   it('labels: dark text on a white halo; white circle outlines stay white', () => {
     expect(by('aerodromes-label').paint['text-color']).toBe('#111827')
     expect(by('aerodromes-label').paint['text-halo-color']).toBe('#ffffff')
-    expect(by('aerodromes-circle').paint['circle-stroke-color']).toBe('#ffffff')
+    expect(by('announcements-focus').paint['circle-stroke-color']).toBe('#ffffff')
     expect(by('density-fill').paint['fill-color']).toBe('#1f2937')
   })
   it('edge labels and lines map the per-feature colour to its deep shade', () => {

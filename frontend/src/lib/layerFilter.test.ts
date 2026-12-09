@@ -235,7 +235,7 @@ describe('temporary areas (design §14)', () => {
 describe('new layer toggles', () => {
   it('visibility follows settings', () => {
     const off = layerVisibility(S({ aerial: false, aerodromes: false, obstacles: false, powerlines: false }))
-    for (const id of ['aerial-fill', 'aerial-line', 'aerodromes-circle', 'aerodromes-label', 'obstacles-point', 'obstacles-label', 'powerlines-line']) {
+    for (const id of ['aerial-fill', 'aerial-line', 'aerodromes-icon', 'aerodromes-label', 'obstacles-point', 'obstacles-label', 'powerlines-line']) {
       expect(off[id]).toBe(false)
       expect(layerVisibility(S())[id]).toBe(true)
     }

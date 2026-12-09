@@ -15,6 +15,7 @@
   import { layerFilters, layerVisibility } from '../lib/layerFilter'
   import { art16Image, droneImage } from '../lib/droneIcon'
   import { OBSTACLE_KINDS, obstacleImage, obstacleImageId } from '../lib/obstacleIcons'
+  import { AERODROME_KINDS, aerodromeImage } from '../lib/aerodromeIcons'
   import { BLANK_STYLE } from '../lib/basemap'
   import { DEFAULT_LAYER_SETTINGS, type LayerSettings } from '../lib/layerSettings'
 
@@ -58,6 +59,7 @@
   const DRONE_PX = 20 // CSS px on the map
   const ART16_PX = 22
   const OBSTACLE_PX = 18
+  const AERODROME_PX = 18
   const EMPTY = { type: 'FeatureCollection' as const, features: [] }
 
   function planeImage() {
@@ -95,6 +97,10 @@
         const id = obstacleImageId(kind, lit), im = obstacleImage(kind, OBSTACLE_PX * 2, colour)
         if (im && !m.hasImage(id)) m.addImage(id, im, { pixelRatio: 2 })
       }
+    for (const kind of AERODROME_KINDS) {
+      const id = `aerodrome-${kind}`, im = aerodromeImage(kind, AERODROME_PX * 2)
+      if (im && !m.hasImage(id)) m.addImage(id, im, { pixelRatio: 2 })
+    }
     for (const l of allLayers()) m.addLayer(l)
     ready = true
   }

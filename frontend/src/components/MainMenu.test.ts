@@ -41,6 +41,13 @@ describe('MainMenu', () => {
     await fireEvent.click(screen.getByRole('button', { name: 'Asenna sovellus' }))
     expect(screen.getByText(/lisää sivu kotinäytölle/)).toBeTruthy()
   })
+  it('install on Android without an offer: the button shows the browser-menu hint', async () => {
+    const onInstall = vi.fn()
+    render(MainMenu, { ...base(), install: 'android', onInstall })
+    await fireEvent.click(screen.getByRole('button', { name: 'Asenna sovellus' }))
+    expect(onInstall).not.toHaveBeenCalled()
+    expect(screen.getByText(/⋮-valikko.*Asenna sovellus.*Avaa sovelluksessa/)).toBeTruthy()
+  })
   it('holds no map layers', () => {
     render(MainMenu, base())
     expect(screen.queryAllByRole('checkbox')).toHaveLength(0)

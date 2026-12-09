@@ -128,7 +128,7 @@ export function layerVisibility(s: LayerSettings, a3Selected = false): Record<st
     'traffic-plane': s.traffic,
     'aerial-fill': s.aerial,
     'aerial-line': s.aerial,
-    'aerodromes-circle': s.aerodromes,
+    'aerodromes-icon': s.aerodromes,
     'aerodromes-label': s.aerodromes,
     'obstacles-point': s.obstacles,
     'obstacles-label': s.obstacles,

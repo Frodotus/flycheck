@@ -12,12 +12,12 @@
     onTheme: (t: ThemePref) => void
     onClose: () => void
     onAbout: () => void
-    /** 'prompt': the browser offers install; 'ios': show the Add to Home Screen hint */
+    /** 'prompt': the browser offers install; 'ios' / 'android': show how to install from the browser */
     install?: InstallState
     onInstall?: () => void
   } = $props()
 
-  let iosHint = $state(false)
+  let hint = $state(false)
 </script>
 
 <Sheet title={$T('menu.title')} {onClose}>
@@ -41,10 +41,11 @@
     </div>
   </div>
   {#if install !== 'none'}
-    <button type="button" class="wide" onclick={() => (install === 'ios' ? (iosHint = !iosHint) : onInstall?.())}>
+    <button type="button" class="wide" onclick={() => (install === 'prompt' ? onInstall?.() : (hint = !hint))}>
       {$T('menu.install')}
     </button>
-    {#if install === 'ios' && iosHint}<p class="note">{$T('menu.installIos')}</p>{/if}
+    {#if install === 'ios' && hint}<p class="note">{$T('menu.installIos')}</p>{/if}
+    {#if install === 'android' && hint}<p class="note">{$T('menu.installAndroid')}</p>{/if}
   {/if}
   <button type="button" class="wide" onclick={onAbout}>{$T('menu.about')}</button>
 </Sheet>

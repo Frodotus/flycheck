@@ -23,7 +23,7 @@ describe('installer', () => {
   it('offers install once the browser does, opens its dialog, and hides after accepting', async () => {
     const { win, handlers } = fakeWin()
     const i = createInstaller(win)
-    expect(get(i.state)).toBe('none')
+    expect(get(i.state)).toBe('android')
     const e = bip('accepted')
     handlers.beforeinstallprompt(e)
     expect(e.preventDefault).toHaveBeenCalled()
@@ -51,6 +51,10 @@ describe('installer', () => {
     const i = createInstaller(win)
     expect(handlers.beforeinstallprompt).toBeUndefined()
     expect(get(i.state)).toBe('none')
+  })
+  it('Android without an install offer (already installed, offer dismissed earlier, …): the browser-menu hint', () => {
+    expect(get(createInstaller(fakeWin().win).state)).toBe('android')
+    expect(get(createInstaller(fakeWin({ ua: 'Mozilla/5.0 (X11; Linux x86_64) Chrome/140', touch: 0 }).win).state)).toBe('none')
   })
   it('iPhone and iPad (no install event there): the Add to Home Screen hint', () => {
     expect(get(createInstaller(fakeWin({ ua: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)' }).win).state)).toBe('ios')

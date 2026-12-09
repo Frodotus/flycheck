@@ -10,6 +10,7 @@
 // - "Hatch" for UAS prohibiting is approximated by a stronger red fill + outline
 //   (fill-pattern would need a sprite image).
 import { OBSTACLE_KINDS } from './obstacleIcons'
+import { AERODROME_KINDS, type AerodromeKind } from './aerodromeIcons'
 import type { LayerSpecification } from 'maplibre-gl'
 import type { Edge, FeatureCollection, LayerName } from './types'
 import { formatDistance } from './format'
@@ -31,7 +32,6 @@ export const DENSITY_COLOUR = '#ffffff'
 
 export const TEMPORARY_COLOURS = { R: '#f87171', D: '#fb923c', other: '#facc15', notam: '#9ca3af' } as const
 export const AERIAL_COLOUR = '#e879f9'
-export const AERODROME_COLOUR = '#38bdf8'
 export const OBSTACLE_COLOUR = '#fb923c'
 export const OBSTACLE_LIT_COLOUR = '#fdba74'
 export const POWERLINE_COLOUR = '#fde047'
@@ -172,14 +172,21 @@ export function aerialLayers(): LayerSpecification[] {
   ]
 }
 
+export { AERODROME_KINDS }
+
+/** openAIP airport type → icon kind; every other type (civil airfield, glider, ultralight, …) is 'airfield'. */
+export const AERODROME_KIND_BY_TYPE: Record<number, AerodromeKind> = {
+  0: 'airport', 3: 'airport', 5: 'airport', 9: 'airport', 4: 'heliport', 7: 'heliport', 8: 'closed',
+}
+
 export function aerodromeLayers(): LayerSpecification[] {
+  const byType: unknown[] = ['match', ['get', 'type']]
+  for (const [t, k] of Object.entries(AERODROME_KIND_BY_TYPE)) byType.push(Number(t), `aerodrome-${k}`)
+  byType.push('aerodrome-airfield')
   return [
     {
-      id: 'aerodromes-circle', type: 'circle', source: SOURCES.aerodromes,
-      paint: {
-        'circle-color': AERODROME_COLOUR, 'circle-radius': 5,
-        'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1.5,
-      },
+      id: 'aerodromes-icon', type: 'symbol', source: SOURCES.aerodromes,
+      layout: { 'icon-image': byType as never, 'icon-allow-overlap': true, 'icon-ignore-placement': true },
     },
     {
       id: 'aerodromes-label', type: 'symbol', source: SOURCES.aerodromes, minzoom: AERODROME_LABEL_MIN_ZOOM,

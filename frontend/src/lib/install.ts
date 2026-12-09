@@ -1,9 +1,10 @@
 // "Install app" for the web build: catches the browser's own install offer (beforeinstallprompt, Chrome/Edge/
 // Samsung) so a button can open the install dialog whatever the browser menu looks like. iOS has no such
-// event: there the state is 'ios' and the UI shows the Share → Add to Home Screen hint. Not used in the apps.
+// event: there the state is 'ios' and the UI shows the Share → Add to Home Screen hint; Android without an
+// offer is 'android' (the ⋮ menu hint). Not used in the apps.
 import { writable, type Readable } from 'svelte/store'
 
-export type InstallState = 'none' | 'prompt' | 'ios'
+export type InstallState = 'none' | 'prompt' | 'ios' | 'android'
 
 interface InstallPromptEvent extends Event {
   prompt(): Promise<void>
@@ -26,6 +27,9 @@ export function createInstaller(win: Window): Installer {
     || (win.navigator as Navigator & { standalone?: boolean }).standalone === true
   if (!standalone) {
     if (isIos(win.navigator)) state.set('ios')
+    // Chrome on Android withholds the offer when FlyCheck is already installed, after an earlier
+    // dismissal, or before its engagement rules are met: the button then explains the browser menu.
+    else if (/Android/.test(win.navigator.userAgent)) state.set('android')
     win.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault() // keep the offer for the button instead of Chrome's own mini-infobar
       offer = e as InstallPromptEvent
