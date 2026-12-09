@@ -45,9 +45,6 @@
   const flyable = $derived((result?.rows ?? []).filter((r) => r.verdict !== 'ei'))
   const blocked = $derived((result?.rows ?? []).filter((r) => r.verdict === 'ei'))
   const rows = $derived([...flyable, ...blocked])
-  let unfolded = $state(false)
-  /** Blocked chips shown: all when unfolded, else only a selected one (so its explanation has a chip). */
-  const shownBlocked = $derived(unfolded ? blocked : blocked.filter((r) => r.category === selected?.category))
   // Areas in effect at the point: one small chip each (the details sheet explains them).
   const areas = $derived<PlaceArea[]>(result?.place.areas ?? [])
   const placeKey = (e: KeyboardEvent) => {
@@ -180,7 +177,7 @@
 
   <div class="chips">
     {#if result}
-      {#each [...flyable, ...shownBlocked] as r (r.category)}
+      {#each [...flyable, ...blocked] as r (r.category)}
         <button type="button" class="chip" class:ei={r.verdict === 'ei'} class:sel={r.category === selected?.category}
           data-testid="chip" aria-pressed={r.category === selected?.category} aria-label={ariaOf(r)}
           style="color: {ink(disp(r).colour)}; border-color: {disp(r).colour}"
@@ -188,15 +185,14 @@
           <span class="nm">{short(r)}</span> <b>{chipValue(r)}</b>
         </button>
       {/each}
-      {#if unfolded || blocked.length > shownBlocked.length}
-        <button type="button" class="chip fold" aria-expanded={unfolded}
-          aria-label={$T('panel.blockedCount', { n: blocked.length })} onclick={() => (unfolded = !unfolded)}>
-          <b>{unfolded ? '▴' : `✗ ${blocked.length}`}</b>
-        </button>
-      {/if}
     {/if}
-    <button type="button" class="chip types" onclick={onOpenCategories}>
-      {$T('panel.types')}
+    <button type="button" class="chip types" aria-label={$T('panel.types')} title={$T('panel.types')}
+      onclick={onOpenCategories}>
+      <svg data-icon="cog" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none"
+        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
+      </svg>
     </button>
   </div>
   {#if result}
@@ -246,11 +242,10 @@
     display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 10px;
     border: 1.5px solid; border-radius: 999px; background: var(--fill); font-size: 14px;
   }
-  .chip.fold { color: var(--bad-ink); border-color: rgba(248, 113, 113, 0.6); }
   .chip .nm { color: var(--fg); font-weight: 500; }
   .chip b { font-weight: 800; }
   .chip.ei { opacity: 0.75; background: rgba(248, 113, 113, 0.06); }
-  .chip.types { color: var(--fg-soft); border: 1.5px dashed var(--line-bold); font-weight: 600; }
+  .chip.types { color: var(--fg-soft); border: 1.5px dashed var(--line-bold); font-weight: 600; display: inline-flex; align-items: center; justify-content: center; }
   .chip.sel { background: var(--fill-strong); box-shadow: 0 0 0 2px var(--sel) inset; }
   .why { display: block; width: 100%; font-size: 14px; line-height: 1.35; padding: 0 2px 8px; }
 </style>

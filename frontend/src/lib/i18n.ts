@@ -28,7 +28,7 @@ export const FI: Cat = {
   'panel.notAllowed': 'ei sallittu',
   'panel.check': 'tarkista',
   'panel.noObserver': 'ilman tarkkailijaa – max {n} m',
-  'panel.blockedCount': '{n} ei sallittu',
+
   'sheet.close': 'Sulje',
   'update.available': 'Uusi versio saatavilla', 'update.reload': 'Päivitä',
   'details.title': 'Tiedot',
@@ -140,7 +140,7 @@ export const EN: Cat = {
   'panel.notAllowed': 'not allowed',
   'panel.check': 'check',
   'panel.noObserver': 'without an observer – max {n} m',
-  'panel.blockedCount': '{n} not allowed',
+
   'sheet.close': 'Close',
   'update.available': 'New version available', 'update.reload': 'Update',
   'details.title': 'Details',

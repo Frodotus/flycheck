@@ -98,9 +98,8 @@ describe('English screens', () => {
     expect(screen.getByText('Your position')).toBeTruthy()
     expect(screen.getByText('densely populated')).toBeTruthy()
     expect(text).toContain('Restrictive UAS geographical zone X')
-    expect(screen.getByRole('button', { name: '1 not allowed' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Menu' })).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Types' }).textContent?.trim()).toBe('Types')
+    expect(screen.getByRole('button', { name: 'Types' }).getAttribute('title')).toBe('Types')
     expect(screen.getByRole('button', { name: 'FPV / multirotor ≤ 1.5 kg: check, 120 m' })).toBeTruthy()
   })
 

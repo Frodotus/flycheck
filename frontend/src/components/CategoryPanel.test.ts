@@ -95,22 +95,12 @@ describe('CategoryPanel', () => {
     expect(screen.getByTestId('density-chip').getAttribute('data-density')).toBe('sparse')
   })
 
-  it('flyable chips first; blocked ones folded into one "✗ n" chip that expands', async () => {
+  it('every type has a chip: flyable first, the not-allowed ones after (no folding)', () => {
     render(CategoryPanel, props(makeMulti({ rows: [no, voit, warn] })))
-    const txt = () => screen.getAllByTestId('chip').map((c) => c.textContent!.replace(/\s+/g, ' ').trim())
-    expect(txt()).toEqual(['RC ≤1,5 120', 'A2 ! 110'])
-    const fold = screen.getByRole('button', { name: '1 ei sallittu' })
-    expect(fold.textContent!.trim()).toBe('✗ 1')
-    expect(fold.getAttribute('aria-expanded')).toBe('false')
-    await fireEvent.click(fold)
-    expect(txt()).toEqual(['RC ≤1,5 120', 'A2 ! 110', 'FPV 1,5–5 ✗'])
-    expect(fold.getAttribute('aria-expanded')).toBe('true')
-  })
-
-  it('a selected blocked category stays visible even when folded', () => {
-    render(CategoryPanel, props(makeMulti({ rows: [voit, no] }), { selectedId: 'fpv_5' }))
     expect(screen.getAllByTestId('chip').map((c) => c.textContent!.replace(/\s+/g, ' ').trim()))
-      .toEqual(['RC ≤1,5 120', 'FPV 1,5–5 ✗'])
+      .toEqual(['RC ≤1,5 120', 'A2 ! 110', 'FPV 1,5–5 ✗'])
+    expect(screen.queryByRole('button', { name: /ei sallittu$/, expanded: false })).toBeNull()
+    expect(screen.queryByText('✗ 1')).toBeNull()
   })
 
   it('chips carry the full label and answer for screen readers', () => {
@@ -140,7 +130,6 @@ describe('CategoryPanel', () => {
   it('tapping a chip selects it (also blocked ones); tapping the header opens details', async () => {
     const p = props(makeMulti({ rows: [voit, no] }))
     render(CategoryPanel, p)
-    await fireEvent.click(screen.getByRole('button', { name: '1 ei sallittu' }))
     await fireEvent.click(screen.getByRole('button', { name: /FPV 1,5–5 kg/ }))
     expect(p.onSelect).toHaveBeenCalledWith('fpv_5')
     await fireEvent.click(screen.getByRole('button', { name: /Sijaintisi/ }))
@@ -209,11 +198,13 @@ describe('CategoryPanel', () => {
     expect(p.onOpenCategories).not.toHaveBeenCalled()
   })
 
-  it('a "Tyypit" chip after the category chips opens the type picker', async () => {
+  it('a cog chip ("Tyypit" for screen readers) after the category chips opens the type picker', async () => {
     const p = props(makeMulti({ rows: [voit] }))
     const { container } = render(CategoryPanel, p)
     const btn = screen.getByRole('button', { name: 'Tyypit' })
-    expect(btn.textContent?.trim()).toBe('Tyypit')
+    expect(btn.textContent?.trim()).toBe('') // icon only
+    expect(btn.querySelector('svg[data-icon="cog"]')).toBeTruthy()
+    expect(btn.getAttribute('title')).toBe('Tyypit')
     expect(container.querySelector('.chips')!.lastElementChild).toBe(btn)
     await fireEvent.click(btn)
     expect(p.onOpenCategories).toHaveBeenCalled()
