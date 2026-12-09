@@ -105,9 +105,8 @@ describe('App', () => {
     expect(disposeAppChecker).toHaveBeenCalledTimes(1)
   })
 
-  it('always renders the disclaimer and the category rows', async () => {
+  it('always renders the category rows', async () => {
     render(App)
-    expect(screen.getByText('Ei operatiiviseen käyttöön – vastuu on lennättäjällä')).toBeTruthy()
     fix(60, 24); await flush()
     expect(screen.getByRole('button', { name: /FPV \/ monikopteri ≤ 1,5 kg/ })).toBeTruthy()
   })
@@ -211,7 +210,7 @@ describe('App', () => {
     await vi.advanceTimersByTimeAsync(500)
     expect(screen.queryByText('Avaa sovellus seuran linkillä')).toBeNull()
     expect(screen.getByText('Tietoja puuttuu')).toBeTruthy()
-    expect(screen.getByText('Ei operatiiviseen käyttöön – vastuu on lennättäjällä')).toBeTruthy()
+    expect(document.querySelector('.map')).toBeTruthy()
   })
 
   it('regression: tap → locate without GPS → point answer → GPS fix: point verdict never shown', async () => {

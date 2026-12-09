@@ -16,6 +16,7 @@ export class Map {
   off() {}
   setMissingStyleImageResolver() { return this }
   addControl() {}
+  removeControl() {}
   addSource() {}
   getSource() { return { setData() {} } }
   addLayer() {}

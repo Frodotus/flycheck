@@ -5,13 +5,12 @@
   import type { Map as MlMap, Marker, StyleSpecification } from 'maplibre-gl'
   import 'maplibre-gl/dist/maplibre-gl.css'
   import { onMount } from 'svelte'
-  import { lang } from '../lib/i18n'
+  import { lang, T } from '../lib/i18n'
   import { getLayer, onDataChange } from '../lib/local/app'
   import type { Aircraft, Edge, LayerName } from '../lib/types'
   import {
     ANNOUNCEMENT_COLOUR, ART16_IMAGE, NO_PHOTO_IMAGE, OBSTACLE_COLOUR, OBSTACLE_LIT_COLOUR, DRONE_IMAGE, MAP_STYLE, announcementFocusFilter, PLANE_IMAGE, SOURCES, allLayers, onLightMap,
     announcementCollection, edgeCollection, flattenFloor, flattenTemporary, layersToFetch, sourceSpecs,
-    collapseAttribution,
   } from '../lib/layers'
   import { layerFilters, layerVisibility } from '../lib/layerFilter'
   import { art16Image, droneImage } from '../lib/droneIcon'
@@ -192,8 +191,7 @@
     map = m
     appliedStyle = styleKey(mapStyle)
     centred = !!position || !!initialView
-    m.addControl(new AttributionControl({ compact: true }))
-    m.on('load', () => { setupLayers(m); scheduleReload(); collapseAttribution(m.getContainer()) })
+    m.on('load', () => { setupLayers(m); scheduleReload() })
     m.on('error', (ev) => {
       const e = ev as unknown as { sourceId?: string; error?: { status?: number } }
       if (e.sourceId === 'mml' && (e.error?.status === 401 || e.error?.status === 403)) {
@@ -206,8 +204,6 @@
       m.setStyle(BLANK_STYLE, { diff: false })
       m.once('style.load', () => { setupLayers(m); scheduleReload() })
     })
-    let attribClosed = false // only the first time: later the user may open it with ⓘ
-    m.on('idle', () => { if (!attribClosed) { attribClosed = true; collapseAttribution(m.getContainer()) } })
     m.on('moveend', () => scheduleReload())
     m.setMissingStyleImageResolver((id) => fillMissingImage(m, id))
     m.on('click', (e: { lngLat: { lat: number; lng: number }; point: { x: number; y: number } }) => {
@@ -234,6 +230,17 @@
       scheduleReload(what === 'feeds' ? [...FEED_LAYERS, ...failed] : null)
     })
     return () => { offData(); clearTimeout(timer); meMarker?.remove(); checkMarker?.remove(); m.remove(); map = undefined }
+  })
+
+  // The disclaimer rides in the map credits, as on flyk.com: one always-visible line, no ⓘ button.
+  // A language change swaps the control for one with the new text.
+  let attribution: AttributionControl | null = null
+  $effect(() => {
+    const text = $T('disclaimer')
+    if (!map) return
+    if (attribution) map.removeControl(attribution)
+    attribution = new AttributionControl({ compact: false, customAttribution: text })
+    map.addControl(attribution)
   })
 
   let appliedStyle = ''

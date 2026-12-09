@@ -448,15 +448,6 @@ export function flattenTemporary(fc: FeatureCollection): FeatureCollection {
   }
 }
 
-/** MapLibre opens its compact attribution on load; on a phone that box covers the disclaimer.
- *  Close it (the ⓘ button still opens it on demand). */
-export function collapseAttribution(root: ParentNode): void {
-  for (const el of root.querySelectorAll('.maplibregl-ctrl-attrib.maplibregl-compact')) {
-    el.classList.remove('maplibregl-compact-show')
-    el.removeAttribute('open')
-  }
-}
-
 /** Deep shades of the overlay pastels, for light base maps (light street map, topo map, aerial photo). */
 export const LIGHT_MAP_COLOURS: Record<string, string> = {
   '#ef4444': '#b91c1c', '#f87171': '#b91c1c', '#fb923c': '#c2410c', '#fdba74': '#ea580c',

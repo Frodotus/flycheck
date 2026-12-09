@@ -270,18 +270,6 @@ describe('edge lines', () => {
   })
 })
 
-describe('collapseAttribution', () => {
-  it('closes an expanded compact attribution (it would cover the disclaimer)', async () => {
-    const { collapseAttribution } = await import('./layers')
-    const root = document.createElement('div')
-    root.innerHTML = '<details class="maplibregl-ctrl-attrib maplibregl-compact maplibregl-compact-show" open></details>'
-    collapseAttribution(root)
-    const el = root.querySelector('.maplibregl-ctrl-attrib')!
-    expect(el.classList.contains('maplibregl-compact-show')).toBe(false)
-    expect(el.hasAttribute('open')).toBe(false)
-  })
-})
-
 describe('landuse (A3 150 m) layer', () => {
   it('fill for areas, dashed line for the 150 m boundary, zoom ≥ 11, pink', async () => {
     const { landuseLayers, LANDUSE_EDGE_COLOUR, SOURCES } = await import('./layers')
