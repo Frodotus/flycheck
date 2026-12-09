@@ -1,11 +1,10 @@
-// `npm run dev` serves the app on :5173 with VITE_DATA_BASE=/data; /data (and /api) are forwarded to
-// the local FastAPI service. Backend address: VITE_DEV_BACKEND (default http://127.0.0.1:8765).
-export const DEFAULT_DEV_BACKEND = 'http://127.0.0.1:8765'
+// `npm run dev` serves the app on :5173 with VITE_DATA_BASE=/data; /data is forwarded to the published
+// static data (https://data.flycheck.fi), or to VITE_DEV_DATA (e.g. a local static server of a build).
+export const DEFAULT_DEV_DATA = 'https://data.flycheck.fi'
 
 export function devProxy(env: Record<string, string | undefined> = process.env) {
-  const target = env.VITE_DEV_BACKEND?.trim() || DEFAULT_DEV_BACKEND
+  const target = env.VITE_DEV_DATA?.trim() || DEFAULT_DEV_DATA
   return {
-    '/data': { target, changeOrigin: false },
-    '/api': { target, changeOrigin: false },
+    '/data': { target, changeOrigin: true, rewrite: (path: string) => path.replace(/^\/data/, '') },
   }
 }

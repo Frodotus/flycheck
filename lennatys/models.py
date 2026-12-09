@@ -1,11 +1,9 @@
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
 from typing import Literal
 
 import shapely
-
-from .reasons import Reason, render
 
 
 class AreaKind(StrEnum):
@@ -50,68 +48,9 @@ class Area:
 
 
 @dataclass(frozen=True)
-class Profile:
-    rule_set: Literal["sil16", "open"]
-    aircraft: str
-    subcategory: Literal["A1", "A2", "A3"] | None = None
-    uas_class: str | None = None
-    vlos_exception: bool = False  # SIL16 FPV flown without an observer: max 50 m
-    mass_kg: float | None = None  # SIL16: aircraft take-off mass, checked against the limit
-
-
-@dataclass(frozen=True)
 class DensityCell:
     grid_id: str
     residents: int  # dense = residents >= 800
-
-
-@dataclass(frozen=True)
-class Announcement:
-    id: str
-    start: datetime
-    end: datetime
-    lat: float
-    lon: float
-    max_alt_m: float
-    radius_m: float
-    type: str
-    description: str
-
-
-@dataclass(frozen=True)
-class Aircraft:
-    hex: str
-    callsign: str
-    lat: float
-    lon: float
-    alt_ft: int | None
-    gs_kt: float | None
-    track: float | None
-    seen_s: float
-
-
-@dataclass(frozen=True)
-class Reservation:
-    """Flyk reservation state of a TSA/TRA (keyed by normalised name)."""
-    active: bool
-    becoming_active: bool
-    always_active: bool
-
-
-@dataclass(frozen=True)
-class Limits:
-    allowed: bool
-    max_agl_m: float | None
-    max_kg: float | None
-    observer_above_m: float | None = None
-    line_m: float | None = None
-    note_reasons: tuple[Reason, ...] = ()
-    not_allowed_reason: Reason | None = None  # specific "ei" reason when allowed is False
-
-    @property
-    def notes(self) -> tuple[str, ...]:
-        """Finnish rendering of note_reasons."""
-        return tuple(render(r, "fi") for r in self.note_reasons)
 
 
 @dataclass(frozen=True)
@@ -127,66 +66,6 @@ class Aerodrome:
     type: int | None
     lat: float
     lon: float
-
-
-@dataclass
-class Context:
-    areas: list[Area]
-    density: DensityCell | None
-    terrain_m: float | None
-    announcements: list[Announcement]
-    traffic: list[Aircraft] | None
-    stale: set[str]
-    now: datetime
-    reservations: "dict[str, Reservation] | None" = None  # None = missing or stale
-    temporary_unreadable: tuple[str, ...] = ()  # codes of active temporary areas we could not read
-    aerial: "tuple[AerialArea, ...]" = ()  # aerial-photo restriction areas (info only)
-    aerodromes: "tuple[Aerodrome, ...]" = ()  # aerodromes / heliports (info only)
-    landuse: "tuple[LanduseHit, ...] | None" = None  # nearest first; None = data not available
-
-
-@dataclass(frozen=True)
-class LanduseHit:
-    """A residential/commercial/industrial/recreational area near a point (OSM)."""
-    kind: str  # residential | commercial | industrial | recreational
-    name: str | None
-    distance_m: float  # outside: to the area; inside: to its edge (the way out)
-    inside: bool
-    point: tuple[float, float]  # nearest edge point, lon/lat
-
-
-@dataclass(frozen=True)
-class NearestLimit:
-    name: str
-    kind: str
-    distance_m: float
-    bearing: str
-
-
-@dataclass(frozen=True)
-class ZoneBand:
-    """A zone's vertical extent above the checked point, metres AGL (ceiling None = no top)."""
-    name: str
-    kind: str
-    floor_m: float
-    ceiling_m: float | None
-
-
-@dataclass(frozen=True)
-class CheckResult:
-    verdict: Literal["voit", "tarkista", "ei"]
-    reasons: list[str]
-    max_agl_m: float | None
-    max_kg: float | None
-    observer_above_m: float | None
-    nearest_limit: NearestLimit | None
-    density: DensityCell | None
-    announcements_near: list[Announcement]
-    traffic_near: list[Aircraft]
-    traffic_available: bool
-    stale: list[str]
-    zones: list[ZoneBand] = field(default_factory=list)
-    reason_codes: list[Reason] = field(default_factory=list)  # parallel to reasons
 
 
 class ParseResult(list):
@@ -219,12 +98,3 @@ class Obstacle:
     lit: bool
 
 
-@dataclass(frozen=True)
-class Edge:
-    name: str
-    kind: str
-    distance_m: float
-    bearing: str
-    inside: bool
-    point: tuple[float, float]  # lon, lat
-    land_kind: str | None = None  # LANDUSE edges: residential | commercial | industrial | recreational

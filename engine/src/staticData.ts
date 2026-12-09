@@ -1,4 +1,4 @@
-// The rule inputs from a static data build (port of lennatys/build/static_store.py StaticStore).
+// The rule inputs from a static data build (ported from the retired Python StaticStore).
 //
 // Every file of every set is checked against the manifest sha256 (a set with a missing or
 // mismatching file is not served and is reported stale). Sets older than their max age are still

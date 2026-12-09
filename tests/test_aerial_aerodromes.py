@@ -9,18 +9,13 @@ import httpx
 import pytest
 from shapely.geometry import Point
 
-from lennatys.config import DEFAULT_INTERVALS, Settings
-from lennatys.models import Aerodrome, Context, DensityCell, Profile
+from lennatys.models import Aerodrome, DensityCell
 from lennatys.sources.aerial import find_kmz_link, parse_aerial
 from lennatys.sources.aerodromes import parse_aerodromes
-from lennatys.store import SOURCES, Store
-from lennatys.verdict import REQUIRED_SOURCES, evaluate
-from tests.test_api import check
 
 FIX = Path(__file__).parent / "fixtures"
 NOW = datetime(2026, 12, 7, 12, 0, tzinfo=UTC)
 LAT, LON = 62.0, 25.0
-RC = Profile("sil16", "rc")
 KMZ = (FIX / "aerial_sample.kmz").read_bytes()
 APT = (FIX / "aerodromes_sample.json").read_bytes()
 
@@ -118,60 +113,9 @@ def test_parse_aerodromes_skips_malformed_and_rejects_non_collection():
 
 # --- verdict ---
 
-def ctx(aerial=(), aerodromes=(), stale=()):
-    return Context([], DensityCell("g", 10), 100.0, [], [], set(stale), NOW,
-                   aerial=tuple(aerial), aerodromes=tuple(aerodromes))
-
-
-def ev(**kw):
-    return evaluate(LAT, LON, RC, ctx(**kw))
-
 
 def apt(name, icao, north_km):
     return Aerodrome(name, icao, 2, LAT + north_km / 111.2, LON)
-
-
-def test_config_and_required():
-    assert DEFAULT_INTERVALS["aerial"] == 604800 and DEFAULT_INTERVALS["aerodromes"] == 86400
-    assert {"aerial", "aerodromes"} <= set(SOURCES)
-    assert not {"aerial", "aerodromes"} & set(REQUIRED_SOURCES)
-
-
-def test_aerial_reason_exact_and_no_verdict_change():
-    a = parse_aerial(kmz(KML.format(pm("Taipalsaaren ampuma-alue", SQ))))
-    r = evaluate(62.05, 25.05, RC, ctx(aerial=a))
-    assert "Ilmakuvausrajoitusalue Taipalsaaren ampuma-alue – älä kuvaa tai tallenna ilman Puolustusvoimien lupaa (myös FPV-tallennus)" in r.reasons
-    assert r.verdict == "voit"
-    r = evaluate(61.0, 25.05, RC, ctx(aerial=a))
-    assert not any("Ilmakuvaus" in x for x in r.reasons)
-
-
-def test_aerodrome_distance_boundary_order_and_exact_reason():
-    aps = [apt("Kaukana", "EFXX", 5.1), apt("Kauempi", "EFYY", 4.9), apt("Lähellä", None, 0.85)]
-    r = ev(aerodromes=aps)
-    ap = [x for x in r.reasons if x.startswith("Lentopaikka")]
-    assert len(ap) == 2 and ap[0].startswith("Lentopaikka Lähellä ")
-    assert re.fullmatch(r"Lentopaikka Lähellä 8[45]\d m", ap[0])  # no icao: name only
-    assert ap[1].startswith("Lentopaikka EFYY Kauempi ") and ap[1].endswith(" km")
-    assert ap[1] == "Lentopaikka EFYY Kauempi 4,9 km"
-    assert r.verdict == "voit"
-
-
-def test_distance_format():
-    from lennatys.verdict import _fmt_dist
-    assert [_fmt_dist(d) for d in (850, 999.4, 1000, 2840, 4949)] == ["850 m", "999 m", "1,0 km", "2,8 km", "4,9 km"]
-
-
-def test_aerodrome_order_nearest_first():
-    r = ev(aerodromes=[apt("B", "EFBB", 3.0), apt("A", "EFAA", 1.2)])
-    ap = [x for x in r.reasons if x.startswith("Lentopaikka")]
-    assert ap == ["Lentopaikka EFAA A 1,2 km", "Lentopaikka EFBB B 3,0 km"]
-
-
-def test_stale_aerial_is_info_only():
-    r = ev(stale={"aerial", "aerodromes"})
-    assert r.verdict == "voit"
-    assert "Tieto puuttuu tai vanhentunut: aerial" in r.reasons
 
 
 # --- store ---
@@ -195,36 +139,6 @@ class Up:
         return httpx.Response(404)
 
 
-def make():
-    up = Up()
-    return Store(Settings(token="t"), httpx.Client(transport=httpx.MockTransport(up)), lambda: NOW), up
-
-
-def test_store_refresh_aerial_two_requests_and_failure_keeps_last_good():
-    s, up = make()
-    assert s.refresh("aerial") is True and len(up.calls) == 2
-    good = s.aerial()
-    assert len(good) == 6
-    up.fail.add("kmz")
-    assert s.refresh("aerial") is False and s.aerial() == good
-    up.fail.clear()
-    up.kmz = kmz(KML.format(""))  # 0 areas
-    assert s.refresh("aerial") is False and s.aerial() == good
-    up.kmz = kmz(KML.format(pm("A", SQ) + pm("B", SQ) + pm("C", SQ)))  # 6 -> 3: exactly 50 %, ok
-    assert s.refresh("aerial") is True
-    up.kmz = kmz(KML.format(pm("A", SQ)))  # 3 -> 1: > 50 % drop
-    assert s.refresh("aerial") is False and len(s.aerial()) == 3
-    up.kmz = b"garbage"
-    assert s.refresh("aerial") is False and len(s.aerial()) == 3
-
-
-def test_store_refresh_aerodromes_keeps_last_good():
-    s, up = make()
-    assert s.refresh("aerodromes") is True and len(s.aerodromes()) == 12
-    up.fail.add("fi_apt")
-    assert s.refresh("aerodromes") is False and len(s.aerodromes()) == 12
-
-
 # --- layers ---
 
 class FakeStore:
@@ -244,9 +158,3 @@ class FakeStore:
     def traffic(self, lat, lon): return None
 
 
-def test_check_passes_aerial_and_aerodromes_to_verdict():
-    a = parse_aerial(kmz(KML.format(pm("Alue", SQ))))
-    r = check(FakeStore(aerial=a, aerodromes=[Aerodrome("A", "EFAA", 2, 62.05, 25.06)]),
-              {"lat": 62.05, "lon": 25.05, "rule_set": "sil16", "aircraft": "rc"})
-    assert any(x.startswith("Ilmakuvausrajoitusalue Alue") for x in r["reasons"])
-    assert any(x.startswith("Lentopaikka EFAA A ") for x in r["reasons"])

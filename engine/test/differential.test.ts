@@ -1,18 +1,18 @@
 /**
- * Differential test: the TS engine answers every golden case like the Python rules.
+ * Regression test: the TS engine answers every golden case as recorded.
  *
- * Goldens: `npm run test:diff` runs `python -m lennatys.build.golden` (lennatys/build/golden.py) on
- * the fixture build into test/fixtures/golden.json (not committed), then this file (excluded from
- * `npm test`, see vitest.diff.config.ts). Each group is (point, static variant, live variant, now,
- * spotter) with the Python /api/check/multi answer (lennatys.multi.check_multi) for all 13
- * categories; one case = one category row. Tolerances: Global Constraints of the Stage 3 plan.
+ * Goldens: test/fixtures/golden.json.gz, frozen answers of the retired Python rule engine
+ * (2026-12-09) on the fixture build, with its rules as of then. Each group is (point, static
+ * variant, live variant, now, spotter) with the answer for all 13 categories; one case = one
+ * category row. Run with `npm run test:diff` (excluded from `npm test`, see vitest.diff.config.ts).
+ * A deliberate rule or wording change shows up here: update the affected cases in the file with it.
  *
- * Env: GOLDEN (default test/fixtures/golden.json) and DATA_BASE (the static build to open; default
- * the golden's `data`). `npm run test:diff:real` generates goldens from the real all-Finland build
- * (golden.py --real) into test/fixtures/golden-real.json and runs this file on it.
+ * Env: GOLDEN (default test/fixtures/golden.json.gz; plain .json also read) and DATA_BASE (the
+ * static build to open; default the golden's `data`, relative to engine/).
  */
 import { describe, expect, it } from 'vitest'
 import { readFile } from 'node:fs/promises'
+import { gunzipSync } from 'node:zlib'
 import { StaticData, type FetchLike } from '../src/staticData'
 import { buildContext, type LiveData } from '../src/context'
 import { fromStored, type StoredArea } from '../src/temporaryState'
@@ -22,7 +22,7 @@ import { distanceToBoundary, projectGeometry, toXY, type PlanarGeom } from '../s
 import { CATEGORIES } from '../src/categories'
 import type { AerialArea, Aircraft, Announcement, Context } from '../src/models'
 
-const GOLDEN = process.env.GOLDEN || 'test/fixtures/golden.json'
+const GOLDEN = process.env.GOLDEN || 'test/fixtures/golden.json.gz'
 const MAX_SHOWN = Number(process.env.DIFF_SHOW) || 20 // failing groups printed in full
 
 type Idx = number
@@ -67,9 +67,9 @@ async function loadGolden(): Promise<Golden> {
   try {
     raw = await readFile(GOLDEN)
   } catch {
-    throw new Error(`${GOLDEN} missing: run \`npm run test:diff\` (generates it with the Python rules)`)
+    throw new Error(`${GOLDEN} missing`)
   }
-  return JSON.parse(dec.decode(raw)) as Golden
+  return JSON.parse(dec.decode(GOLDEN.endsWith('.gz') ? gunzipSync(raw) : raw)) as Golden
 }
 
 function liveOf(j: GLive | null): LiveData | null {

@@ -1,7 +1,7 @@
 /**
  * The content-addressed layout (schema 2, FlyCheck Stage 6): current.json -> per-set indexes ->
  * blobs by sha256. The same fixture build in both layouts (fixtures/build = schema 1 flat,
- * fixtures/build-v2 = schema 2, from scripts/make_engine_fixture_build.py) answers the same.
+ * fixtures/build-v2 = schema 2, made by the retired Python scripts/make_engine_fixture_build.py, now frozen) answers the same.
  */
 import { describe, expect, it } from 'vitest'
 import { readFile } from 'node:fs/promises'

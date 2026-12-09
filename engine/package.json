@@ -10,9 +10,7 @@
   "scripts": {
     "test": "vitest run",
     "check": "tsc --noEmit",
-    "golden": "cd .. && .venv/bin/python -m lennatys.build.golden --data engine/test/fixtures/build --out engine/test/fixtures/golden.json --seed 1 --count 5000",
-    "test:diff": "npm run golden && vitest run --config vitest.diff.config.ts",
-    "test:diff:real": "cd .. && .venv/bin/python -m lennatys.build.golden --real --data $HOME/flycheck-data/out --out engine/test/fixtures/golden-real.json --seed 1 --count 20000 && cd engine && GOLDEN=test/fixtures/golden-real.json DATA_BASE=$HOME/flycheck-data/out vitest run --config vitest.diff.config.ts"
+    "test:diff": "vitest run --config vitest.diff.config.ts"
   },
   "dependencies": {
     "proj4": "^2.15.0"

@@ -22,7 +22,7 @@ jobs:
           python-version: "3.14"
           cache: pip
           cache-dependency-path: pyproject.toml
-      - name: Install (in .venv, the engine golden script expects it)
+      - name: Install (data pipeline and its tests)
         run: |
           python -m venv .venv
           .venv/bin/pip install -e ".[dev]" pytest-xdist
@@ -37,20 +37,13 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: engine/package-lock.json
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.14"
-      - name: Python for the golden-case generator
-        run: |
-          python -m venv .venv
-          .venv/bin/pip install -e .
       - run: npm ci
         working-directory: engine
       - run: npm run check
         working-directory: engine
       - run: npm test
         working-directory: engine
-      - name: Fixture differential test (Python vs TypeScript engine)
+      - name: Golden regression cases (frozen answers, test/fixtures/golden.json.gz)
         run: npm run test:diff
         working-directory: engine
 

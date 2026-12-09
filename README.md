@@ -13,8 +13,8 @@ Production: app [flycheck.fi](https://flycheck.fi), data `https://data.flycheck.
 ## Local development
 
     cd frontend && npm install
-    npm run dev          # dev server on :5173; /data and /api are proxied to the local FastAPI
-                         # (http://127.0.0.1:8765, override with VITE_DEV_BACKEND), no traffic relay
+    npm run dev          # dev server on :5173; /data is proxied to https://data.flycheck.fi
+                         # (override with VITE_DEV_DATA, e.g. a local static server), no traffic relay
     npm test             # vitest
     npm run check
 
@@ -22,14 +22,15 @@ Production: app [flycheck.fi](https://flycheck.fi), data `https://data.flycheck.
 `https://data.flycheck.fi` and the air traffic relay `https://api.flycheck.fi/traffic`
 (overridable with `VITE_DATA_BASE`, `VITE_TRAFFIC_URL`; `VITE_TRAFFIC_URL=off` disables traffic).
 `npm run build:local` is the build for local hosting (`.env.selfhost`: `VITE_DATA_BASE=/data`, no
-traffic relay); use it for what FastAPI serves. `npm run dev` needs the backend running with
-`data_dir` set (see below) to have data.
+traffic relay): serve `frontend/dist` with any static server that also serves a data build at
+`/data/`.
 
-The backend (`lennatys/api.py`) is for local use only: it serves `frontend/dist` at `/` (SPA
-fallback), the build output root at `/data/` and `/api/health`. It makes no outgoing requests and
-runs no background work.
-
-    .venv/bin/uvicorn lennatys.api:app --port 8765    # LENNATYS_CONFIG=./config.toml
+The rules live only in the TypeScript engine (`engine/`). The Python package `lennatys` is the
+data pipeline (source parsers and `lennatys.build`); the former Python rule engine and its local
+API were retired on 2026-12-09. Their answers are kept as frozen regression cases
+(`engine/test/fixtures/golden.json.gz`, `npm run test:diff` in `engine/`; `reason_cases.json`,
+`rule_cases.json`, `static_cases.json` and `frontend/src/lib/local/fixtures/python_multi.json`).
+A deliberate rule or wording change updates the affected cases with it.
 
 ## Static data (`data.flycheck.fi`, locally `/data/`)
 
@@ -41,10 +42,8 @@ from the published static data (schema 2: `current.json` at the root, `index/<se
     .venv/bin/python -m lennatys.build --out ~/flycheck-data/out --only airspace,uas   # daily sets; the rest carried over
     .venv/bin/python -m lennatys.build.publish --data ~/flycheck-data/out --target r2 # upload to R2 (blobs, indexes, current.json last)
 
-For local hosting set `data_dir = "/home/me/flycheck-data/out"` in `config.toml` (relative to
-that file); `/data/current.json` is sent with `Cache-Control: no-cache`, blobs and indexes are
-immutable. `/api/health` reports the version (sha256 of `current.json`) and age of that data.
-Nothing else under `data_dir` is served; a missing file is a 404, never the app.
+For local hosting serve the build output root at `/data/`, with `current.json` as no-cache and the
+blobs and indexes as immutable.
 
 ## About, privacy and offline
 
@@ -84,7 +83,7 @@ Production has no server of ours:
 
 | Workflow | Trigger | What it does |
 | --- | --- | --- |
-| `ci.yml` | push, PR | pytest, engine tests + type check + Python/TypeScript differential test, frontend tests + check + build, worker tests |
+| `ci.yml` | push, PR | pytest (data pipeline), engine tests + type check + golden regression cases, frontend tests + check + build, worker tests |
 | `data-hourly.yml` | hourly | pull, build `--only uas`, publish |
 | `data-daily.yml` | daily 02:20 UTC | pull, build `--only airspace,aerial,aerodromes,obstacles`, publish |
 | `data-monthly.yml` | monthly | download the Geofabrik Finland extract, full rebuild with `--pbf ... --population`, publish |
@@ -191,7 +190,7 @@ FlyCheck is licensed under the **GNU Affero General Public License v3.0** (see `
 Contributions need a signed Contributor License Agreement (`CLA.md`): it lets the maintainer also
 distribute your contribution under other licences (for example for paid app-store builds). A bot
 ([CLA Assistant](https://github.com/cla-assistant/cla-assistant)) asks you to sign on your first
-pull request. Never commit tokens, personal coordinates or a `config.toml`.
+pull request. Never commit tokens, personal coordinates or a local `config.toml`.
 
 ## Public export (maintainer)
 

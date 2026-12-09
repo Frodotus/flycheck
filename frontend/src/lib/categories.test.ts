@@ -1,5 +1,4 @@
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { CATEGORIES as ENGINE_CATEGORIES, FPV_CATEGORIES as ENGINE_FPV } from '@flycheck/engine'
 import { beforeEach, describe, expect, it } from 'vitest'
 import {
   CATEGORY_IDS, CATEGORY_LABELS, FPV_CATEGORIES, loadCategories, loadSpotter, migrateFromProfile,
@@ -10,14 +9,12 @@ import type { Profile } from './types'
 beforeEach(() => localStorage.clear())
 
 describe('category table', () => {
-  it('mirrors lennatys/categories.py (ids, labels, order, FPV set)', () => {
-    const py = readFileSync(resolve(process.cwd(), '../lennatys/categories.py'), 'utf8')
-    const rows = [...py.matchAll(/^\s+"(\w+)": \("([^"]+)", Profile/gm)].map((m) => [m[1], m[2]])
+  it('mirrors the engine category table (ids, labels, order, FPV set)', () => {
+    const rows = Object.entries(ENGINE_CATEGORIES).map(([id, c]) => [id, c.label])
     expect(rows).toHaveLength(13)
     expect([...CATEGORY_IDS]).toEqual(rows.map((r) => r[0]))
     expect(CATEGORY_IDS.map((id) => CATEGORY_LABELS[id])).toEqual(rows.map((r) => r[1]))
-    const fpv = /FPV_CATEGORIES = frozenset\(\{([^}]*)\}\)/.exec(py)![1].match(/\w+/g)
-    expect([...FPV_CATEGORIES].sort()).toEqual(fpv!.sort())
+    expect([...FPV_CATEGORIES].sort()).toEqual([...ENGINE_FPV].sort())
   })
 })
 

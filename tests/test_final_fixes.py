@@ -5,18 +5,12 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
-import pytest
-from fastapi.testclient import TestClient
 
-from lennatys.api import create_app
-from lennatys.config import Settings
 from lennatys.models import Alt, AreaKind, DensityCell
 from lennatys.sources.ed269 import parse_ed269
 from lennatys.sources.openaip import parse_openaip
 from lennatys.sources.population import parse_wfs_cell
-from lennatys.store import Store
 
-from test_verdict import area, ev
 
 FIX = Path(__file__).parent / "fixtures"
 NOW = datetime(2026, 12, 7, 12, 0, tzinfo=UTC)
@@ -25,48 +19,6 @@ TERRAIN = 150.0
 
 
 # --- C1: UAS zone vertical band ------------------------------------------------
-
-def test_c1_ctr_allowing_zone_sfc_50_clamps_max_to_50():
-    r = ev([area(AreaKind.CTR, "EFJY CTR"),
-            area(AreaKind.UAS_ALLOWING, "Kenttä", ceiling=Alt(50, "AGL"))],
-           density=DENSE_CELL, terrain=TERRAIN)
-    assert r.verdict == "voit"
-    assert r.max_agl_m == 50
-
-
-def test_c1_ctr_allowing_zone_raised_floor_ceiling_clamps_max():
-    r = ev([area(AreaKind.CTR, "EFJY CTR"),
-            area(AreaKind.UAS_ALLOWING, "Kenttä", floor=Alt(60, "AGL"), ceiling=Alt(100, "AGL"))],
-           density=DENSE_CELL, terrain=TERRAIN)
-    assert r.verdict == "voit"
-    assert r.max_agl_m == 100
-    assert r.reasons[0] == "EFJY CTR – noudata UAS-vyöhykkeen ehtoja"
-
-
-def test_c1_restrictive_zone_msl_ceiling_clamps_max():
-    # ceiling 250 m MSL over 150 m terrain → 100 m AGL; no uas_max_agl_m set
-    r = ev([area(AreaKind.UAS_RESTRICTIVE, "Z", ceiling=Alt(250, "MSL"))],
-           density=DENSE_CELL, terrain=TERRAIN)
-    assert r.verdict == "ei"  # needs permission
-    assert r.max_agl_m == pytest.approx(100)
-
-
-def test_c1_allowing_zone_outside_ctr_clamps_max():
-    r = ev([area(AreaKind.UAS_ALLOWING, "Kenttä", ceiling=Alt(80, "AGL"))])
-    assert r.verdict == "voit"
-    assert r.max_agl_m == 80
-
-
-def test_c1_ctr_allowing_zone_msl_ceiling_without_terrain_not_voit():
-    r = ev([area(AreaKind.CTR, "EFJY CTR"),
-            area(AreaKind.UAS_ALLOWING, "Kenttä", ceiling=Alt(250, "MSL"))], terrain=None)
-    assert r.verdict != "voit"
-
-
-def test_density_unknown_reason():
-    r = ev(density=None)
-    assert "Asukastiheys ei tiedossa – käytetään tiheästi asutun alueen rajoja" in r.reasons
-    assert not any("asukastiheyden perusteella" in s for s in r.reasons)
 
 
 # --- ED-269 helpers --------------------------------------------------------------
@@ -148,32 +100,6 @@ class _Seq:
 
     def __call__(self, request):
         return httpx.Response(200, content=self.bodies.pop(0))
-
-
-def _store(bodies):
-    clk = lambda: NOW  # noqa: E731
-    return Store(Settings(token="t"), httpx.Client(transport=httpx.MockTransport(_Seq(bodies))), clk)
-
-
-def test_c2_store_rejects_refresh_with_too_many_skips():
-    s = _store([_ed_many(100, bad=2)])  # 2/102 ≈ 2 % skipped
-    assert s.refresh("uas") is False
-    assert s.areas("traficom") == []
-
-
-def test_c2_store_accepts_refresh_with_few_skips():
-    s = _store([_ed_many(200, bad=1)])  # 1/201 < 1 %
-    assert s.refresh("uas") is True
-    assert len(s.areas("traficom")) == 200
-
-
-def test_c2_store_rejects_count_drop_over_10_percent():
-    s = _store([_ed_many(100), _ed_many(89), _ed_many(91)])
-    assert s.refresh("uas") is True
-    assert s.refresh("uas") is False  # 11 % drop
-    assert len(s.areas("traficom")) == 100
-    assert s.refresh("uas") is True  # 9 % drop vs last good set
-    assert len(s.areas("traficom")) == 91
 
 
 # --- I1: population own cell -----------------------------------------------------
@@ -267,14 +193,6 @@ def test_i3_expired_restrictive_zone_stays_permanent():
     assert parse_ed269(data, now=NOW)[0].activation == "permanent"
 
 
-def test_i3_store_passes_clock_now():
-    data = _allowing([{"permanent": "YES", "startDateTime": "2020-01-01T00:00:00.00Z",
-                       "endDateTime": "2026-12-01T00:00:00.00Z", "schedule": ALLDAY}])
-    s = _store([data])
-    assert s.refresh("uas") is True
-    assert s.areas("traficom")[0].activation == "inactive"
-
-
 # --- I4: multi-volume zones -------------------------------------------------------
 
 def test_i4_two_volume_zone_yields_two_areas():
@@ -293,20 +211,9 @@ def test_i4_two_volume_zone_yields_two_areas():
 
 # --- M1 / M2: API ------------------------------------------------------------------
 
-def _client():
-    c = TestClient(create_app(Settings(), lambda: NOW))
-    return c
-
-
-def test_m1_no_redirect_at_all_so_no_open_redirect():
-    for url in ("http://testserver//evil.example?k=tok", "http://testserver/%5Cevil.example?k=tok"):
-        r = _client().get(url, follow_redirects=False)
-        assert not 300 <= r.status_code < 400 and "location" not in r.headers
-
 
 def test_numpy_declared_dependency():
     text = (Path(__file__).parent.parent / "pyproject.toml").read_text()
     assert '"numpy"' in text
-
 
 

@@ -1,6 +1,6 @@
 /**
- * Port of tests/test_static_store.py (StaticStore + build_context) against a fixture build made by
- * the Python build (scripts/make_engine_fixture_build.py) and Python-dumped answers
+ * Port of the retired Python StaticStore tests (StaticStore + build_context) against a frozen fixture build made by
+ * the Python build (retired scripts/make_engine_fixture_build.py) and Python-dumped answers
  * (fixtures/static_cases.json).
  */
 import { describe, expect, it } from 'vitest'

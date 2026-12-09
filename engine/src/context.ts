@@ -1,6 +1,6 @@
 // The one place that assembles the rule input (Context) from a data source (port of
 // lennatys/context.py build_context and the StaticStore + LiveData source of
-// lennatys/build/static_store.py).
+// the retired Python lennatys/build/static_store.py).
 import type {
   Aerodrome, AerialArea, Aircraft, Announcement, Area, AreaStatus, Context, DensityCell, LanduseHit, Reservation,
 } from './models'
