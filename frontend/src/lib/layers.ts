@@ -32,6 +32,9 @@ export const DENSITY_COLOUR = '#ffffff'
 
 export const TEMPORARY_COLOURS = { R: '#f87171', D: '#fb923c', other: '#facc15', notam: '#9ca3af' } as const
 export const AERIAL_COLOUR = '#e879f9'
+export const NO_PHOTO_IMAGE = 'no-photo'
+/** The no-photography sign shows from this zoom; further out the areas are too small to tell apart. */
+export const AERIAL_ICON_MIN_ZOOM = 9
 export const OBSTACLE_COLOUR = '#fb923c'
 export const OBSTACLE_LIT_COLOUR = '#fdba74'
 export const POWERLINE_COLOUR = '#fde047'
@@ -168,6 +171,11 @@ export function aerialLayers(): LayerSpecification[] {
     {
       id: 'aerial-line', type: 'line', source: SOURCES.aerial,
       paint: { 'line-color': AERIAL_COLOUR, 'line-width': 1.5, 'line-dasharray': [3, 2], 'line-opacity': 0.8 },
+    },
+    {
+      // one sign per area, placed inside it; skipped where it would cover another symbol
+      id: 'aerial-icon', type: 'symbol', source: SOURCES.aerial, minzoom: AERIAL_ICON_MIN_ZOOM,
+      layout: { 'icon-image': NO_PHOTO_IMAGE, 'symbol-placement': 'point', 'icon-allow-overlap': false, 'icon-size': 1 },
     },
   ]
 }

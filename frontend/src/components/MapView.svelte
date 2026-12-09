@@ -8,12 +8,13 @@
   import { getLayer, onDataChange } from '../lib/local/app'
   import type { Aircraft, Edge, LayerName } from '../lib/types'
   import {
-    ANNOUNCEMENT_COLOUR, ART16_IMAGE, OBSTACLE_COLOUR, OBSTACLE_LIT_COLOUR, DRONE_IMAGE, MAP_STYLE, announcementFocusFilter, PLANE_IMAGE, SOURCES, allLayers, onLightMap,
+    ANNOUNCEMENT_COLOUR, ART16_IMAGE, NO_PHOTO_IMAGE, OBSTACLE_COLOUR, OBSTACLE_LIT_COLOUR, DRONE_IMAGE, MAP_STYLE, announcementFocusFilter, PLANE_IMAGE, SOURCES, allLayers, onLightMap,
     announcementCollection, edgeCollection, flattenFloor, flattenTemporary, layersToFetch, sourceSpecs,
     collapseAttribution,
   } from '../lib/layers'
   import { layerFilters, layerVisibility } from '../lib/layerFilter'
   import { art16Image, droneImage } from '../lib/droneIcon'
+  import { noPhotoImage } from '../lib/noPhotoIcon'
   import { OBSTACLE_KINDS, obstacleImage, obstacleImageId } from '../lib/obstacleIcons'
   import { AERODROME_KINDS, aerodromeImage } from '../lib/aerodromeIcons'
   import { BLANK_STYLE } from '../lib/basemap'
@@ -67,6 +68,7 @@
     ['obstacles-point', 'obstacle'], ['aerodromes-icon', 'aerodrome'],
   ] as const
   const ART16_PX = 22
+  const NO_PHOTO_PX = 18
   const OBSTACLE_PX = 18
   const AERODROME_PX = 18
   const EMPTY = { type: 'FeatureCollection' as const, features: [] }
@@ -101,6 +103,8 @@
     if (drone && !m.hasImage(DRONE_IMAGE)) m.addImage(DRONE_IMAGE, drone, { pixelRatio: 2 })
     const art16 = art16Image(ART16_PX * 2, ANNOUNCEMENT_COLOUR)
     if (art16 && !m.hasImage(ART16_IMAGE)) m.addImage(ART16_IMAGE, art16, { pixelRatio: 2 })
+    const noPhoto = noPhotoImage(NO_PHOTO_PX * 2)
+    if (noPhoto && !m.hasImage(NO_PHOTO_IMAGE)) m.addImage(NO_PHOTO_IMAGE, noPhoto, { pixelRatio: 2 })
     for (const kind of OBSTACLE_KINDS)
       for (const [lit, colour] of [[false, OBSTACLE_COLOUR], [true, OBSTACLE_LIT_COLOUR]] as const) {
         const id = obstacleImageId(kind, lit), im = obstacleImage(kind, OBSTACLE_PX * 2, colour)

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { expression } from '@maplibre/maplibre-gl-style-spec'
 import {
-  airspaceLayers, announcementLayers, announcementCollection, announcementFocusFilter, ART16_IMAGE, DRONE_IMAGE, bboxString, circlePolygon,
+  airspaceLayers, announcementLayers, announcementCollection, announcementFocusFilter, ART16_IMAGE, DRONE_IMAGE, NO_PHOTO_IMAGE, AERIAL_ICON_MIN_ZOOM, bboxString, circlePolygon,
   densityLayers, trafficLayers, uasLayers, AIRSPACE_COLOURS, UAS_COLOURS, DENSITY_MIN_ZOOM,
   temporaryLayers, aerialLayers, aerodromeLayers, obstacleLayers, OBSTACLE_KINDS, AERODROME_KINDS, AERODROME_KIND_BY_TYPE, powerlineLayers, allLayers, onLightMap, LIGHT_MAP_COLOURS,
   layersToFetch, sourceSpecs, POWERLINES_ATTRIBUTION, SOURCES, LANDUSE_EDGE_COLOUR,
@@ -126,6 +126,11 @@ describe('new layer specs (design §14)', () => {
     expect(json(l)).toContain('#e879f9')
     expect(json(l)).toContain('0.08')
     expect(get(l, 'aerial-line').paint).toMatchObject({ 'line-dasharray': expect.any(Array) })
+  })
+  it('aerial: a no-photography icon inside each area, kept clear of other symbols', () => {
+    const icon = get(aerialLayers(), 'aerial-icon')
+    expect(icon).toMatchObject({ type: 'symbol', source: 'aerial', minzoom: AERIAL_ICON_MIN_ZOOM })
+    expect(icon.layout).toMatchObject({ 'icon-image': NO_PHOTO_IMAGE, 'symbol-placement': 'point', 'icon-allow-overlap': false })
   })
   it('aerodromes: openAIP type → icon kind (airport, airfield, heliport, closed)', () => {
     expect(AERODROME_KIND_BY_TYPE).toEqual({ 0: 'airport', 3: 'airport', 5: 'airport', 9: 'airport', 4: 'heliport', 7: 'heliport', 8: 'closed' })
