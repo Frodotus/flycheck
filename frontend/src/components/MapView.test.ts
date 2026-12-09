@@ -421,5 +421,13 @@ describe('MapView', () => {
     await tick()
     expect(h.paint['density-fill:fill-color']).toBe('#1f2937')
     expect(h.paint['announcements-focus-line:line-color']).toBe('#1f2937')
+    // the whole light palette: zones and power lines in deep shades, dark labels
+    expect(JSON.stringify(h.paint['uas-line:line-color'])).toContain('#ea580c')
+    expect(h.paint['powerlines-line:line-color']).toBe('#ca8a04')
+    expect(h.paint['aerodromes-label:text-color']).toBe('#111827')
+    await r.rerender({ ...p, lightMap: false })
+    await tick()
+    expect(JSON.stringify(h.paint['uas-line:line-color'])).toContain('#fdba74')
+    expect(h.paint['aerodromes-label:text-color']).toBe('#ffffff')
   })
 })

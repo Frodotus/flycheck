@@ -3,7 +3,7 @@ import { expression } from '@maplibre/maplibre-gl-style-spec'
 import {
   airspaceLayers, announcementLayers, announcementCollection, announcementFocusFilter, DRONE_IMAGE, bboxString, circlePolygon,
   densityLayers, trafficLayers, uasLayers, AIRSPACE_COLOURS, UAS_COLOURS, DENSITY_MIN_ZOOM,
-  temporaryLayers, aerialLayers, aerodromeLayers, obstacleLayers, powerlineLayers, allLayers,
+  temporaryLayers, aerialLayers, aerodromeLayers, obstacleLayers, powerlineLayers, allLayers, onLightMap, LIGHT_MAP_COLOURS,
   layersToFetch, sourceSpecs, POWERLINES_ATTRIBUTION, SOURCES, LANDUSE_EDGE_COLOUR,
 } from './layers'
 
@@ -290,5 +290,48 @@ describe('landuse (A3 150 m) layer', () => {
   it('carries the OSM attribution', async () => {
     const { sourceSpecs, SOURCES, POWERLINES_ATTRIBUTION } = await import('./layers')
     expect(sourceSpecs()[SOURCES.landuse].attribution).toBe(POWERLINES_ATTRIBUTION)
+  })
+})
+
+describe('onLightMap: overlays readable on a light base map', () => {
+  const light = onLightMap(allLayers())
+  const by = (id: string) => light.find((l) => l.id === id) as unknown as { paint: Record<string, unknown> }
+  const flat = (v: unknown) => JSON.stringify(v)
+  const PASTELS = Object.keys(LIGHT_MAP_COLOURS)
+
+  it('keeps every layer, in order, and leaves the dark-map specs untouched', () => {
+    expect(light.map((l) => l.id)).toEqual(allLayers().map((l) => l.id))
+    expect(flat(allLayers())).toBe(flat(allLayers())) // no mutation of shared specs
+    expect(flat(allLayers())).toContain('#fdba74')
+  })
+  it('no pastel colour survives in any fill, line, circle or text colour', () => {
+    for (const l of light) {
+      const paint = (l as { paint?: Record<string, unknown> }).paint ?? {}
+      for (const [k, v] of Object.entries(paint)) {
+        if (!/-color$/.test(k) || k === 'circle-stroke-color') continue
+        // the per-feature lookup lists pastels as keys; its outputs are checked below
+        if (Array.isArray(v) && v[0] === 'match' && flat(v[1]) === flat(['get', 'colour'])) continue
+        for (const p of PASTELS) expect(flat(v), `${l.id} ${k}`).not.toContain(`"${p}"`)
+      }
+    }
+  })
+  it('UAS zones and power lines get deep shades and thicker, more opaque lines', () => {
+    expect(flat(by('uas-line').paint['line-color'])).toContain('"#ea580c"')
+    expect(by('uas-line').paint['line-width']).toBe(2)
+    expect(by('uas-line').paint['line-opacity']).toBe(0.95)
+    expect(by('powerlines-line').paint['line-color']).toBe('#ca8a04')
+  })
+  it('labels: dark text on a white halo; white circle outlines stay white', () => {
+    expect(by('aerodromes-label').paint['text-color']).toBe('#111827')
+    expect(by('aerodromes-label').paint['text-halo-color']).toBe('#ffffff')
+    expect(by('aerodromes-circle').paint['circle-stroke-color']).toBe('#ffffff')
+    expect(by('density-fill').paint['fill-color']).toBe('#1f2937')
+  })
+  it('edge labels and lines map the per-feature colour to its deep shade', () => {
+    const c = by('edges-label').paint['text-color'] as unknown[]
+    expect(c[0]).toBe('match')
+    expect(flat(c)).toContain('"#fdba74","#ea580c"')
+    expect(by('edges-label').paint['text-halo-color']).toBe('#ffffff')
+    expect((by('edges-line').paint['line-color'] as unknown[])[0]).toBe('match')
   })
 })

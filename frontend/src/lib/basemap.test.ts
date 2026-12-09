@@ -48,3 +48,14 @@ describe('MML zoom range', () => {
     }
   })
 })
+
+describe('topo map under our overlays', () => {
+  it('is muted (less saturated) so zones and lines stand out; the aerial photo stays as shot', () => {
+    for (const t of ['light', 'dark'] as const) {
+      const p = (mapStyle('topo', t, 'K') as unknown as { layers: { paint: Record<string, number> }[] }).layers[0].paint
+      expect(p['raster-saturation']).toBeLessThan(0)
+    }
+    const a = (mapStyle('aerial', 'light', 'K') as unknown as { layers: { paint: Record<string, number> }[] }).layers[0].paint
+    expect(a['raster-saturation'] ?? 0).toBe(0)
+  })
+})

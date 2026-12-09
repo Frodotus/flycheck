@@ -8,7 +8,7 @@
   import { getLayer, onDataChange } from '../lib/local/app'
   import type { Aircraft, Edge, LayerName } from '../lib/types'
   import {
-    ANNOUNCEMENT_COLOUR, DRONE_IMAGE, MAP_STYLE, announcementFocusFilter, PLANE_IMAGE, SOURCES, allLayers,
+    ANNOUNCEMENT_COLOUR, DRONE_IMAGE, MAP_STYLE, announcementFocusFilter, PLANE_IMAGE, SOURCES, allLayers, onLightMap,
     announcementCollection, edgeCollection, flattenFloor, flattenTemporary, layersToFetch, sourceSpecs,
     collapseAttribution,
   } from '../lib/layers'
@@ -247,12 +247,15 @@
     map.setFilter('announcements-focus-line', f.line as never)
   })
 
-  // white overlays vanish on a light base map
+  // pastel overlays and white labels vanish on a light base map: switch the whole palette
   $effect(() => {
     if (!ready || !map) return
-    const c = lightMap ? '#1f2937' : '#ffffff'
-    map.setPaintProperty('density-fill', 'fill-color', c)
-    map.setPaintProperty('announcements-focus-line', 'line-color', c)
+    const m = map
+    for (const l of lightMap ? onLightMap(allLayers()) : allLayers()) {
+      for (const [k, v] of Object.entries((l as { paint?: Record<string, unknown> }).paint ?? {})) {
+        m.setPaintProperty(l.id, k as never, v as never)
+      }
+    }
   })
 
   // filters/visibility follow settings and profile max without re-creating the map

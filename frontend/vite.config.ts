@@ -11,13 +11,19 @@ import { devProxy } from './dev-proxy.ts'
 export default defineConfig(({ mode }) => {
   const app = mode === 'app'
   return {
-  ...(app ? { base: './', build: { outDir: 'dist-app' } } : {}),
+  ...(app ? {
+    base: './', build: { outDir: 'dist-app' },
+    // no service worker in the app: the update check registers nothing there
+    resolve: { alias: { 'virtual:pwa-register': '/src/lib/pwaStub.ts' } },
+  } : {}),
   server: { proxy: devProxy() },
   plugins: [
     svelte(),
     svelteTesting(),
     ...(app ? [] : [VitePWA({
-      registerType: 'autoUpdate',
+      // a new version waits for the user's Päivitä (lib/update.ts registers the worker itself)
+      registerType: 'prompt',
+      injectRegister: false,
       includeAssets: ['favicon.svg'],
       manifest: {
         name: 'FlyCheck',

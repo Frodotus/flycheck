@@ -19,8 +19,11 @@ export function mapStyle(basemap: Basemap, theme: Theme, mmlKey: string): string
   if (basemap === 'street' || !mmlKey) return `${OFM}/styles/${theme === 'dark' ? 'dark' : 'positron'}`
   const { layer, ext, maxzoom } = MML_LAYERS[basemap]
   const tile = `${MML_WMTS}/${layer}/default/WGS84_Pseudo-Mercator/{z}/{y}/{x}.${ext}?api-key=${encodeURIComponent(mmlKey)}`
-  // a bright paper map glares next to the dark panels; the photo stays as shot
-  const paint = basemap === 'topo' && theme === 'dark' ? { 'raster-brightness-max': 0.75 } : {}
+  // the topo map's own reds, oranges and greens compete with our zones: muted, so the overlays stand
+  // out (and dimmed on the dark theme, where a bright paper map glares); the photo stays as shot
+  const paint = basemap !== 'topo' ? {}
+    : theme === 'dark' ? { 'raster-saturation': -0.6, 'raster-brightness-max': 0.75 }
+    : { 'raster-saturation': -0.6, 'raster-brightness-min': 0.15 }
   return {
     version: 8,
     glyphs: `${OFM}/fonts/{fontstack}/{range}.pbf`,

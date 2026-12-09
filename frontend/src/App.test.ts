@@ -1,4 +1,5 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/svelte'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/svelte'
+import { tick } from 'svelte'
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { makeMulti, makeRow } from './test/fixtures'
 
@@ -258,5 +259,24 @@ describe('App: about', () => {
     expect(screen.getByRole('heading', { name: 'Tietoja' })).toBeTruthy()
     expect(screen.getByRole('region', { name: 'Yksityisyys' })).toBeTruthy()
     expect(screen.queryByRole('radiogroup', { name: 'Teema' })).toBeNull() // replaced the main menu
+  })
+})
+
+describe('App: new version', () => {
+  it('shows the banner only when a new version waits; Päivitä applies it, ✕ dismisses', async () => {
+    const { writable } = await import('svelte/store')
+    const needRefresh = writable(false)
+    const updater = { needRefresh, apply: vi.fn(), dismiss: vi.fn(() => needRefresh.set(false)) }
+    render(App, { updater })
+    expect(screen.queryByText('Uusi versio saatavilla')).toBeNull()
+    needRefresh.set(true)
+    await tick()
+    await fireEvent.click(screen.getByRole('button', { name: 'Päivitä' }))
+    expect(updater.apply).toHaveBeenCalled()
+    const banner = screen.getByText('Uusi versio saatavilla').closest('[role=status]') as HTMLElement
+    await fireEvent.click(within(banner).getByRole('button', { name: 'Sulje' }))
+    expect(updater.dismiss).toHaveBeenCalled()
+    await tick()
+    expect(screen.queryByText('Uusi versio saatavilla')).toBeNull()
   })
 })

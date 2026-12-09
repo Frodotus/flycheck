@@ -23,6 +23,19 @@ describe('vite config modes', () => {
   })
 })
 
+describe('updates', () => {
+  it('web build: a new version waits for the user (banner), registered by the app itself', async () => {
+    const { readFileSync } = await import('node:fs')
+    const src = readFileSync('vite.config.ts', 'utf8')
+    expect(src).toMatch(/registerType: 'prompt'/)
+    expect(src).toMatch(/injectRegister: false/)
+  })
+  it('app build: the PWA register module is a no-op stub (no service worker in the app)', async () => {
+    const c = await resolve('app')
+    expect(String(c.resolve.alias['virtual:pwa-register'])).toMatch(/pwaStub\.ts$/)
+  })
+})
+
 describe('app env', () => {
   it('.env.app sets only VITE_APP: data and traffic resolve to the production URLs', async () => {
     const { readFileSync } = await import('node:fs')

@@ -10,6 +10,8 @@
   import LayerMenu from './components/LayerMenu.svelte'
   import MainMenu from './components/MainMenu.svelte'
   import Disclaimer from './components/Disclaimer.svelte'
+  import UpdateBanner from './components/UpdateBanner.svelte'
+  import type { Updater } from './lib/update'
   import { installer } from './lib/install'
   import { MML_KEY, availableBasemaps, prefs } from './lib/prefs'
   import { mapStyle } from './lib/basemap'
@@ -20,6 +22,11 @@
   import { disposeAppChecker } from './lib/local/app'
   import { T } from './lib/i18n'
   import { loadLayerSettings, saveLayerSettings, type LayerSettings } from './lib/layerSettings'
+
+  /** The web build's new-version check (main.ts); absent in tests. */
+  let { updater }: { updater?: Updater } = $props()
+  // svelte-ignore state_referenced_locally (main.ts passes one updater for the app's lifetime)
+  const needRefresh = updater?.needRefresh
 
   const app = new AppState()
   let map = $state<ReturnType<typeof MapView>>()
@@ -133,6 +140,9 @@
 {/if}
 {#if zonePopup?.length}
   <ZonePopup zones={zonePopup} onClose={() => (zonePopup = null)} />
+{/if}
+{#if needRefresh && $needRefresh}
+  <UpdateBanner onUpdate={() => updater?.apply()} onDismiss={() => updater?.dismiss()} />
 {/if}
 <Disclaimer />
 

@@ -412,3 +412,44 @@ export function collapseAttribution(root: ParentNode): void {
     el.removeAttribute('open')
   }
 }
+
+/** Deep shades of the overlay pastels, for light base maps (light street map, topo map, aerial photo). */
+export const LIGHT_MAP_COLOURS: Record<string, string> = {
+  '#ef4444': '#b91c1c', '#f87171': '#b91c1c', '#fb923c': '#c2410c', '#fdba74': '#ea580c',
+  '#3b82f6': '#1d4ed8', '#facc15': '#a16207', '#fde047': '#ca8a04', '#9ca3af': '#4b5563',
+  '#4ade80': '#15803d', '#a78bfa': '#6d28d9', '#e879f9': '#a21caf', '#38bdf8': '#0369a1',
+  '#f9a8d4': '#be185d',
+}
+const PER_FEATURE_COLOUR = JSON.stringify(['get', 'colour'])
+
+function lightValue(key: string, v: unknown): unknown {
+  if (typeof v === 'string') {
+    if (LIGHT_MAP_COLOURS[v]) return LIGHT_MAP_COLOURS[v]
+    if (v === '#ffffff' && key !== 'circle-stroke-color') return key === 'text-color' ? '#111827' : '#1f2937'
+    if (v === '#000000' && key === 'text-halo-color') return '#ffffff'
+    return v
+  }
+  if (Array.isArray(v)) {
+    if (/-color$/.test(key) && JSON.stringify(v) === PER_FEATURE_COLOUR) {
+      return ['match', v, ...Object.entries(LIGHT_MAP_COLOURS).flat(), v]
+    }
+    return v.map((x) => lightValue(key, x))
+  }
+  return v
+}
+
+/** The same layers restyled for a light base map: deep colours, thicker and more opaque lines, dark labels. */
+export function onLightMap<T>(layers: T[]): T[] {
+  return layers.map((l) => {
+    const paint = (l as { paint?: Record<string, unknown> }).paint
+    if (!paint) return l
+    const out: Record<string, unknown> = {}
+    for (const [k, v] of Object.entries(paint)) {
+      let nv = lightValue(k, v)
+      if (k === 'line-width' && typeof nv === 'number') nv = nv + 0.5
+      if (k === 'line-opacity' && typeof nv === 'number') nv = Math.max(nv, 0.95)
+      out[k] = nv
+    }
+    return { ...l, paint: out }
+  })
+}
