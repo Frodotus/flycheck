@@ -24,9 +24,11 @@
   type Bbox = [number, number, number, number]
   type LatLon = { lat: number; lon: number }
   let {
-    position = null, checkPoint = null, aircraft = [], settings = DEFAULT_LAYER_SETTINGS, profileMax = null, edgeOrigin = null, edges = [], showLanduse = false, focusedAnnouncement = null, mapStyle = MAP_STYLE, lightMap = false, onBaseMapError, onTap, onBoundsChange, onAnnouncementClick, onItemClick,
+    position = null, initialView = null, checkPoint = null, aircraft = [], settings = DEFAULT_LAYER_SETTINGS, profileMax = null, edgeOrigin = null, edges = [], showLanduse = false, focusedAnnouncement = null, mapStyle = MAP_STYLE, lightMap = false, onBaseMapError, onTap, onBoundsChange, onAnnouncementClick, onItemClick,
   }: {
     position?: LatLon | null
+    /** Opening view from a shared link (centre, optional zoom); the first GPS fix does not move it. */
+    initialView?: { lat: number; lon: number; zoom: number | null } | null
     checkPoint?: LatLon | null
     aircraft?: Aircraft[]
     settings?: LayerSettings
@@ -62,6 +64,7 @@
 
   const DRONE_PX = 20 // CSS px on the map
   const TAP_PX = 10
+  const LINK_ZOOM = 13
   /** Tappable map symbols, most important first. */
   const CLICKABLE = [
     ['announcements-point', 'announcement'], ['traffic-plane', 'aircraft'],
@@ -181,12 +184,13 @@
     setWorkerUrl(workerUrl)
     const m = new GlMap({
       container: el, style: mapStyle,
-      center: [position?.lon ?? 25.0, position?.lat ?? 60.2], zoom: 12,
+      center: initialView ? [initialView.lon, initialView.lat] : [position?.lon ?? 25.0, position?.lat ?? 60.2],
+      zoom: initialView ? initialView.zoom ?? LINK_ZOOM : 12,
       attributionControl: false,
     })
     map = m
     appliedStyle = styleKey(mapStyle)
-    centred = !!position
+    centred = !!position || !!initialView
     m.addControl(new AttributionControl({ compact: true }))
     m.on('load', () => { setupLayers(m); scheduleReload(); collapseAttribution(m.getContainer()) })
     m.on('error', (ev) => {

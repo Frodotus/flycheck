@@ -273,6 +273,8 @@ export class AppState {
   private cleanup: (() => void) | null = null
   private denied = false
   private stopWatch: () => void = () => {}
+  /** The GPS watch runs (false when started at a linked point until the user asks for GPS). */
+  private watching = false
 
   /** The current GPS fix may be used: not invalidated, not too old, not from the future. */
   fixFresh(now: number): boolean {
@@ -340,6 +342,7 @@ export class AppState {
 
   /** Ask the device for a fresh fix (watchPosition may be quiet while stationary or after resume). */
   private requestFix() {
+    if (!this.watching) return // never ask for the position before the user wants GPS
     currentPosition(this.onPosition) // the watch reports errors
   }
 
@@ -361,10 +364,10 @@ export class AppState {
 
   locate() {
     // after a denial no watch is running: a user-initiated locate asks for permission again
-    if (this.denied && this.cleanup) {
+    if (this.cleanup && (this.denied || !this.watching)) {
       this.denied = false
       this.stopWatch()
-      this.stopWatch = watchPosition(this.onPosition, (k) => this.gpsError(k))
+      this.startWatch()
     }
     this.mode = 'gps'
     this.point = null
@@ -407,10 +410,21 @@ export class AppState {
     }
   }
 
-  start() {
+  private startWatch() {
+    this.stopWatch = watchPosition(this.onPosition, (k) => this.gpsError(k))
+    this.watching = true
+  }
+
+  /** Start checking. With `point` (a shared link) the app opens on that point and asks for no
+   *  position until the user presses locate. */
+  start(opts: { point?: LatLon } = {}) {
     this.stop()
     this.denied = false
-    this.stopWatch = watchPosition(this.onPosition, (k) => this.gpsError(k))
+    if (opts.point) {
+      this.mode = 'point'
+      this.point = { lat: opts.point.lat, lon: opts.point.lon }
+      this.retarget()
+    } else this.startWatch()
     const timers = [
       setInterval(() => {
         // hidden: no check (it would send the point to the relay / Open-Meteo) and no fix request;
@@ -468,5 +482,6 @@ export class AppState {
   stop() {
     this.cleanup?.()
     this.cleanup = null
+    this.watching = false
   }
 }

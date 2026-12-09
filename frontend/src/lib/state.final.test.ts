@@ -226,6 +226,23 @@ describe('AppState: resume, GPS staleness, accuracy, clock, traffic', () => {
     expect((s as any).lastChecked).not.toBeNull()
   })
 
+  it('started at a linked point: checks it without asking for GPS; locate starts GPS', async () => {
+    s.stop()
+    g.geo.watchPosition.mockClear()
+    s = new AppState()
+    s.start({ point: B })
+    await flush()
+    expect(s.mode).toBe('point')
+    expect(s.point).toEqual(B)
+    expect(g.geo.watchPosition).not.toHaveBeenCalled()
+    expect(vi.mocked(checkMulti).mock.calls.at(-1)!.slice(0, 2)).toEqual([B.lat, B.lon])
+    s.locate(); await flush()
+    expect(g.geo.watchPosition).toHaveBeenCalledTimes(1)
+    expect(s.mode).toBe('gps')
+    s.locate(); await flush() // already watching: no second watch
+    expect(g.geo.watchPosition).toHaveBeenCalledTimes(1)
+  })
+
   it('after a denial a user-initiated locate restarts the watch (permission asked again)', async () => {
     g.error(1); await flush()
     expect(g.geo.watchPosition).toHaveBeenCalledTimes(1)

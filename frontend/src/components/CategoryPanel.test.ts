@@ -31,6 +31,16 @@ function props(result: MultiResult | null, over: Record<string, unknown> = {}) {
 }
 
 describe('CategoryPanel', () => {
+  it('share button: shown with onShare, calls it; absent without', async () => {
+    const onShare = vi.fn()
+    const { unmount } = render(CategoryPanel, props(null, { onShare }))
+    await fireEvent.click(screen.getByRole('button', { name: 'Jaa sijainti' }))
+    expect(onShare).toHaveBeenCalledTimes(1)
+    unmount()
+    render(CategoryPanel, props(null))
+    expect(screen.queryByRole('button', { name: 'Jaa sijainti' })).toBeNull()
+  })
+
   it('header: gps → Sijaintisi, point → Valittu piste, plus density', () => {
     const r = makeMulti({ rows: [voit] })
     r.place = { density: { grid_id: 'g', residents: 2000 }, dense: true }

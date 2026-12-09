@@ -37,12 +37,45 @@ const flush = () => vi.advanceTimersByTimeAsync(0)
 describe('App', () => {
   beforeEach(() => {
     vi.useFakeTimers()
+    history.replaceState(null, '', '/') // a link from an earlier test must not open the next app on a point
     localStorage.clear()
     installGeo()
     vi.mocked(checkMulti).mockReset().mockResolvedValue(makeMulti())
     vi.mocked(getTraffic).mockReset().mockResolvedValue({ available: true, aircraft: [] })
   })
   afterEach(() => { cleanup(); vi.useRealTimers() })
+
+  describe('location links', () => {
+    it('a link opens on its point: checked, map centred there, no GPS asked', async () => {
+      history.replaceState(null, '', '/#61.01360,25.46500,13')
+      render(App); await flush()
+      expect(vi.mocked(checkMulti).mock.calls.at(-1)!.slice(0, 2)).toEqual([61.0136, 25.465])
+      expect(navigator.geolocation.watchPosition).not.toHaveBeenCalled()
+      expect(h.options).toMatchObject({ center: [25.465, 61.0136], zoom: 13 })
+      expect(screen.getByText(/^Valittu piste/)).toBeTruthy()
+      expect(location.hash).toBe('#61.01360,25.46500')
+    })
+    it('a tapped point goes into the address bar; back to GPS clears it', async () => {
+      render(App)
+      fix(60, 24); await flush()
+      expect(location.hash).toBe('')
+      h.handlers.click({ lngLat: { lat: 61.5, lng: 25.25 }, point: { x: 0, y: 0 } }); await flush()
+      expect(location.hash).toBe('#61.50000,25.25000')
+      await fireEvent.click(screen.getByRole('button', { name: 'Palaa omaan sijaintiin' })); await flush()
+      expect(location.hash).toBe('')
+    })
+    it('share copies the link where there is no share sheet, and says so', async () => {
+      const writeText = vi.fn(async () => {})
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } })
+      onTestFinished(() => { delete (navigator as unknown as Record<string, unknown>).clipboard })
+      render(App)
+      fix(60, 24); await flush()
+      h.handlers.click({ lngLat: { lat: 61.5, lng: 25.25 }, point: { x: 0, y: 0 } }); await flush()
+      await fireEvent.click(screen.getByRole('button', { name: 'Jaa sijainti' })); await flush()
+      expect(writeText).toHaveBeenCalledWith(`${location.origin}/#61.50000,25.25000`)
+      expect(screen.getByText('Linkki kopioitu')).toBeTruthy()
+    })
+  })
 
   it('tearing the app down disposes the local checker (timers, listeners)', async () => {
     vi.mocked(disposeAppChecker).mockClear()

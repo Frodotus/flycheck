@@ -23,6 +23,7 @@
   import type { ZoneBand } from './lib/types'
   import { disposeAppChecker } from './lib/local/app'
   import { T } from './lib/i18n'
+  import { linkHash, parseLocation, shareLocation } from './lib/shareLink'
   import { loadLayerSettings, saveLayerSettings, type LayerSettings } from './lib/layerSettings'
 
   /** The web build's new-version check (main.ts); absent in tests. */
@@ -31,6 +32,9 @@
   const needRefresh = updater?.needRefresh
 
   const app = new AppState()
+  // A shared link (https://flycheck.fi/#61.01360,25.46500) opens the app on that point.
+  const linked = typeof location === 'undefined' ? null : parseLocation(new URL(location.href))
+  const LINK_PARAMS = ['lat', 'lon', 'lng', 'q', 'zoom', 'z']
   let map = $state<ReturnType<typeof MapView>>()
   let sheet = $state<'details' | 'layers' | 'categories' | 'menu' | 'about' | null>(null)
   let layers = $state<LayerSettings>(loadLayerSettings())
@@ -57,12 +61,37 @@
   })
 
   onMount(() => {
-    app.start()
+    app.start(linked ? { point: linked } : {})
     return () => {
       app.stop()
       disposeAppChecker()
     }
   })
+
+  // The selected point is kept in the address bar (no history entries); GPS mode leaves no position there.
+  $effect(() => {
+    const p = app.mode === 'point' ? app.point : null
+    const u = new URL(location.href)
+    for (const k of LINK_PARAMS) u.searchParams.delete(k)
+    u.hash = p ? linkHash(p.lat, p.lon) : ''
+    const next = u.pathname + u.search + u.hash
+    if (next !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', next)
+  })
+
+  let toast = $state<string | null>(null)
+  let toastTimer: ReturnType<typeof setTimeout> | undefined
+  function say(text: string) {
+    toast = text
+    clearTimeout(toastTimer)
+    toastTimer = setTimeout(() => (toast = null), 2500)
+  }
+  async function share() {
+    const t = app.target
+    if (!t) return
+    const r = await shareLocation(t, location.origin)
+    if (r === 'copied') say($T('share.copied'))
+    else if (r === 'failed') say($T('share.failed'))
+  }
 
   function locate() {
     app.locate()
@@ -77,6 +106,7 @@
 
 <MapView
   bind:this={map}
+  initialView={linked}
   position={app.gps}
   checkPoint={app.mode === 'point' ? app.point : null}
   aircraft={app.aircraft}
@@ -105,6 +135,7 @@
   onOpenDetails={() => (sheet = 'details')}
   onOpenCategories={() => (sheet = 'categories')}
   onOpenMenu={() => (sheet = 'menu')}
+  onShare={app.target ? share : undefined}
 />
 <AltitudeBar
   maxAgl={row?.max_agl_m ?? null}
@@ -148,12 +179,18 @@
 {#if zonePopup?.length}
   <ZonePopup zones={zonePopup} onClose={() => (zonePopup = null)} />
 {/if}
+{#if toast}<div class="toast glass" role="status">{toast}</div>{/if}
 {#if needRefresh && $needRefresh}
   <UpdateBanner onUpdate={() => updater?.apply()} onDismiss={() => updater?.dismiss()} />
 {/if}
 <Disclaimer />
 
 <style>
+  .toast {
+    position: absolute; z-index: 30; left: 50%; transform: translateX(-50%);
+    bottom: calc(120px + env(safe-area-inset-bottom));
+    padding: 10px 16px; border-radius: 12px; font-weight: 600; pointer-events: none;
+  }
   .locate {
     position: absolute; z-index: 5;
     right: calc(10px + env(safe-area-inset-right));
