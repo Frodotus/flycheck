@@ -14,10 +14,13 @@ describe('CategorySheet', () => {
     render(CategorySheet, { selected: ['fpv_1_5'], onChange: vi.fn(), onClose: vi.fn() })
     const boxes = screen.getAllByRole('checkbox')
     expect(boxes).toHaveLength(13)
+    // Open first, then SIL16 (each group in canonical order)
+    const isOpen = (id: string) => /^a\d_/.test(id)
+    const order = [...CATEGORY_IDS.filter(isOpen), ...CATEGORY_IDS.filter((id) => !isOpen(id))]
     expect(boxes.map((b) => b.closest('label')!.textContent!.trim()))
-      .toEqual(CATEGORY_IDS.map((id) => CATEGORY_LABELS[id]))
+      .toEqual(order.map((id) => CATEGORY_LABELS[id]))
     const heads = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)
-    expect(heads).toEqual(['SIL16', 'Avoin'])
+    expect(heads).toEqual(['Avoin', 'SIL16'])
   })
 
   it('ticks the selected ones', () => {

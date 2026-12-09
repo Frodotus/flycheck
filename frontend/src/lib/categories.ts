@@ -33,7 +33,8 @@ export const FPV_CATEGORIES: Set<string> = new Set(['fpv_1_5', 'fpv_5', 'wing_fp
 
 const CATEGORIES_KEY = 'lennatys.categories'
 const SPOTTER_KEY = 'lennatys.spotter'
-const DEFAULT_CATEGORY = 'fpv_1_5'
+/** New users (and unmappable old profiles): A1 and A3; no A2 or SIL16 type until chosen. */
+const DEFAULT_CATEGORIES = ['a1_c0', 'a1_c1', 'a3_c3']
 
 /** [lower-mass category, upper-mass category, lower bound kg] per SIL16 aircraft. */
 const SIL16_MAP: Record<string, [string, string | null, number]> = {
@@ -47,10 +48,10 @@ const SIL16_MAP: Record<string, [string, string | null, number]> = {
 
 /** One-time migration of the old single profile to a category list (spec §9.7). */
 export function migrateFromProfile(p: Profile | null): string[] {
-  if (!p) return [DEFAULT_CATEGORY]
+  if (!p) return [...DEFAULT_CATEGORIES]
   if (p.rule_set === 'sil16') {
     const m = SIL16_MAP[p.aircraft]
-    if (!m) return [DEFAULT_CATEGORY]
+    if (!m) return [...DEFAULT_CATEGORIES]
     const [lower, upper, bound] = m
     return [upper && p.mass_kg != null && p.mass_kg > bound ? upper : lower]
   }
@@ -59,7 +60,7 @@ export function migrateFromProfile(p: Profile | null): string[] {
     if (p.subcategory === 'A3') return ['a3_c3']
     if (p.subcategory === 'A1') return [p.uas_class === 'C1' ? 'a1_c1' : 'a1_c0']
   }
-  return [DEFAULT_CATEGORY]
+  return [...DEFAULT_CATEGORIES]
 }
 
 /** Known ids only, de-duplicated, in canonical order. */

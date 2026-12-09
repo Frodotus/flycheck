@@ -290,6 +290,7 @@ describe('App', () => {
   })
 
   it('spotter toggle refetches with the new flag; categories sheet changes the request', async () => {
+    localStorage.setItem('lennatys.categories', '["fpv_1_5"]') // an FPV pilot (the eye shows for FPV types)
     render(App)
     fix(60, 24); await flush()
     await fireEvent.click(screen.getByRole('button', { name: 'Tarkkailija' })); await flush()

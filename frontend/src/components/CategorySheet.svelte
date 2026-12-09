@@ -10,9 +10,9 @@
   } = $props()
 
   const isOpen = (id: string) => /^a\d_/.test(id)
-  const GROUPS = [
-    { key: 'cats.sil16', ids: CATEGORY_IDS.filter((id) => !isOpen(id)) },
+  const GROUPS = [ // Open first: the common case
     { key: 'cats.open', ids: CATEGORY_IDS.filter(isOpen) },
+    { key: 'cats.sil16', ids: CATEGORY_IDS.filter((id) => !isOpen(id)) },
   ]
 
   function toggle(id: string) {

@@ -340,7 +340,7 @@ describe('AppState', () => {
 
   it('empty or unknown category lists are ignored by setCategories', async () => {
     s.setCategories([]); s.setCategories(['bogus'])
-    expect(s.categories).toEqual(['fpv_1_5'])
+    expect(s.categories).toEqual(['a1_c0', 'a1_c1', 'a3_c3']) // the default stays
   })
 
   it('re-checks every 60 s', async () => {

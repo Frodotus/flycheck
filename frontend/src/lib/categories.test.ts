@@ -23,7 +23,7 @@ describe('migrateFromProfile', () => {
   const open = (subcategory: 'A1' | 'A2' | 'A3', uas_class: string): Profile =>
     ({ rule_set: 'open', aircraft: 'drone', subcategory, uas_class })
   it.each([
-    [null, ['fpv_1_5']],
+    [null, ['a1_c0', 'a1_c1', 'a3_c3']], // new user: the Open types, no SIL16
     [sil('multirotor_fpv'), ['fpv_1_5']],
     [sil('multirotor_fpv', 1.5), ['fpv_1_5']],
     [sil('multirotor_fpv', 2), ['fpv_5']],
@@ -49,7 +49,7 @@ describe('loadCategories', () => {
     expect(JSON.parse(localStorage.getItem('lennatys.categories')!)).toEqual(['rc_10'])
     expect(localStorage.getItem('lennatys.profile')).not.toBeNull()
   })
-  it('absent and no profile → fpv_1_5', () => expect(loadCategories()).toEqual(['fpv_1_5']))
+  it('absent and no profile → the Open types (no SIL16)', () => expect(loadCategories()).toEqual(['a1_c0', 'a1_c1', 'a3_c3']))
   it.each(['not json', '[]', '["bogus","nope"]', '{"a":1}', '"fpv_1_5"', 'null'])(
     'garbage %s → migrated default, never empty', (raw) => {
       localStorage.setItem('lennatys.categories', raw)
