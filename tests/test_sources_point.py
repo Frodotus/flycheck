@@ -112,7 +112,7 @@ def test_adsb_parse():
     ac = parse_adsb(_b("adsb_point.json"))
     assert ac[0].callsign == "FIN5Z" and ac[0].alt_ft == 29875
     assert ac[1].callsign == "FIN8PK" and ac[1].alt_ft == 19625
-    assert ac[1].gs_kt == 271.0 and ac[1].track == 23.0 and ac[1].seen_s == 0.0
+    assert ac[1].gs_kt == 271.0 and ac[1].track == 23.0 and ac[1].seen_s == 5.591  # seen_pos: age of the position
 
 
 def test_adsb_parse_atr_and_edge_cases():
@@ -120,7 +120,7 @@ def test_adsb_parse_atr_and_edge_cases():
         "ac": [
             {"hex": "aa", "flight": "FIN440  ", "alt_baro": 22125, "lat": 60.0, "lon": 25.0, "seen": 1.5},
             {"hex": "bb", "alt_baro": "ground", "r": "OH-X", "lat": 1, "lon": 2},
-            {"hex": "cc", "alt_geom": 500, "lat": 1, "lon": 2},
+            {"hex": "cc", "alt_geom": 500, "lat": 1, "lon": 2, "seen": 0.1, "seen_pos": 4.2},
             {"hex": "dd", "alt_baro": 100},
         ]
     }
@@ -128,7 +128,7 @@ def test_adsb_parse_atr_and_edge_cases():
     assert [a.hex for a in ac] == ["aa", "bb", "cc"]
     assert ac[0].callsign == "FIN440" and ac[0].alt_ft == 22125 and ac[0].seen_s == 1.5
     assert ac[1].callsign == "OH-X" and ac[1].alt_ft == 0 and ac[1].seen_s == 0
-    assert ac[2].callsign == "cc" and ac[2].alt_ft == 500
+    assert ac[2].callsign == "cc" and ac[2].alt_ft == 500 and ac[2].seen_s == 4.2
 
 
 @respx.mock

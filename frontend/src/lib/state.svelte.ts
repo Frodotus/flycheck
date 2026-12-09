@@ -402,8 +402,10 @@ export class AppState {
     try {
       const r = await getTraffic(t.lat, t.lon)
       if (mine !== this.trafficSeq) return
-      this.aircraft = r.available ? (r.aircraft ?? []) : []
-      this.trafficOkAt = Date.now()
+      const now = Date.now()
+      // seen_s is the age on arrival; the stamp lets the plane's popup count up from there
+      this.aircraft = r.available ? (r.aircraft ?? []).map((a) => ({ ...a, seen_at_ms: now - a.seen_s * 1000 })) : []
+      this.trafficOkAt = now
     } catch {
       // traffic errors: keep last aircraft for a while (advisory), then clear
       this.tick()

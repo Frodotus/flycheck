@@ -46,6 +46,8 @@ export interface Aircraft {
   gs_kt: number | null
   track: number | null
   seen_s: number
+  /** When the position was current (device clock): set by the app when the traffic arrives. */
+  seen_at_ms?: number
 }
 
 /** A zone's vertical extent above the checked point, metres AGL (ceiling null = no top). */

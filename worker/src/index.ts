@@ -93,7 +93,7 @@ export function parseAdsb(data: unknown): Aircraft[] {
       alt_ft: alt,
       gs_kt: num(a.gs),
       track: num(a.track),
-      seen_s: num(a.seen) ?? 0,
+      seen_s: num(a.seen_pos) ?? num(a.seen) ?? 0, // age of the position (seen = any message, ~always 0)
     })
   }
   return out
@@ -127,12 +127,18 @@ async function traffic(url: URL, ctx: ExecutionContext): Promise<Response> {
       })
       if (!up.ok) return null
       const aircraft = parseAdsb(await up.json())
-      return json({ available: true, aircraft }, 200, { "Cache-Control": `public, max-age=${TRAFFIC_TTL}` })
+      return json({ available: true, aircraft, fetched_ms: Date.now() }, 200, { "Cache-Control": `public, max-age=${TRAFFIC_TTL}` })
     } catch {
       return null
     }
   })
-  return res ?? json({ available: false, aircraft: [] }, 200, { "Cache-Control": "no-store" })
+  if (!res) return json({ available: false, aircraft: [] }, 200, { "Cache-Control": "no-store" })
+  // Ages are as of the upstream fetch: add the time the answer sat in our cache. Clients must not cache
+  // it again (the ages would freeze there).
+  const { fetched_ms, ...body } = (await res.json()) as { fetched_ms?: number; aircraft: Aircraft[] }
+  const age = typeof fetched_ms === "number" ? Math.max(0, (Date.now() - fetched_ms) / 1000) : 0
+  for (const a of body.aircraft) a.seen_s = Math.round((a.seen_s + age) * 10) / 10
+  return json(body, 200, { "Cache-Control": "no-store" })
 }
 
 async function flyk(name: string, ctx: ExecutionContext): Promise<Response> {

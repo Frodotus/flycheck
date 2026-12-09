@@ -77,8 +77,8 @@ describe("traffic", () => {
     expect(await res.json()).toEqual({
       available: true,
       aircraft: [
-        { hex: "461f65", callsign: "FIN5Z", lat: 61.651333, lon: 24.832667, alt_ft: 29875, gs_kt: 416.0, track: 0.18, seen_s: 0.0 },
-        { hex: "4601f8", callsign: "FIN8PK", lat: 61.447243, lon: 25.760313, alt_ft: 19625, gs_kt: 271.0, track: 23.0, seen_s: 0.0 },
+        { hex: "461f65", callsign: "FIN5Z", lat: 61.651333, lon: 24.832667, alt_ft: 29875, gs_kt: 416.0, track: 0.18, seen_s: 2.9 },
+        { hex: "4601f8", callsign: "FIN8PK", lat: 61.447243, lon: 25.760313, alt_ft: 19625, gs_kt: 271.0, track: 23.0, seen_s: 5.6 },
       ],
     })
   })
@@ -106,6 +106,36 @@ describe("traffic", () => {
     const res = await call("/traffic?lat=60.1699&lon=24.9501")
     expect(fetchMock).toHaveBeenCalledTimes(1)
     expect(((await res.json()) as { available: boolean }).available).toBe(true)
+  })
+
+  it("seen_s is the age of the position (seen_pos), falling back to seen", async () => {
+    const body = JSON.stringify({ ac: [
+      { hex: "a", lat: 60, lon: 24, seen: 0.2, seen_pos: 7.4 },
+      { hex: "b", lat: 60, lon: 24, seen: 3 },
+    ] })
+    fetchMock.mockResolvedValueOnce(new Response(body))
+    const j = (await (await call("/traffic?lat=60&lon=24")).json()) as { aircraft: { seen_s: number }[] }
+    expect(j.aircraft.map((a) => a.seen_s)).toEqual([7.4, 3])
+  })
+
+  it("a cached answer is aged by the time it sat in the cache; clients are told not to cache it", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] })
+    try {
+      vi.setSystemTime(new Date("2026-12-09T12:00:00Z"))
+      const body = JSON.stringify({ ac: [{ hex: "a", lat: 60, lon: 24, seen_pos: 2 }] })
+      fetchMock.mockResolvedValueOnce(new Response(body))
+      const first = await call("/traffic?lat=60&lon=24")
+      expect(first.headers.get("cache-control")).toBe("no-store")
+      const j1 = (await first.json()) as Record<string, unknown> & { aircraft: { seen_s: number }[] }
+      expect(j1.aircraft[0].seen_s).toBe(2)
+      expect(j1).not.toHaveProperty("fetched_ms")
+      vi.setSystemTime(new Date("2026-12-09T12:00:12.300Z"))
+      const j2 = (await (await call("/traffic?lat=60&lon=24")).json()) as { aircraft: { seen_s: number }[] }
+      expect(fetchMock).toHaveBeenCalledTimes(1)
+      expect(j2.aircraft[0].seen_s).toBe(14.3)
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it("caches for 15 s", async () => {

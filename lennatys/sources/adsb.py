@@ -33,6 +33,14 @@ def _num(v):
     return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
 
 
+def _first_num(*vs: object) -> float:
+    for v in vs:
+        n = _num(v)
+        if n is not None:
+            return n
+    return 0.0
+
+
 def parse_adsb(data: bytes) -> list[Aircraft]:
     out: list[Aircraft] = []
     for a in json.loads(data).get("ac") or []:
@@ -58,7 +66,8 @@ def parse_adsb(data: bytes) -> list[Aircraft]:
                 alt_ft=alt,
                 gs_kt=_num(a.get("gs")),
                 track=_num(a.get("track")),
-                seen_s=_num(a.get("seen")) or 0.0,
+                # age of the position (seen = any message, which is ~always 0)
+                seen_s=_first_num(a.get("seen_pos"), a.get("seen")),
             )
         )
     return out

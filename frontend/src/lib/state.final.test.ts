@@ -304,6 +304,13 @@ describe('AppState: resume, GPS staleness, accuracy, clock, traffic', () => {
     expect(s.status.verdict).not.toBe('voit')
   })
 
+  it('each plane is stamped with when its position was current (arrival time − its age)', async () => {
+    const ac = { hex: 'x', callsign: 'X', lat: 60, lon: 24, alt_ft: 1, gs_kt: 1, track: 1, seen_s: 4.5 }
+    vi.mocked(getTraffic).mockResolvedValue({ available: true, aircraft: [ac] })
+    s.tapPoint(61, 25); await flush()
+    expect(s.aircraft[0].seen_at_ms).toBe(Date.now() - 4500)
+  })
+
   it('traffic aircraft are cleared after 120 s without a successful response', async () => {
     const ac = { hex: 'x', callsign: 'X', lat: 60, lon: 24, alt_ft: 1, gs_kt: 1, track: 1, seen_s: 1 }
     vi.mocked(getTraffic).mockResolvedValue({ available: true, aircraft: [ac] })

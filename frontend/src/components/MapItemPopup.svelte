@@ -1,5 +1,6 @@
 <script lang="ts">
   import Sheet from './Sheet.svelte'
+  import { onMount } from 'svelte'
   import { T } from '../lib/i18n'
   import type { MapItem } from '../lib/mapItem'
 
@@ -16,7 +17,20 @@
   const alt = $derived(num(p.alt_ft))
   const gs = $derived(num(p.gs_kt))
   const trk = $derived(num(p.track))
-  const seen = $derived(num(p.seen_s))
+  // The data age counts up while the popup is open (seen_at_ms: when the position was current).
+  let now = $state(Date.now())
+  onMount(() => {
+    const t = setInterval(() => (now = Date.now()), 1000)
+    return () => clearInterval(t)
+  })
+  const seen = $derived.by(() => {
+    const at = num(p.seen_at_ms)
+    return at != null ? Math.max(0, (now - at) / 1000) : num(p.seen_s)
+  })
+  function ago(s: number): string {
+    const n = Math.round(s)
+    return n < 60 ? $T('item.secondsAgo', { n }) : $T('item.minutesAgo', { m: Math.floor(n / 60), n: n % 60 })
+  }
   const hex = $derived(str(p.hex).toLowerCase())
 
   const title = $derived.by(() => {
@@ -34,7 +48,7 @@
       <dt>{$T('item.altitude')}</dt><dd>{alt == null ? dash : `${Math.round(alt * 0.3048)} m (${Math.round(alt)} ft)`}</dd>
       <dt>{$T('item.speed')}</dt><dd>{gs == null ? dash : `${Math.round(gs)} kt (${Math.round(gs * 1.852)} km/h)`}</dd>
       <dt>{$T('item.track')}</dt><dd>{trk == null ? dash : `${String(Math.round(trk) % 360).padStart(3, '0')}°`}</dd>
-      <dt>{$T('item.seen')}</dt><dd>{seen == null ? dash : $T('item.secondsAgo', { n: Math.round(seen) })}</dd>
+      <dt>{$T('item.seen')}</dt><dd>{seen == null ? dash : ago(seen)}</dd>
       <dt>{$T('item.hex')}</dt><dd>{hex ? hex.toUpperCase() : dash}</dd>
     {:else if item.kind === 'obstacle'}
       <dt>{$T('item.heightAgl')}</dt><dd>{num(p.height_agl_m) == null ? dash : `${Math.round(num(p.height_agl_m)!)} m`}</dd>
