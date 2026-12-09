@@ -33,12 +33,35 @@ export function drawDrone(g: CanvasRenderingContext2D, size: number, colour: str
   g.restore()
 }
 
+/** Art. 16 (club/association) flight badge, as Flyk shows it: "16" on a dark disc, ringed in the colour. */
+export function drawArt16(g: CanvasRenderingContext2D, size: number, colour: string): void {
+  g.save()
+  g.scale(size / 24, size / 24)
+  g.beginPath(); g.arc(12, 12, 10, 0, Math.PI * 2)
+  g.fillStyle = OUTLINE; g.fill()
+  g.strokeStyle = colour; g.lineWidth = 2.2; g.stroke()
+  g.fillStyle = '#ffffff'
+  g.font = 'bold 11px system-ui, sans-serif'
+  g.textAlign = 'center'; g.textBaseline = 'middle'
+  g.fillText('16', 12, 12.5)
+  g.restore()
+}
+
 /** Map image for MapLibre's addImage (null where canvas is unavailable). */
 export function droneImage(size: number, colour: string): ImageData | null {
+  return image(size, (g) => drawDrone(g, size, colour))
+}
+
+/** Art. 16 badge as a map image (null where canvas is unavailable). */
+export function art16Image(size: number, colour: string): ImageData | null {
+  return image(size, (g) => drawArt16(g, size, colour))
+}
+
+function image(size: number, draw: (g: CanvasRenderingContext2D) => void): ImageData | null {
   const c = document.createElement('canvas')
   c.width = c.height = size
   const g = c.getContext('2d')
   if (!g) return null
-  drawDrone(g, size, colour)
+  draw(g)
   return g.getImageData(0, 0, size, size)
 }

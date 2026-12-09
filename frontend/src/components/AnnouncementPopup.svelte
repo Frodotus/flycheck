@@ -26,6 +26,7 @@
     <dt>{$T('ann.time')}</dt><dd>{formatTimeRange(String(a.start ?? ''), String(a.end ?? ''))}</dd>
     <dt>{$T('ann.maxHeight')}</dt><dd>{maxAlt == null ? '–' : `${maxAlt} m`}</dd>
     <dt>{$T('ann.radius')}</dt><dd>{radius == null ? '–' : `${radius} m`}</dd>
+    {#if a.type === 'art16'}<dt>{$T('ann.operation')}</dt><dd>{$T('ann.art16')}</dd>{/if}
   </dl>
   {#if a.description}<p class="desc">{String(a.description)}</p>{/if}
 

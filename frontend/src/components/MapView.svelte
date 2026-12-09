@@ -8,12 +8,12 @@
   import { getLayer, onDataChange } from '../lib/local/app'
   import type { Aircraft, Edge, LayerName } from '../lib/types'
   import {
-    ANNOUNCEMENT_COLOUR, DRONE_IMAGE, MAP_STYLE, announcementFocusFilter, PLANE_IMAGE, SOURCES, allLayers, onLightMap,
+    ANNOUNCEMENT_COLOUR, ART16_IMAGE, DRONE_IMAGE, MAP_STYLE, announcementFocusFilter, PLANE_IMAGE, SOURCES, allLayers, onLightMap,
     announcementCollection, edgeCollection, flattenFloor, flattenTemporary, layersToFetch, sourceSpecs,
     collapseAttribution,
   } from '../lib/layers'
   import { layerFilters, layerVisibility } from '../lib/layerFilter'
-  import { droneImage } from '../lib/droneIcon'
+  import { art16Image, droneImage } from '../lib/droneIcon'
   import { BLANK_STYLE } from '../lib/basemap'
   import { DEFAULT_LAYER_SETTINGS, type LayerSettings } from '../lib/layerSettings'
 
@@ -55,6 +55,7 @@
   let centred = false
 
   const DRONE_PX = 20 // CSS px on the map
+  const ART16_PX = 22
   const EMPTY = { type: 'FeatureCollection' as const, features: [] }
 
   function planeImage() {
@@ -85,6 +86,8 @@
     if (img && !m.hasImage(PLANE_IMAGE)) m.addImage(PLANE_IMAGE, img)
     const drone = droneImage(DRONE_PX * 2, ANNOUNCEMENT_COLOUR)
     if (drone && !m.hasImage(DRONE_IMAGE)) m.addImage(DRONE_IMAGE, drone, { pixelRatio: 2 })
+    const art16 = art16Image(ART16_PX * 2, ANNOUNCEMENT_COLOUR)
+    if (art16 && !m.hasImage(ART16_IMAGE)) m.addImage(ART16_IMAGE, art16, { pixelRatio: 2 })
     for (const l of allLayers()) m.addLayer(l)
     ready = true
   }

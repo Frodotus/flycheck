@@ -38,4 +38,13 @@ describe('AnnouncementPopup', () => {
     expect(h2.textContent).not.toContain('🛸')
     expect(h2.querySelector('svg[data-testid="drone-icon"]')).toBeTruthy()
   })
+
+  it('Art. 16 flight says so; an ordinary one does not', () => {
+    vi.mocked(getContact).mockReturnValue(null)
+    const { unmount } = render(AnnouncementPopup, { announcement: { ...ann, type: 'art16' }, onClose: vi.fn() })
+    expect(screen.getByText('Art. 16 (kerho tai yhdistys)')).toBeTruthy()
+    unmount()
+    render(AnnouncementPopup, { announcement: ann, onClose: vi.fn() })
+    expect(screen.queryByText(/Art\. 16/)).toBeNull()
+  })
 })

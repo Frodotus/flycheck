@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { expression } from '@maplibre/maplibre-gl-style-spec'
 import {
-  airspaceLayers, announcementLayers, announcementCollection, announcementFocusFilter, DRONE_IMAGE, bboxString, circlePolygon,
+  airspaceLayers, announcementLayers, announcementCollection, announcementFocusFilter, ART16_IMAGE, DRONE_IMAGE, bboxString, circlePolygon,
   densityLayers, trafficLayers, uasLayers, AIRSPACE_COLOURS, UAS_COLOURS, DENSITY_MIN_ZOOM,
   temporaryLayers, aerialLayers, aerodromeLayers, obstacleLayers, powerlineLayers, allLayers, onLightMap, LIGHT_MAP_COLOURS,
   layersToFetch, sourceSpecs, POWERLINES_ATTRIBUTION, SOURCES, LANDUSE_EDGE_COLOUR,
@@ -45,10 +45,13 @@ describe('layer specs', () => {
     expect(line.paint).toMatchObject({ 'line-dasharray': expect.any(Array) })
     expect(json(l)).toContain('#a78bfa')
   })
-  it('announcement marker is the drone icon, never hidden by collisions', () => {
+  it('announcement marker is the drone icon (Art. 16 flights: the 16 badge), never hidden by collisions', () => {
     const pt = announcementLayers().find((x) => x.id === 'announcements-point')!
     expect(pt.type).toBe('symbol')
-    expect(pt.layout).toMatchObject({ 'icon-image': DRONE_IMAGE, 'icon-allow-overlap': true })
+    expect(pt.layout).toMatchObject({
+      'icon-image': ['case', ['==', ['get', 'type'], 'art16'], ART16_IMAGE, DRONE_IMAGE],
+      'icon-allow-overlap': true,
+    })
   })
   it('a focused announcement gets a ring under its drone and a solid outline; nothing is focused by default', () => {
     const ids = announcementLayers().map((l) => l.id)

@@ -237,6 +237,8 @@ export function powerlineLayers(): LayerSpecification[] {
 }
 
 export const DRONE_IMAGE = 'drone'
+/** Art. 16 (club/association) flights: Flyk's "16" badge instead of the drone. */
+export const ART16_IMAGE = 'art16'
 
 /** Filters for the focused announcement's highlight layers; null = nothing focused. */
 export function announcementFocusFilter(id: string | null): { point: unknown[]; line: unknown[] } {
@@ -276,7 +278,10 @@ export function announcementLayers(): LayerSpecification[] {
     {
       id: 'announcements-point', type: 'symbol', source: SOURCES.announcements,
       filter: ['==', ['geometry-type'], 'Point'],
-      layout: { 'icon-image': DRONE_IMAGE, 'icon-allow-overlap': true, 'icon-ignore-placement': true },
+      layout: {
+        'icon-image': ['case', ['==', ['get', 'type'], 'art16'], ART16_IMAGE, DRONE_IMAGE] as never,
+        'icon-allow-overlap': true, 'icon-ignore-placement': true,
+      },
     },
   ]
 }
