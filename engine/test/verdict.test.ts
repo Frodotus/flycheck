@@ -392,15 +392,28 @@ describe('verdict: weight and A3', () => {
   })
 })
 
+/** The band part of each zone (the area details are tested separately). */
+const bands = (zs: { name: string; kind: string; floorM: number; ceilingM: number | null }[]) =>
+  zs.map(({ name, kind, floorM, ceilingM }) => ({ name, kind, floorM, ceilingM }))
+
 describe('zones (vertical bands)', () => {
+  it('each band carries its area as published: id, limits with refs, activation, conditions, UAS max, source', () => {
+    const a = { ...area('UAS_RESTRICTIVE', 'C', { floor: agl(120), ceiling: msl(609.6), uasMax: 60 }),
+      conditions: 'Ehdot', source: 'traficom' }
+    expect(ev([a], FPV, { density: HOME_DENSE }).zones[0]).toEqual({
+      name: 'C', kind: 'UAS_RESTRICTIVE', floorM: 120, ceilingM: expect.any(Number),
+      id: 'id-C', code: null, source: 'traficom', floor: agl(120), ceiling: msl(609.6),
+      activation: 'permanent', conditions: 'Ehdot', uasMaxAglM: 60, temporary: false, start: null, end: null,
+    })
+  })
   it('none / raised floor band / MSL converted / above max listed', () => {
     expect(ev([]).zones).toEqual([])
-    expect(ev([area('UAS_RESTRICTIVE', 'C', { floor: agl(120) })], FPV, { density: HOME_DENSE }).zones)
+    expect(bands(ev([area('UAS_RESTRICTIVE', 'C', { floor: agl(120) })], FPV, { density: HOME_DENSE }).zones))
       .toEqual([{ name: 'C', kind: 'UAS_RESTRICTIVE', floorM: 120, ceilingM: null }])
-    expect(ev([area('R', 'EFR507', { ceiling: msl(300) })]).zones)
+    expect(bands(ev([area('R', 'EFR507', { ceiling: msl(300) })]).zones))
       .toEqual([{ name: 'EFR507', kind: 'R', floorM: 0, ceilingM: 200 }])
     expect(ev([area('D', 'EFD1')]).zones).toEqual([]) // danger areas are not on the bar
-    expect(ev([area('R', 'R1', { floor: agl(400) })]).zones).toEqual([{ name: 'R1', kind: 'R', floorM: 400, ceilingM: null }])
+    expect(bands(ev([area('R', 'R1', { floor: agl(400) })]).zones)).toEqual([{ name: 'R1', kind: 'R', floorM: 400, ceilingM: null }])
   })
   it('CTR, RMZ, inactive, unknown floor, below ground: not listed', () => {
     expect(ev([area('CTR', 'CTR'), area('RMZ', 'RMZ'), area('R', 'R0', { activation: 'inactive' })]).zones).toEqual([])
@@ -408,7 +421,7 @@ describe('zones (vertical bands)', () => {
     expect(ev([area('R', 'D1', { ceiling: msl(50) })], RC, { terrain: 100 }).zones).toEqual([])
   })
   it('unknown ceiling (MSL, no terrain) has no top', () => {
-    expect(ev([area('R', 'D1', { ceiling: msl(300) })], RC, { terrain: null }).zones)
+    expect(bands(ev([area('R', 'D1', { ceiling: msl(300) })], RC, { terrain: null }).zones))
       .toEqual([{ name: 'D1', kind: 'R', floorM: 0, ceilingM: null }])
   })
 })

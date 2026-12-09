@@ -49,11 +49,25 @@ export interface Aircraft {
 }
 
 /** A zone's vertical extent above the checked point, metres AGL (ceiling null = no top). */
+export interface ZoneAlt { value_m: number; ref: 'AGL' | 'MSL' | 'SFC' | 'UNL' }
+
+/** An altitude-bar zone: its band above ground here, and (when known) the area as published. */
 export interface ZoneBand {
   name: string
   kind: string
   floor_m: number
   ceiling_m: number | null
+  id?: string
+  code?: string | null
+  source?: string
+  floor?: ZoneAlt
+  ceiling?: ZoneAlt
+  activation?: string
+  conditions?: string | null
+  uas_max_agl_m?: number | null
+  temporary?: boolean
+  start?: string | null
+  end?: string | null
 }
 
 export interface CheckResult {

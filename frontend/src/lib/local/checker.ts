@@ -10,7 +10,7 @@ import {
   DENSE_RESIDENTS, LANDUSE_LAYER_MARGIN_M, MAX_AGE_S, NOT_REPORTED, REPORTED_LIVE, StaticData, buildContext, checkMulti as engineCheckMulti, edgeLabel,
   currentVersion, indexFileShas, normaliseName, pointerIndexes, roundHalfEven, sha256Hex, temporaryActivity,
   type Aircraft as EngineAircraft, type Alt, type Announcement as EngineAnnouncement, type Area, type FetchLike,
-  type LiveData, type MultiResult as EngineMultiResult, type Reservation,
+  type LiveData, type MultiResult as EngineMultiResult, type Reservation, type ZoneBand as EngineZoneBand,
 } from '@flycheck/engine'
 import {
   DEFAULT_WAIT_MS, FEED_INTERVAL_S, FETCH_TIMEOUT_MS, STATIC_RECHECK_S, STATIC_RETRY_S, configFromEnv, getOk, readBytes, readText,
@@ -22,7 +22,7 @@ import { withSnapshot } from './snapshot'
 import { Terrain } from './terrain'
 import { isApp } from '../geo'
 import type {
-  Aircraft, Announcement, Contact, FeatureCollection, LayerName, MultiResult, TrafficResponse,
+  Aircraft, Announcement, Contact, FeatureCollection, LayerName, MultiResult, TrafficResponse, ZoneBand,
 } from '../types'
 
 export interface CheckerOptions {
@@ -586,6 +586,16 @@ function finite(v: unknown): unknown {
   return v
 }
 
+export function zoneOut(z: EngineZoneBand): ZoneBand {
+  return {
+    name: z.name, kind: z.kind, floor_m: z.floorM, ceiling_m: z.ceilingM,
+    id: z.id, code: z.code, source: z.source,
+    floor: { value_m: z.floor.valueM, ref: z.floor.ref }, ceiling: { value_m: z.ceiling.valueM, ref: z.ceiling.ref },
+    activation: z.activation, conditions: z.conditions, uas_max_agl_m: z.uasMaxAglM, temporary: z.temporary,
+    start: iso(z.start), end: iso(z.end),
+  }
+}
+
 function announcementOut(a: EngineAnnouncement): Announcement {
   return {
     id: a.id, start: iso(a.start)!, end: iso(a.end)!, lat: a.lat, lon: a.lon,
@@ -615,7 +625,7 @@ export function toWire(r: EngineMultiResult): MultiResult {
       category: x.category, label: x.label, verdict: x.verdict, reasons: x.reasons, reason_codes: x.reasonCodes,
       reason: x.reason, reason_code: x.reasonCode, max_agl_m: x.maxAglM, max_kg: x.maxKg,
       observer_above_m: x.observerAboveM, line_m: x.lineM, nominal_max_m: x.nominalMaxM,
-      zones: x.zones.map((z) => ({ name: z.name, kind: z.kind, floor_m: z.floorM, ceiling_m: z.ceilingM })),
+      zones: x.zones.map(zoneOut),
       edges: x.edges.map((e) => ({
         name: edgeLabel(e, 'fi'), kind: e.kind, distance_m: e.distanceM, bearing: e.bearing, inside: e.inside,
         point: [e.point[0], e.point[1]] as [number, number], land_kind: e.landKind,

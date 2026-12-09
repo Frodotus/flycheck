@@ -233,6 +233,9 @@ export function evaluateRanked(lat: number, lon: number, profile: Profile, ctx: 
         zones.push({
           name: a.name, kind: a.kind, floorM: Math.max(0.0, floorOrNull),
           ceilingM: top == null || !Number.isFinite(top) ? null : top,
+          id: a.id, code: a.code ?? null, source: a.source, floor: a.floor, ceiling: a.ceiling,
+          activation: a.activation, conditions: a.conditions ?? null, uasMaxAglM: a.uasMaxAglM ?? null,
+          temporary: a.temporary ?? false, start: a.start ?? null, end: a.end ?? null,
         })
       }
     }

@@ -129,11 +129,23 @@ export interface NearestLimit {
 }
 
 /** A zone's vertical extent above the checked point, metres AGL (ceilingM null = no top). */
+/** A zone on the altitude bar: its band above ground here, plus the area as published. */
 export interface ZoneBand {
   name: string
   kind: string
   floorM: number
   ceilingM: number | null
+  id: string
+  code: string | null
+  source: string
+  floor: Alt
+  ceiling: Alt
+  activation: Area['activation']
+  conditions: string | null
+  uasMaxAglM: number | null
+  temporary: boolean
+  start: Date | null
+  end: Date | null
 }
 
 export interface Edge {

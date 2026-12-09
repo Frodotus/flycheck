@@ -43,6 +43,8 @@ const POINT_TOL_DEG = 1e-6 / 111_000
  * distances ~1e-13 relative, points ~1e-14 deg): 1e-9 relative, and 1e-6 m for edge point lon/lat.
  * Integers, strings, codes, booleans and keys exactly.
  */
+const ZONE_DETAIL_KEYS = ['id', 'code', 'source', 'floor', 'ceiling', 'activation', 'conditions', 'uas_max_agl_m', 'temporary', 'start', 'end']
+
 function expectSame(got: unknown, want: unknown, path = '$'): void {
   const isPoint = /\.point\[[01]\]$/.test(path)
   if (typeof want === 'number' && typeof got === 'number' && (isPoint || !Number.isInteger(want))) {
@@ -58,7 +60,9 @@ function expectSame(got: unknown, want: unknown, path = '$'): void {
   }
   if (want && typeof want === 'object') {
     expect(got && typeof got === 'object', path).toBe(true)
-    expect(Object.keys(got as object).sort(), `${path} keys`).toEqual(Object.keys(want).sort())
+    // zone bands also carry the area as published (the app's zone popup); Python has the band only
+    const extra = /\.zones\[\d+\]$/.test(path) ? ZONE_DETAIL_KEYS : []
+    expect(Object.keys(got as object).filter((k) => !extra.includes(k)).sort(), `${path} keys`).toEqual(Object.keys(want).sort())
     for (const [k, w] of Object.entries(want)) expectSame((got as Record<string, unknown>)[k], w, `${path}.${k}`)
     return
   }
@@ -971,5 +975,22 @@ describe('content-addressed data (schema 2): offline pointer, version switch, pr
     const rec = await record(first.factory!)
     expect(rec.indexes).toBeDefined()
     expect(rec.manifest).toBeUndefined()
+  })
+})
+
+describe('zoneOut (wire form of an altitude-bar zone)', () => {
+  it('keeps the band and the area as published, with ISO times', async () => {
+    const { zoneOut } = await import('./checker')
+    expect(zoneOut({
+      name: 'T', kind: 'R', floorM: 0, ceilingM: 200, id: 'x', code: 'EFR1', source: 'flyk',
+      floor: { valueM: 0, ref: 'SFC' }, ceiling: { valueM: 300, ref: 'MSL' }, activation: 'active',
+      conditions: null, uasMaxAglM: null, temporary: true,
+      start: new Date('2026-12-07T08:00:00Z'), end: new Date('2026-12-07T10:00:00Z'),
+    })).toEqual({
+      name: 'T', kind: 'R', floor_m: 0, ceiling_m: 200, id: 'x', code: 'EFR1', source: 'flyk',
+      floor: { value_m: 0, ref: 'SFC' }, ceiling: { value_m: 300, ref: 'MSL' }, activation: 'active',
+      conditions: null, uas_max_agl_m: null, temporary: true,
+      start: '2026-12-07T08:00:00Z', end: '2026-12-07T10:00:00Z',
+    })
   })
 })
