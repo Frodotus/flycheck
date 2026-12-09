@@ -352,12 +352,29 @@ export function createChecker(opts: CheckerOptions = {}): Checker {
   // --- traffic ----------------------------------------------------------------------------------
   const NO_TRAFFIC: TrafficResponse = { available: false, aircraft: [] }
 
-  async function traffic(lat: number, lon: number): Promise<TrafficResponse> {
-    if (!cfg.trafficUrl) return { ...NO_TRAFFIC, aircraft: [] }
+  /** One relay answer per 0.01 deg cell is shared for this long (the map refresh and the check ask together). */
+  const TRAFFIC_SHARE_MS = 10_000
+  const trafficShared = new Map<string, { at: number; p: Promise<TrafficResponse> }>()
+
+  function traffic(lat: number, lon: number): Promise<TrafficResponse> {
+    const url = cfg.trafficUrl
+    if (!url) return Promise.resolve({ ...NO_TRAFFIC, aircraft: [] })
+    const key = `${lat.toFixed(2)},${lon.toFixed(2)}`
+    const now = clock().getTime()
+    for (const [k, v] of trafficShared) if (now - v.at >= TRAFFIC_SHARE_MS || now < v.at) trafficShared.delete(k)
+    const hit = trafficShared.get(key)
+    if (hit) return hit.p.then((r) => ({ ...r, aircraft: [...r.aircraft] }))
+    const p = fetchTraffic(url, lat, lon)
+    trafficShared.set(key, { at: now, p })
+    void p.then((r) => { if (!r.available && trafficShared.get(key)?.p === p) trafficShared.delete(key) }) // failures are not reused
+    return p.then((r) => ({ ...r, aircraft: [...r.aircraft] }))
+  }
+
+  async function fetchTraffic(url: string, lat: number, lon: number): Promise<TrafficResponse> {
     try {
       // only the request is rounded (the relay's 0.01 deg cache grid; less precise position leaves the device)
-      const sep = cfg.trafficUrl.includes('?') ? '&' : '?'
-      const d = await getOk(fetchFn, `${cfg.trafficUrl}${sep}lat=${lat.toFixed(2)}&lon=${lon.toFixed(2)}`, (r) => r.json()) as Partial<TrafficResponse>
+      const sep = url.includes('?') ? '&' : '?'
+      const d = await getOk(fetchFn, `${url}${sep}lat=${lat.toFixed(2)}&lon=${lon.toFixed(2)}`, (r) => r.json()) as Partial<TrafficResponse>
       if (d?.available === true && Array.isArray(d.aircraft))
         return { available: true, aircraft: d.aircraft.filter(isAircraft) }
     } catch {

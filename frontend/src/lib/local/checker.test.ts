@@ -615,6 +615,38 @@ describe('privacy and traffic', () => {
     }
   })
 
+  it('the map refresh and the check share one relay request per 0.01 deg cell for 10 s', async () => {
+    const seen: string[] = []
+    const net = mockNet()
+    net.use((u) => {
+      if (!u.startsWith('https://relay.example/traffic')) return undefined
+      seen.push(u)
+      return json({ available: true, aircraft: [] })
+    })
+    const { c, at } = make(net, { config: { trafficUrl: 'https://relay.example/traffic' } })
+    await c.ready()
+    await Promise.all([c.traffic(60.041, 25.501), c.traffic(60.042, 25.502), c.checkMulti(60.043, 25.503, ['a1_c0'], true)])
+    expect(seen).toHaveLength(1) // in flight together: one request
+    at(9_000)
+    await c.traffic(60.04, 25.5)
+    expect(seen).toHaveLength(1) // still fresh
+    await c.traffic(61.0, 25.5)
+    expect(seen).toHaveLength(2) // another cell
+    at(10_500)
+    await c.traffic(60.04, 25.5)
+    expect(seen).toHaveLength(3) // older than 10 s: asked again (the 30 s map refresh always is)
+  })
+
+  it('a failed relay answer is not reused', async () => {
+    let n = 0
+    const net = mockNet()
+    net.use((u) => (u.startsWith('https://relay.example/') ? (++n === 1 ? new Response('', { status: 502 }) : json({ available: true, aircraft: [] })) : undefined))
+    const { c } = make(net, { config: { trafficUrl: 'https://relay.example/traffic' } })
+    expect((await c.traffic(60.04, 25.5)).available).toBe(false)
+    expect((await c.traffic(60.04, 25.5)).available).toBe(true)
+    expect(n).toBe(2)
+  })
+
   it('relay failure: traffic unavailable', async () => {
     const net = mockNet()
     net.use((u) => (u.startsWith('https://relay.example/') ? new Response('', { status: 502 }) : undefined))
