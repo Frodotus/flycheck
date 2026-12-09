@@ -5,7 +5,8 @@
   import type { Map as MlMap, Marker, StyleSpecification } from 'maplibre-gl'
   import 'maplibre-gl/dist/maplibre-gl.css'
   import { onMount } from 'svelte'
-  import { lang, T } from '../lib/i18n'
+  import { lang } from '../lib/i18n'
+  import { fadeAttribution } from '../lib/attribution'
   import { getLayer, onDataChange } from '../lib/local/app'
   import type { Aircraft, Edge, LayerName } from '../lib/types'
   import {
@@ -191,6 +192,9 @@
     map = m
     appliedStyle = styleKey(mapStyle)
     centred = !!position || !!initialView
+    // map credits: one line, shown on load, faded on the first touch/scroll or after 5 s (OSMF guidelines)
+    m.addControl(new AttributionControl({ compact: false }))
+    const stopFade = fadeAttribution(m.getContainer())
     m.on('load', () => { setupLayers(m); scheduleReload() })
     m.on('error', (ev) => {
       const e = ev as unknown as { sourceId?: string; error?: { status?: number } }
@@ -229,18 +233,7 @@
       if (!ready) return
       scheduleReload(what === 'feeds' ? [...FEED_LAYERS, ...failed] : null)
     })
-    return () => { offData(); clearTimeout(timer); meMarker?.remove(); checkMarker?.remove(); m.remove(); map = undefined }
-  })
-
-  // The disclaimer rides in the map credits, as on flyk.com: one always-visible line, no ⓘ button.
-  // A language change swaps the control for one with the new text.
-  let attribution: AttributionControl | null = null
-  $effect(() => {
-    const text = $T('disclaimer')
-    if (!map) return
-    if (attribution) map.removeControl(attribution)
-    attribution = new AttributionControl({ compact: false, customAttribution: text })
-    map.addControl(attribution)
+    return () => { stopFade(); offData(); clearTimeout(timer); meMarker?.remove(); checkMarker?.remove(); m.remove(); map = undefined }
   })
 
   let appliedStyle = ''

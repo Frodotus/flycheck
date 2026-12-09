@@ -24,6 +24,8 @@ html, body, #app { margin: 0; height: 100%; background: var(--bg); color: var(--
   border: 1px solid var(--line);
 }
 button { touch-action: manipulation; }
-/* the map credits carry the disclaimer: one small always-open line at the very bottom, under the map buttons */
-.maplibregl-map .maplibregl-ctrl.maplibregl-ctrl-attrib { font-size: 10px; line-height: 14px; background: none; color: var(--fg-soft); text-shadow: var(--label-shadow); }
+/* the map credits: one small text line at the very bottom, under the map buttons; faded after the first
+   touch/scroll or 5 s (lib/attribution.ts) — the About sheet keeps every source and licence */
+.maplibregl-map .maplibregl-ctrl.maplibregl-ctrl-attrib { white-space: nowrap; font-size: 10px; line-height: 14px; background: none; color: var(--fg-soft); text-shadow: var(--label-shadow); }
 .maplibregl-map .maplibregl-ctrl.maplibregl-ctrl-attrib a { color: var(--fg-soft); }
+.maplibregl-map .maplibregl-ctrl.maplibregl-ctrl-attrib.faded { opacity: 0; pointer-events: none; transition: opacity 0.6s; }

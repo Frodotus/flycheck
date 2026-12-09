@@ -197,7 +197,7 @@ describe('new layer specs (design §14)', () => {
 
 describe('attribution', () => {
   it('powerline source carries OSM attribution link', () => {
-    expect(POWERLINES_ATTRIBUTION).toContain('© OpenStreetMap contributors')
+    expect(POWERLINES_ATTRIBUTION).toContain('>© OpenStreetMap<') // short form (OSMF guidelines) so the credits fit one phone line
     expect(POWERLINES_ATTRIBUTION).toContain('https://www.openstreetmap.org/copyright')
     expect((sourceSpecs().powerlines as { attribution?: string }).attribution).toBe(POWERLINES_ATTRIBUTION)
   })

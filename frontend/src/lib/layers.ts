@@ -44,7 +44,7 @@ export const OBSTACLES_MAX_SPAN_DEG = 1
 export const POWERLINES_MIN_ZOOM = 11
 export const POWERLINES_MAX_SPAN_DEG = 0.5
 export const POWERLINES_ATTRIBUTION =
-  '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>'
+  '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>'
 
 export const SOURCES = {
   airspace: 'airspace', uas: 'uas', announcements: 'announcements',

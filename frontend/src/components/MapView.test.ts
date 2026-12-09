@@ -74,7 +74,6 @@ vi.mock('../lib/local/app', () => ({
   }),
 }))
 
-import { lang } from '../lib/i18n'
 import MapView from './MapView.svelte'
 import { getLayer } from '../lib/local/app'
 import { tick } from 'svelte'
@@ -343,15 +342,10 @@ describe('MapView', () => {
     await tick()
     expect(JSON.stringify(h.filters['announcements-focus'])).not.toContain('ann-7')
   })
-  it('the disclaimer rides in the always-open map credits (no separate footer), in the chosen language', async () => {
-    lang.set('fi')
+  it('map credits: one non-compact line (no ⓘ button), no disclaimer in it', () => {
     render(MapView, props())
-    expect(h.attrOpts).toEqual({ compact: false, customAttribution: 'Ei operatiiviseen käyttöön – vastuu on lennättäjällä' })
+    expect(h.attrOpts).toEqual({ compact: false })
     expect(h.controls).toHaveLength(1)
-    lang.set('en'); await tick()
-    expect(h.attrOpts).toEqual({ compact: false, customAttribution: 'Not for operational use – the pilot is responsible' })
-    expect(h.controls).toHaveLength(1)
-    lang.set('fi')
   })
 
   it('updates the edges source from origin + edges', async () => {
