@@ -61,7 +61,7 @@ function expectSame(got: unknown, want: unknown, path = '$'): void {
   if (want && typeof want === 'object') {
     expect(got && typeof got === 'object', path).toBe(true)
     // zone bands also carry the area as published (the app's zone popup); Python has the band only
-    const extra = /\.zones\[\d+\]$/.test(path) ? ZONE_DETAIL_KEYS : []
+    const extra = /\.zones\[\d+\]$/.test(path) ? ZONE_DETAIL_KEYS : path === '$.place' ? ['areas'] : []
     expect(Object.keys(got as object).filter((k) => !extra.includes(k)).sort(), `${path} keys`).toEqual(Object.keys(want).sort())
     for (const [k, w] of Object.entries(want)) expectSame((got as Record<string, unknown>)[k], w, `${path}.${k}`)
     return

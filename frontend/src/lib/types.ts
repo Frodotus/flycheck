@@ -52,6 +52,9 @@ export interface Aircraft {
 export interface ZoneAlt { value_m: number; ref: 'AGL' | 'MSL' | 'SFC' | 'UNL' }
 
 /** An altitude-bar zone: its band above ground here, and (when known) the area as published. */
+/** An area in effect at the checked point; kind 'AERIAL' = aerial photography restriction. */
+export interface PlaceArea { name: string; kind: string }
+
 export interface ZoneBand {
   name: string
   kind: string
@@ -126,7 +129,7 @@ export interface CategoryRow {
 }
 
 export interface MultiResult {
-  place: { density: DensityCell | null; dense: boolean }
+  place: { density: DensityCell | null; dense: boolean; areas?: PlaceArea[] }
   shared: { verdict: Verdict; reasons: string[]; reason_codes?: ReasonCode[]; stale: string[] }
   rows: CategoryRow[]
   announcements_near: Announcement[]

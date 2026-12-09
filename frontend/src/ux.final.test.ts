@@ -162,13 +162,13 @@ describe('M-6 / M-9: header label and text sizes', () => {
     const r = makeMulti()
     r.place = { density: null, dense: true }
     panel(r)
-    expect(screen.getByText('Sijaintisi · asukastiheys ei tiedossa')).toBeTruthy()
+    expect(screen.getByText('asukastiheys ei tiedossa')).toBeTruthy()
   })
   it('known dense density → tiheästi asuttu', () => {
     const r = makeMulti()
     r.place = { density: { grid_id: 'x', residents: 2000 }, dense: true } as MultiResult['place']
     panel(r)
-    expect(screen.getByText('Sijaintisi · tiheästi asuttu')).toBeTruthy()
+    expect(screen.getByText('tiheästi asuttu')).toBeTruthy()
   })
   it('row and reason text are at least 14 px', () => {
     const src = readFileSync('src/components/CategoryPanel.svelte', 'utf8')

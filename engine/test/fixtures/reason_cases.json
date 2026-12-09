@@ -285,8 +285,8 @@
     "params": {
       "name": "A"
     },
-    "fi": "Ilmakuvausrajoitusalue A – kuvaaminen vaatii Puolustusvoimien luvan",
-    "en": "Aerial photography restricted area A – photography needs Finnish Defence Forces permission"
+    "fi": "Ilmakuvausrajoitusalue A – älä kuvaa tai tallenna ilman Puolustusvoimien lupaa (myös FPV-tallennus)",
+    "en": "Aerial photography restricted area A – no photos or recording without Finnish Defence Forces permission (FPV recording too)"
   },
   {
     "code": "aerodrome_near",

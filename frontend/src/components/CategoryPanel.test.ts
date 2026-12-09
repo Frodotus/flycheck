@@ -31,6 +31,23 @@ function props(result: MultiResult | null, over: Record<string, unknown> = {}) {
 }
 
 describe('CategoryPanel', () => {
+  it('the place line lists the areas in effect there as chips (photo restriction marked)', () => {
+    const r = makeMulti({ rows: [voit] })
+    r.place = { density: { grid_id: 'g', residents: 0 }, dense: false, areas: [
+      { name: 'UAS-ilmatilavyöhyke B Jyväskylä', kind: 'UAS_RESTRICTIVE' }, { name: 'EFJY CTR', kind: 'CTR' },
+      { name: 'ILMASK Tikkakoski', kind: 'AERIAL' },
+    ] }
+    render(CategoryPanel, props(r, { mode: 'point' }))
+    const chips = screen.getAllByTestId('area-chip')
+    expect(chips.map((c) => c.textContent?.trim())).toEqual(['haja-asutus', 'UAS B Jyväskylä', 'EFJY CTR', 'ILMASK Tikkakoski'])
+    expect(chips[1].getAttribute('title')).toBe('UAS-vyöhyke: rajoituksia – UAS-ilmatilavyöhyke B Jyväskylä')
+    expect(chips[3].getAttribute('title')).toBe('Ilmakuvausrajoitusalue – ILMASK Tikkakoski')
+    expect(chips[3].querySelector('svg')).toBeTruthy() // crossed-out camera
+  })
+  it('no result yet: no chips', () => {
+    render(CategoryPanel, props(null))
+    expect(screen.queryAllByTestId('area-chip')).toHaveLength(0)
+  })
   it('share button: shown with onShare, calls it; absent without', async () => {
     const onShare = vi.fn()
     const { unmount } = render(CategoryPanel, props(null, { onShare }))
@@ -41,15 +58,18 @@ describe('CategoryPanel', () => {
     expect(screen.queryByRole('button', { name: 'Jaa sijainti' })).toBeNull()
   })
 
-  it('header: gps → Sijaintisi, point → Valittu piste, plus density', () => {
+  it('header: gps → "Sijaintisi"; point → no visible label (screen readers still told); density as the first chip', () => {
     const r = makeMulti({ rows: [voit] })
-    r.place = { density: { grid_id: 'g', residents: 2000 }, dense: true }
+    r.place = { density: { grid_id: 'g', residents: 2000 }, dense: true, areas: [{ name: 'EFJY CTR', kind: 'CTR' }] }
     const { unmount } = render(CategoryPanel, props(r))
-    expect(screen.getByText('Sijaintisi · tiheästi asuttu')).toBeTruthy()
+    expect(screen.getByText('Sijaintisi')).toBeTruthy()
+    expect(screen.getAllByTestId('area-chip').map((c) => c.textContent?.trim())).toEqual(['tiheästi asuttu', 'EFJY CTR'])
     unmount()
     r.place = { density: { grid_id: 'g', residents: 10 }, dense: false }
     render(CategoryPanel, props(r, { mode: 'point' }))
-    expect(screen.getByText('Valittu piste · haja-asutus')).toBeTruthy()
+    expect(screen.queryByText('Valittu piste', { selector: ':not(.sr)' })).toBeNull()
+    expect(screen.getByRole('button', { name: /^Valittu piste/ })).toBeTruthy()
+    expect(screen.getAllByTestId('area-chip').map((c) => c.textContent?.trim())).toEqual(['haja-asutus'])
   })
 
   it('flyable chips first; blocked ones folded into one "✗ n" chip that expands', async () => {
@@ -160,7 +180,7 @@ describe('CategoryPanel', () => {
     // the eye comes first, ☰ sits in the corner
     const eye = screen.getByRole('button', { name: 'Tarkkailija' })
     expect(eye.compareDocumentPosition(btn) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(container.querySelector('.hd')!.lastElementChild).toBe(btn)
+    expect(container.querySelector('.hd .tools')!.lastElementChild).toBe(btn)
     await fireEvent.click(btn)
     expect(p.onOpenMenu).toHaveBeenCalled()
     expect(p.onOpenCategories).not.toHaveBeenCalled()

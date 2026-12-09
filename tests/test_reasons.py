@@ -50,7 +50,7 @@ CASES = [
     (R("temp_unreadable_list", {"names": ["a", "b"]}),
      "Väliaikaisia alueita ei voitu lukea: a, b – tarkista NOTAM"),
     (R("aerial_photo", {"name": "A"}),
-     "Ilmakuvausrajoitusalue A – kuvaaminen vaatii Puolustusvoimien luvan"),
+     "Ilmakuvausrajoitusalue A – älä kuvaa tai tallenna ilman Puolustusvoimien lupaa (myös FPV-tallennus)"),
     (R("aerodrome_near", {"icao": "EFJY", "name": "JYVÄSKYLÄ", "distance_m": 2800}), "Lentopaikka EFJY JYVÄSKYLÄ 2,8 km"),
     (R("aerodrome_near", {"icao": None, "name": "X", "distance_m": 850.4}), "Lentopaikka X 850 m"),
     (R("stale_source", {"source": "uas"}), "Tieto puuttuu tai vanhentunut: uas"),

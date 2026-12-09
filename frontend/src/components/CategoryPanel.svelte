@@ -4,7 +4,9 @@
   import { ink, shortReason } from '../lib/format'
   import { T, categoryLabel, categoryShort, lang, reasonText } from '../lib/i18n'
   import { rowDisplay, type Mode, type View } from '../lib/state.svelte'
-  import type { CategoryRow, MultiResult } from '../lib/types'
+  import type { CategoryRow, MultiResult, PlaceArea } from '../lib/types'
+  import { ZONE_BAR_COLOURS } from '../lib/altitude'
+  import { AERIAL_COLOUR, AIRSPACE_COLOURS } from '../lib/layers'
 
   let {
     view, mode, spotter, selectedId, onSelect, onToggleSpotter, onOpenDetails, onOpenCategories, onOpenMenu, onShare,
@@ -46,10 +48,19 @@
   let unfolded = $state(false)
   /** Blocked chips shown: all when unfolded, else only a selected one (so its explanation has a chip). */
   const shownBlocked = $derived(unfolded ? blocked : blocked.filter((r) => r.category === selected?.category))
-  const place = $derived(
-    (mode === 'gps' ? $T('place.gps') : $T('place.point')) +
-      (result ? ` · ${placeText(result.place)}` : ''),
-  )
+  // Areas in effect at the point: one small chip each (the details sheet explains them).
+  const areas = $derived<PlaceArea[]>(result?.place.areas ?? [])
+  const placeKey = (e: KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpenDetails() }
+  }
+  const areaShort = (a: PlaceArea) => a.name.replace(/^UAS-ilmatilavyöhyke\s+/i, 'UAS ')
+  const areaColour = (a: PlaceArea): string =>
+    a.kind === 'AERIAL' ? AERIAL_COLOUR
+      : ZONE_BAR_COLOURS[a.kind] ?? (AIRSPACE_COLOURS as Record<string, string>)[a.kind] ?? '#9ca3af'
+  const areaTitle = (a: PlaceArea) => {
+    const k = a.kind === 'AERIAL' ? 'place.aerial' : `zone.kind.${a.kind}`
+    return `${$T(k) !== k ? $T(k) : a.kind} – ${a.name}`
+  }
   const showSpotter = $derived(!categories || categories.some((c) => FPV_CATEGORIES.has(c)))
   const reasonOf = (r: CategoryRow) =>
     r.reason != null ? reasonText(r.reason_code, r.reason, $lang) : reasonText(r.reason_codes?.[0], r.reasons[0] ?? '', $lang)
@@ -92,24 +103,46 @@
 
 <div class="panel glass" class:greyed={view.offline} bind:this={panel}>
   <div class="hd">
-    <button type="button" class="place" onclick={onOpenDetails}>
+    <!-- Tools float right so the place chips wrap around them and later lines use the full width. -->
+    <div class="tools">
+      {#if showSpotter}<SpotterToggle on={spotter} onToggle={onToggleSpotter} />{/if}
+      {#if onShare}
+        <button type="button" class="menu" aria-label={$T('panel.share')} onclick={onShare}>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" /><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
+          </svg>
+        </button>
+      {/if}
+      <button type="button" class="menu" aria-label={$T('panel.menu')} onclick={onOpenMenu}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+    </div>
+    <!-- A div (not a button) so its inline chips flow around the floated tools. -->
+    <div class="place" role="button" tabindex="0" onclick={onOpenDetails} onkeydown={placeKey}>
       <span class="dot" data-testid="status-dot"
         style="background: {view.status.color}; box-shadow: 0 0 10px {view.status.color}"></span>
-      <span class="ptext">{place}</span>
-    </button>
-    {#if showSpotter}<SpotterToggle on={spotter} onToggle={onToggleSpotter} />{/if}
-    {#if onShare}
-      <button type="button" class="menu" aria-label={$T('panel.share')} onclick={onShare}>
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" /><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
-        </svg>
-      </button>
-    {/if}
-    <button type="button" class="menu" aria-label={$T('panel.menu')} onclick={onOpenMenu}>
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor"
-        stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-    </button>
+      {#if mode === 'gps'}<span class="ptext">{$T('place.gps')}</span>{:else}<span class="sr">{$T('place.point')}</span>{/if}
+      {#if result}
+        <span class="achip" data-testid="area-chip">{placeText(result.place)}</span>
+      {/if}
+      {#each areas as a (a.kind + a.name)}
+        <span class="achip" data-testid="area-chip" title={areaTitle(a)} style="border-color: {areaColour(a)}">
+          {#if a.kind === 'AERIAL'}
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+              <circle cx="12" cy="12" r="10.5" fill="#fff" />
+              <rect x="6.5" y="9" width="11" height="7.5" rx="1.2" fill="#1f2937" />
+              <rect x="9.5" y="7.5" width="4" height="2" rx="0.6" fill="#1f2937" />
+              <circle cx="12" cy="12.75" r="2.2" fill="#fff" />
+              <circle cx="12" cy="12" r="9.3" fill="none" stroke="#dc2626" stroke-width="2.4" />
+              <path d="M5.4 5.4 18.6 18.6" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+          {/if}
+          <span class="aname">{areaShort(a)}</span>
+        </span>
+      {/each}
+    </div>
   </div>
 
   {#if !result}
@@ -157,13 +190,23 @@
     background: var(--glass-strong); /* a touch more opaque than the other glass: readable in sunlight */
   }
   .greyed { filter: grayscale(1); opacity: 0.7; }
-  .hd { display: flex; align-items: center; gap: 8px; }
+  .hd { display: flow-root; }
+  .tools { float: right; display: flex; align-items: center; gap: 8px; min-height: 40px; margin: 0 0 -5px 6px; } /* footprint = first place line (5 + 30px) */
   button { font: inherit; color: inherit; background: none; border: none; text-align: left; cursor: pointer;
     -webkit-tap-highlight-color: transparent; }
   button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .place { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0; }
-  .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
-  .ptext { font-size: 14px; color: var(--fg-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .place { display: block; min-height: 40px; padding: 5px 0; line-height: 30px; cursor: pointer; outline-offset: -2px; }
+  .place:focus-visible { outline: 2px solid var(--accent); }
+  .place > * { vertical-align: middle; margin-right: 5px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .achip {
+    display: inline-flex; align-items: center; gap: 4px; max-width: 14em; padding: 0 8px; font-size: 14px;
+    line-height: 22px; border: 1.5px solid #9ca3af; border-radius: 999px; color: var(--fg-soft); background: var(--fill);
+  }
+  .achip .aname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .achip svg { flex: none; }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin: 0 9px 0 0; }
+  .ptext { font-size: 14px; color: var(--fg-soft); white-space: nowrap; }
   .line { display: block; width: 100%; padding: 6px 2px 8px; font-size: 16px; font-weight: 600; line-height: 1.3; }
   .line.warn { color: var(--warn-ink); font-size: 14px; padding: 2px 2px 6px; }
   .menu {

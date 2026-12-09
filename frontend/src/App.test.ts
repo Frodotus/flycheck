@@ -52,7 +52,7 @@ describe('App', () => {
       expect(vi.mocked(checkMulti).mock.calls.at(-1)!.slice(0, 2)).toEqual([61.0136, 25.465])
       expect(navigator.geolocation.watchPosition).not.toHaveBeenCalled()
       expect(h.options).toMatchObject({ center: [25.465, 61.0136], zoom: 13 })
-      expect(screen.getByText(/^Valittu piste/)).toBeTruthy()
+      expect(screen.getByRole('button', { name: /^Valittu piste/ })).toBeTruthy()
       expect(location.hash).toBe('#61.01360,25.46500')
     })
     it('a tapped point goes into the address bar; back to GPS clears it', async () => {

@@ -4,7 +4,7 @@
  * test_final_review_fixes.py / test_aerial_aerodromes.py (same data inline, same expectations).
  */
 import { describe, expect, it } from 'vitest'
-import { areaCode, evaluate, evaluateRanked, nearestEdges, normaliseName, temporaryActivity } from '../src/verdict'
+import { areaCode, areasHere, evaluate, evaluateRanked, nearestEdges, normaliseName, temporaryActivity } from '../src/verdict'
 import { toLonLat, toXY, type PolygonGeom } from '../src/geo'
 import { profileOf } from '../src/categories'
 import { edgeLabel } from '../src/reasons'
@@ -622,12 +622,38 @@ describe('R/D activity from the Flyk airspace feed', () => {
   })
 })
 
+describe('areasHere (place chips)', () => {
+  const far = box(LON + 1, LAT + 1, LON + 1.1, LAT + 1.1)
+  const here = (areas: Area[], o: CtxOpts = {}) => areasHere(LAT, LON, ctx(areas, o))
+  it('every area in effect at the point, most restrictive first, then the photo restriction', () => {
+    const r = here([
+      area('CTR', 'EFJY CTR'), area('UAS_RESTRICTIVE', 'UAS B Jyväskylä', { floor: agl(50) }), area('D', 'EFD1 X'),
+      area('P', 'EFP1 Y'), area('R', 'EFR1 Z', { geom: far }),
+    ], { aerial: [{ name: 'ILMASK Tikkakoski', geom: sq() }] })
+    expect(r).toEqual([
+      { name: 'EFP1 Y', kind: 'P' }, { name: 'UAS B Jyväskylä', kind: 'UAS_RESTRICTIVE' },
+      { name: 'EFJY CTR', kind: 'CTR' }, { name: 'EFD1 X', kind: 'D' },
+      { name: 'ILMASK Tikkakoski', kind: 'AERIAL' },
+    ])
+  })
+  it('areas the feeds say are inactive are left out; unknown ones stay', () => {
+    const st = { EFR95: { active: false, becomingActive: false, alwaysActive: false, activity: 'NOTAM' } }
+    const res = { EFTSAM58: { active: false, becomingActive: false, alwaysActive: false } }
+    const r = here([area('R', 'EFR95 HÄLVÄLÄ', { activation: 'unknown' }), area('TSA', 'EFTSA M58'), area('R', 'EFR96 X', { activation: 'unknown' })],
+      { areaStatus: st, reservations: res })
+    expect(r.map((a) => a.name)).toEqual(['EFR96 X'])
+  })
+  it('an area listed twice (two parts) is shown once', () => {
+    expect(here([area('D', 'EFD1'), area('D', 'EFD1')])).toEqual([{ name: 'EFD1', kind: 'D' }])
+  })
+})
+
 describe('aerial and aerodromes', () => {
   it('aerial photo info inside only', () => {
     const z = { name: 'Taipalsaaren ampuma-alue', geom: box(25.0, 62.0, 25.1, 62.1) }
     const r = evaluate(62.05, 25.05, RC, ctx([], { aerial: [z] }))
     expect(r.verdict).toBe('voit')
-    expect(r.reasons).toContain('Ilmakuvausrajoitusalue Taipalsaaren ampuma-alue – kuvaaminen vaatii Puolustusvoimien luvan')
+    expect(r.reasons).toContain('Ilmakuvausrajoitusalue Taipalsaaren ampuma-alue – älä kuvaa tai tallenna ilman Puolustusvoimien lupaa (myös FPV-tallennus)')
     expect(evaluate(61.0, 25.05, RC, ctx([], { aerial: [z] })).reasons.some((x) => x.includes('Ilmakuvaus'))).toBe(false)
     // covers: a point on the boundary counts
     expect(evaluate(62.05, 25.0, RC, ctx([], { aerial: [z] })).reasons.some((x) => x.includes('Ilmakuvaus'))).toBe(true)

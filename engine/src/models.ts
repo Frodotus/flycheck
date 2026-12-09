@@ -84,6 +84,12 @@ export interface AreaStatus {
   activity: string | null
 }
 
+/** An area in effect at the checked point (place chips); kind 'AERIAL' = aerial photography restriction. */
+export interface PlaceArea {
+  name: string
+  kind: string
+}
+
 export interface Limits {
   allowed: boolean
   maxAglM: number | null

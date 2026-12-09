@@ -638,7 +638,7 @@ function isAircraft(a: unknown): a is Aircraft {
 
 export function toWire(r: EngineMultiResult): MultiResult {
   return finite({
-    place: { density: r.place.density && { grid_id: r.place.density.gridId, residents: r.place.density.residents }, dense: r.place.dense },
+    place: { density: r.place.density && { grid_id: r.place.density.gridId, residents: r.place.density.residents }, dense: r.place.dense, areas: r.place.areas },
     shared: { verdict: r.shared.verdict, reasons: r.shared.reasons, reason_codes: r.shared.reasonCodes, stale: r.shared.stale },
     rows: r.rows.map((x) => ({
       category: x.category, label: x.label, verdict: x.verdict, reasons: x.reasons, reason_codes: x.reasonCodes,

@@ -137,7 +137,7 @@ _FI = {
     "temp_unreadable_list": lambda p: (f"Väliaikaisia alueita ei voitu lukea: "
                                        f"{', '.join(p['names'])} – tarkista NOTAM"),
     "aerial_photo": lambda p: (f"Ilmakuvausrajoitusalue {p['name']} – "
-                               "kuvaaminen vaatii Puolustusvoimien luvan"),
+                               "älä kuvaa tai tallenna ilman Puolustusvoimien lupaa (myös FPV-tallennus)"),
     "aerodrome_near": lambda p: f"Lentopaikka {_aerodrome(p)} {_dist(p['distance_m'])}",
     "stale_source": lambda p: f"Tieto puuttuu tai vanhentunut: {p['source']}",
     "density_unknown": lambda p: "Asukastiheys ei tiedossa – käytetään tiheästi asutun alueen rajoja",
@@ -213,7 +213,7 @@ _EN = {
     "temp_unreadable_list": lambda p: (f"Temporary areas could not be read: "
                                        f"{', '.join(p['names'])} – check NOTAM"),
     "aerial_photo": lambda p: (f"Aerial photography restricted area {p['name']} – "
-                               "photography needs Finnish Defence Forces permission"),
+                               "no photos or recording without Finnish Defence Forces permission (FPV recording too)"),
     "aerodrome_near": lambda p: f"Aerodrome {_aerodrome(p)} {_dist_en(p['distance_m'])}",
     "stale_source": lambda p: f"Data missing or outdated: {p['source']}",
     "density_unknown": lambda p: "Population density unknown – using the densely populated limits",

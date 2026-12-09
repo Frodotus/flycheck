@@ -17,7 +17,7 @@ describe('checkMulti', () => {
     expect(r.shared.reasonCodes.map((c) => c.code)).toEqual(['stale_source', 'sparse'])
     expect(r.shared.verdict).toBe('tarkista') // stale temporary drives every row
     expect(r.shared.stale).toEqual(['temporary'])
-    expect(r.place).toEqual({ density: { gridId: 'c1', residents: 10 }, dense: false })
+    expect(r.place).toEqual({ density: { gridId: 'c1', residents: 10 }, dense: false, areas: [] })
     expect(r.rows[2].edges).toEqual([])
   })
 
@@ -31,5 +31,9 @@ describe('checkMulti', () => {
   it('rejects unknown or no categories', () => {
     expect(() => checkMulti(62, 25, ['nope'], true, ctx())).toThrow()
     expect(() => checkMulti(62, 25, [], true, ctx())).toThrow()
+  })
+  it('place lists the areas in effect at the point', () => {
+    const r = checkMulti(62, 25, ['fpv_1_5'], true, ctx({ aerial: [{ name: 'A', geom: { type: 'Polygon', coordinates: [[[24.9, 61.9], [25.1, 61.9], [25.1, 62.1], [24.9, 62.1], [24.9, 61.9]]] } }] }))
+    expect(r.place.areas).toEqual([{ name: 'A', kind: 'AERIAL' }])
   })
 })

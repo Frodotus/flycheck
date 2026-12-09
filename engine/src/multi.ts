@@ -5,11 +5,11 @@
  */
 import { CATEGORIES, nominalMaxM, profileOf } from './categories'
 import type {
-  Aircraft, Announcement, CheckResult, Context, DensityCell, Edge, Reason, ZoneBand,
+  Aircraft, Announcement, CheckResult, Context, DensityCell, Edge, PlaceArea, Reason, ZoneBand,
 } from './models'
 import { render } from './reasons'
 import { profileLimits } from './rules'
-import { DENSE_RESIDENTS, evaluateRanked, nearestEdges, type Row, type Verdict } from './verdict'
+import { DENSE_RESIDENTS, areasHere, evaluateRanked, nearestEdges, type Row, type Verdict } from './verdict'
 
 const RANK: Record<Verdict, number> = { voit: 0, tarkista: 1, ei: 2 }
 
@@ -31,7 +31,7 @@ export interface MultiRow {
 }
 
 export interface MultiResult {
-  place: { density: DensityCell | null; dense: boolean }
+  place: { density: DensityCell | null; dense: boolean; areas: PlaceArea[] }
   shared: { verdict: Verdict; reasons: string[]; reasonCodes: Reason[]; stale: string[] }
   rows: MultiRow[]
   announcementsNear: Announcement[]
@@ -78,7 +78,7 @@ export function checkMulti(lat: number, lon: number, ids: string[], spotter: boo
     }
   }
   return {
-    place: { density: first.density, dense },
+    place: { density: first.density, dense, areas: areasHere(lat, lon, ctx) },
     shared: { verdict: worst, reasons: shared, reasonCodes: sharedPairs.map(([, c]) => c), stale: first.stale },
     rows,
     announcementsNear: first.announcementsNear,

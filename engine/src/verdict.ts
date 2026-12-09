@@ -8,7 +8,7 @@ import {
   roundHalfEven, toLonLat, toXY, type AreaGeom, type PlanarGeom, type PolygonalGeom, type XY,
 } from './geo'
 import type {
-  Aircraft, Alt, Announcement, Area, AreaStatus, CheckResult, Context, Edge, LanduseHit, Limits, NearestLimit, Profile,
+  Aircraft, Alt, Announcement, Area, AreaStatus, CheckResult, PlaceArea, Context, Edge, LanduseHit, Limits, NearestLimit, Profile,
   ZoneBand,
 } from './models'
 import { render, type Reason } from './reasons'
@@ -176,6 +176,29 @@ function rdStatus(a: Area, ctx: Context): { state: 'active' | 'becoming' | 'inac
 /** Area with no effect now: an inactive TSA (reservations) or an inactive R / D (airspaces feed). */
 function feedInactive(a: Area, ctx: Context): boolean {
   return tsaReservation(a, ctx)[0] || rdStatus(a, ctx)?.state === 'inactive'
+}
+
+/** Place chips: most restrictive kinds first; kinds not listed after these. */
+const PLACE_ORDER = ['P', 'R', 'UAS_PROHIBITING', 'UAS_RESTRICTIVE', 'TSA', 'OTHER', 'NOTAM', 'CTR', 'RMZ', 'D', 'UAS_ALLOWING']
+
+/** Every area in effect at the point (any height), then the aerial photography restrictions covering it.
+ *  Areas the live feeds report inactive, and temporary areas not yet started, are left out. */
+export function areasHere(lat: number, lon: number, ctx: Context): PlaceArea[] {
+  const rank = (k: string) => (PLACE_ORDER.includes(k) ? PLACE_ORDER.indexOf(k) : PLACE_ORDER.length)
+  const inside = ctx.areas
+    .filter((a) => inEffect(a, ctx.now) && !feedInactive(a, ctx) && !(a.temporary && temporaryActivity(a, ctx.now) === 'becoming'))
+    .filter((a) => containsArea(a, lat, lon))
+    .sort((x, y) => rank(x.kind) - rank(y.kind))
+  const out: PlaceArea[] = []
+  const seen = new Set<string>()
+  const add = (name: string, kind: string) => {
+    if (seen.has(`${kind}|${name}`)) return
+    seen.add(`${kind}|${name}`)
+    out.push({ name, kind })
+  }
+  for (const a of inside) add(a.name, a.kind)
+  for (const z of ctx.aerial) if (coversLonLat(z.geom, lat, lon)) add(z.name, 'AERIAL')
+  return out
 }
 
 function uasReason(a: Area): Reason {

@@ -33,6 +33,18 @@ describe('DetailsSheet', () => {
     expect(screen.getByText('UAS-vyöhykkeet')).toBeTruthy()
   })
 
+  it('the aerial photography restriction comes first, whatever its place in the codes', () => {
+    const aerial = 'Ilmakuvausrajoitusalue X – älä kuvaa tai tallenna ilman Puolustusvoimien lupaa (myös FPV-tallennus)'
+    const row = makeRow({ reasons: ['EFJY CTR', aerial, 'Oma'], reason_codes: [
+      { code: 'ctr_info', params: { name: 'EFJY' } }, { code: 'aerial_photo', params: { name: 'X' } }, { code: 'sparse', params: {} },
+    ] })
+    const result = makeMulti({ rows: [row] })
+    result.shared.reasons = []
+    result.shared.reason_codes = []
+    render(DetailsSheet, { result, row, status, onClose: vi.fn() })
+    expect(screen.getAllByTestId('reason')[0].textContent).toBe(aerial)
+  })
+
   it('names the selected category', () => {
     const row = makeRow({ label: 'RC ≤ 1,5 kg' })
     render(DetailsSheet, { result: makeMulti({ rows: [row] }), row, status, onClose: vi.fn() })

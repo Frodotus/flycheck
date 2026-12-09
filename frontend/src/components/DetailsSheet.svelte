@@ -24,7 +24,13 @@
     if (!result || !row) return []
     const shared = reasonTexts(result.shared.reasons, result.shared.reason_codes, $lang)
     const own = reasonTexts(row.reasons, row.reason_codes, $lang)
-    return [...shared, ...own.filter((r) => !shared.includes(r))]
+    const all = [...shared, ...own.filter((r) => !shared.includes(r))]
+    // "don't photograph or record" is easy to miss among the info lines: it goes first
+    const aerial = new Set([
+      ...shared.filter((_, i) => result.shared.reason_codes?.[i]?.code === 'aerial_photo'),
+      ...own.filter((_, i) => row.reason_codes?.[i]?.code === 'aerial_photo'),
+    ])
+    return [...all.filter((r) => aerial.has(r)), ...all.filter((r) => !aerial.has(r))]
   })
 
   const annMeta = (a: Announcement) =>

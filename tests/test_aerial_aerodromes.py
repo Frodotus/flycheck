@@ -140,7 +140,7 @@ def test_config_and_required():
 def test_aerial_reason_exact_and_no_verdict_change():
     a = parse_aerial(kmz(KML.format(pm("Taipalsaaren ampuma-alue", SQ))))
     r = evaluate(62.05, 25.05, RC, ctx(aerial=a))
-    assert "Ilmakuvausrajoitusalue Taipalsaaren ampuma-alue – kuvaaminen vaatii Puolustusvoimien luvan" in r.reasons
+    assert "Ilmakuvausrajoitusalue Taipalsaaren ampuma-alue – älä kuvaa tai tallenna ilman Puolustusvoimien lupaa (myös FPV-tallennus)" in r.reasons
     assert r.verdict == "voit"
     r = evaluate(61.0, 25.05, RC, ctx(aerial=a))
     assert not any("Ilmakuvaus" in x for x in r.reasons)
