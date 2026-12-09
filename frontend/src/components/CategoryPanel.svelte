@@ -95,6 +95,9 @@
       return `${label(r)}: ${$T('panel.noObserver', { n: Math.round(r.max_agl_m) })}`
     return ''
   })
+  function densityKind(p: MultiResult['place']): 'sparse' | 'dense' | 'unknown' {
+    return !p.density ? 'unknown' : p.dense ? 'dense' : 'sparse'
+  }
   function placeText(p: MultiResult['place']): string {
     if (!p.density) return $T('place.unknown') // dense rules apply, but we don't know it is dense
     return p.dense ? $T('place.dense') : $T('place.sparse')
@@ -123,9 +126,32 @@
     <div class="place" role="button" tabindex="0" onclick={onOpenDetails} onkeydown={placeKey}>
       <span class="dot" data-testid="status-dot"
         style="background: {view.status.color}; box-shadow: 0 0 10px {view.status.color}"></span>
-      {#if mode === 'gps'}<span class="ptext">{$T('place.gps')}</span>{:else}<span class="sr">{$T('place.point')}</span>{/if}
+      <span class="sr">{mode === 'gps' ? $T('place.gps') : $T('place.point')}</span>
+      {#if mode === 'gps'}
+        <svg class="gps" data-testid="gps-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="6.5" /><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none" />
+          <path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22" />
+        </svg>
+      {/if}
       {#if result}
-        <span class="achip" data-testid="area-chip">{placeText(result.place)}</span>
+        {@const dk = densityKind(result.place)}
+        <!-- Icon only (keeps the line short); the words are in the tooltip and for screen readers. -->
+        <span class="achip dchip" data-testid="density-chip" data-density={dk} title={placeText(result.place)}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+            {#if dk === 'dense'}
+              <path d="M3 21V9h8v12M11 21V4h10v17M2 21h20" />
+              <path d="M6 12.5h2M6 16h2M14 7.5h4M14 11h4M14 14.5h4M14 18h4" />
+            {:else if dk === 'sparse'}
+              <path d="M8 3 3.5 11H6l-3 6h10l-3-6h2.5zM8 17v4" />
+              <path d="M17 7l-3.2 5H16l-2.5 4.5h7L18 12h2.2zM17 16.5V21M2 21h20" />
+            {:else}
+              <path d="M8.8 9a3.2 3.2 0 1 1 4.5 2.9c-.8.4-1.3 1.1-1.3 2v.8" /><path d="M12 19h.01" stroke-width="2.6" />
+            {/if}
+          </svg>
+          <span class="sr">{placeText(result.place)}</span>
+        </span>
       {/if}
       {#each areas as a (a.kind + a.name)}
         <span class="achip" data-testid="area-chip" title={areaTitle(a)} style="border-color: {areaColour(a)}">
@@ -203,10 +229,11 @@
     display: inline-flex; align-items: center; gap: 4px; max-width: 14em; padding: 0 8px; font-size: 14px;
     line-height: 22px; border: 1.5px solid #9ca3af; border-radius: 999px; color: var(--fg-soft); background: var(--fill);
   }
+  .dchip { padding: 0 5px; }
   .achip .aname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .achip svg { flex: none; }
   .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin: 0 9px 0 0; }
-  .ptext { font-size: 14px; color: var(--fg-soft); white-space: nowrap; }
+  .gps { color: var(--fg-soft); }
   .line { display: block; width: 100%; padding: 6px 2px 8px; font-size: 16px; font-weight: 600; line-height: 1.3; }
   .line.warn { color: var(--warn-ink); font-size: 14px; padding: 2px 2px 6px; }
   .menu {
