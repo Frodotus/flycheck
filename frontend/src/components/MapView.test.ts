@@ -11,6 +11,7 @@ const h = vi.hoisted(() => ({
   mapRemove: null as unknown as Mock<(...a: any[]) => any>,
   easeTo: null as unknown as Mock<(...a: any[]) => any>,
   query: [] as unknown[],
+  queried: null as null | { g: unknown; layers: string[] },
   markers: [] as { lngLat?: number[]; removed: boolean }[],
   constructed: 0,
   styles: [] as unknown[],
@@ -44,8 +45,8 @@ vi.mock('maplibre-gl', () => {
     getBounds() { return h.bounds }
     getZoom() { return h.zoom }
     getCanvas() { return { style: {} } }
-    getLayer() { return h.hasLayer ? { id: 'announcements-point' } : undefined }
-    queryRenderedFeatures() { return h.query }
+    getLayer(id: string) { return h.hasLayer ? { id } : undefined }
+    queryRenderedFeatures(g: unknown, o: { layers: string[] }) { h.queried = { g, layers: o.layers }; return h.query }
     easeTo(o: unknown) { h.easeTo(o) }
     remove() { h.mapRemove() }
   }
@@ -207,11 +208,37 @@ describe('MapView', () => {
 
   it('announcement click calls onAnnouncementClick and not onTap', () => {
     const p = props()
-    h.query = [{ properties: { id: 'a1' } }]
+    h.query = [{ layer: { id: 'announcements-point' }, properties: { id: 'a1' } }]
     render(MapView, p)
     h.handlers.click({ lngLat: { lat: 1, lng: 2 }, point: { x: 1, y: 1 } })
     expect(p.onAnnouncementClick).toHaveBeenCalledWith({ id: 'a1' })
     expect(p.onTap).not.toHaveBeenCalled()
+  })
+
+  it('a tap within 10 px of a plane, obstacle or airfield opens its info; announcement > plane > obstacle > airfield', () => {
+    const onItemClick = vi.fn()
+    const p = { ...props(), onItemClick }
+    render(MapView, p)
+    const at = { lngLat: { lat: 1, lng: 2 }, point: { x: 100, y: 200 } }
+    h.query = [
+      { layer: { id: 'aerodromes-icon' }, properties: { icao: 'EFJY' } },
+      { layer: { id: 'obstacles-point' }, properties: { id: 'o1' } },
+      { layer: { id: 'traffic-plane' }, properties: { hex: 'abc' } },
+    ]
+    h.handlers.click(at)
+    expect(h.queried?.g).toEqual([[90, 190], [110, 210]])
+    expect(h.queried?.layers).toEqual(['announcements-point', 'traffic-plane', 'obstacles-point', 'aerodromes-icon'])
+    expect(onItemClick).toHaveBeenLastCalledWith({ kind: 'aircraft', props: { hex: 'abc' } })
+    h.query = h.query.slice(0, 2)
+    h.handlers.click(at)
+    expect(onItemClick).toHaveBeenLastCalledWith({ kind: 'obstacle', props: { id: 'o1' } })
+    h.query = h.query.slice(0, 1)
+    h.handlers.click(at)
+    expect(onItemClick).toHaveBeenLastCalledWith({ kind: 'aerodrome', props: { icao: 'EFJY' } })
+    expect(p.onTap).not.toHaveBeenCalled()
+    h.query = []
+    h.handlers.click(at)
+    expect(p.onTap).toHaveBeenCalledWith(1, 2)
   })
 
   it('prop updates reach markers and traffic source without recreating map', async () => {

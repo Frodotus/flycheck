@@ -17,12 +17,13 @@
   import { OBSTACLE_KINDS, obstacleImage, obstacleImageId } from '../lib/obstacleIcons'
   import { AERODROME_KINDS, aerodromeImage } from '../lib/aerodromeIcons'
   import { BLANK_STYLE } from '../lib/basemap'
+  import type { MapItem } from '../lib/mapItem'
   import { DEFAULT_LAYER_SETTINGS, type LayerSettings } from '../lib/layerSettings'
 
   type Bbox = [number, number, number, number]
   type LatLon = { lat: number; lon: number }
   let {
-    position = null, checkPoint = null, aircraft = [], settings = DEFAULT_LAYER_SETTINGS, profileMax = null, edgeOrigin = null, edges = [], showLanduse = false, focusedAnnouncement = null, mapStyle = MAP_STYLE, lightMap = false, onBaseMapError, onTap, onBoundsChange, onAnnouncementClick,
+    position = null, checkPoint = null, aircraft = [], settings = DEFAULT_LAYER_SETTINGS, profileMax = null, edgeOrigin = null, edges = [], showLanduse = false, focusedAnnouncement = null, mapStyle = MAP_STYLE, lightMap = false, onBaseMapError, onTap, onBoundsChange, onAnnouncementClick, onItemClick,
   }: {
     position?: LatLon | null
     checkPoint?: LatLon | null
@@ -38,6 +39,8 @@
     onTap: (lat: number, lon: number) => void
     onBoundsChange?: (bbox: Bbox, zoom: number) => void
     onAnnouncementClick?: (props: Record<string, unknown>) => void
+    /** A plane, obstacle or airfield was tapped. */
+    onItemClick?: (item: MapItem) => void
     /** id of the announcement whose popup is open: highlighted on the map */
     focusedAnnouncement?: string | null
     /** Base map style (URL or inline style); a change swaps it under our layers. */
@@ -57,6 +60,12 @@
   let centred = false
 
   const DRONE_PX = 20 // CSS px on the map
+  const TAP_PX = 10
+  /** Tappable map symbols, most important first. */
+  const CLICKABLE = [
+    ['announcements-point', 'announcement'], ['traffic-plane', 'aircraft'],
+    ['obstacles-point', 'obstacle'], ['aerodromes-icon', 'aerodrome'],
+  ] as const
   const ART16_PX = 22
   const OBSTACLE_PX = 18
   const AERODROME_PX = 18
@@ -191,13 +200,19 @@
     let attribClosed = false // only the first time: later the user may open it with ⓘ
     m.on('idle', () => { if (!attribClosed) { attribClosed = true; collapseAttribution(m.getContainer()) } })
     m.on('moveend', () => scheduleReload())
-    m.on('click', (e: { lngLat: { lat: number; lng: number }; point: unknown }) => {
-      const hit = m.getLayer('announcements-point')
-        ? m.queryRenderedFeatures(e.point as never, { layers: ['announcements-point'] })
+    m.on('click', (e: { lngLat: { lat: number; lng: number }; point: { x: number; y: number } }) => {
+      // a finger is not a pixel: anything drawn within TAP_PX of the tap counts, the most important first
+      const layers = CLICKABLE.map(([id]) => id).filter((id) => m.getLayer(id))
+      const { x, y } = e.point
+      const hits = layers.length
+        ? m.queryRenderedFeatures([[x - TAP_PX, y - TAP_PX], [x + TAP_PX, y + TAP_PX]] as never, { layers })
         : []
-      if (hit.length && onAnnouncementClick) {
-        onAnnouncementClick((hit[0].properties ?? {}) as Record<string, unknown>)
-        return
+      for (const [id, kind] of CLICKABLE) {
+        const f = hits.find((h) => h.layer?.id === id)
+        if (!f) continue
+        const props = (f.properties ?? {}) as Record<string, unknown>
+        if (kind === 'announcement' && onAnnouncementClick) return onAnnouncementClick(props)
+        if (kind !== 'announcement' && onItemClick) return onItemClick({ kind, props })
       }
       onTap(e.lngLat.lat, e.lngLat.lng)
     })

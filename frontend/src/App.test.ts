@@ -137,7 +137,7 @@ describe('App', () => {
 
   it('announcement click opens the popup with its contact shown (or the not-available note)', async () => {
     render(App)
-    h.query = [{ properties: {
+    h.query = [{ layer: { id: 'announcements-point' }, properties: {
       id: 'n1', start: '2026-12-07T08:00:00Z', end: '2026-12-07T10:00:00Z',
       max_alt_m: 150, radius_m: 500, description: 'Kuvauslento', type: 'drone',
     } }]

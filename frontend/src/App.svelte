@@ -7,6 +7,8 @@
   import DetailsSheet from './components/DetailsSheet.svelte'
   import AnnouncementPopup from './components/AnnouncementPopup.svelte'
   import ZonePopup from './components/ZonePopup.svelte'
+  import MapItemPopup from './components/MapItemPopup.svelte'
+  import type { MapItem } from './lib/mapItem'
   import LayerMenu from './components/LayerMenu.svelte'
   import MainMenu from './components/MainMenu.svelte'
   import Disclaimer from './components/Disclaimer.svelte'
@@ -37,6 +39,7 @@
     saveLayerSettings(s)
   }
   let announcement = $state<Record<string, unknown> | null>(null)
+  let mapItem = $state<MapItem | null>(null)
   let zonePopup = $state<ZoneBand[] | null>(null)
 
   // The altitude bar and the map floor follow the selected row.
@@ -82,12 +85,13 @@
   edgeOrigin={app.mode === 'point' ? app.point : app.gps}
   edges={row?.edges ?? []}
   showLanduse={row?.category === 'a3_c3'}
-  onTap={(lat, lon) => app.tapPoint(lat, lon)}
+  onTap={(lat, lon) => { mapItem = null; app.tapPoint(lat, lon) }}
   focusedAnnouncement={announcement ? String(announcement.id) : null}
   mapStyle={baseStyle}
   lightMap={$basemap !== 'street' || $effective === 'light'}
   onBaseMapError={() => prefs.setBasemap('street')}
-  onAnnouncementClick={(p) => { sheet = null; zonePopup = null; announcement = p }}
+  onAnnouncementClick={(p) => { sheet = null; zonePopup = null; mapItem = null; announcement = p }}
+  onItemClick={(it) => { sheet = null; zonePopup = null; announcement = null; mapItem = it }}
 />
 <CategoryPanel
   view={app.view}
@@ -111,7 +115,7 @@
   {profileMax}
   height={barH}
   bind:gauge
-  onZoneClick={({ from, to }) => { sheet = null; announcement = null; zonePopup = zonesAt(row?.zones ?? [], from, to) }}
+  onZoneClick={({ from, to }) => { sheet = null; announcement = null; mapItem = null; zonePopup = zonesAt(row?.zones ?? [], from, to) }}
 />
 <button class="layers glass" type="button" aria-label={$T('app.layers')} onclick={() => (sheet = 'layers')}>
   <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor"
@@ -137,6 +141,9 @@
 {/if}
 {#if announcement}
   <AnnouncementPopup {announcement} onClose={() => (announcement = null)} />
+{/if}
+{#if mapItem}
+  <MapItemPopup item={mapItem} onClose={() => (mapItem = null)} />
 {/if}
 {#if zonePopup?.length}
   <ZonePopup zones={zonePopup} onClose={() => (zonePopup = null)} />
