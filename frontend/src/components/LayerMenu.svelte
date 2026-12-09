@@ -2,15 +2,21 @@
   import Sheet from './Sheet.svelte'
   import { LAYER_LABELS, type LayerSettings } from '../lib/layerSettings'
   import { T, lang, setLang, type Lang } from '../lib/i18n'
+  import type { InstallState } from '../lib/install'
 
   const LANGS: Lang[] = ['fi', 'en']
 
-  let { settings, onChange, onClose, onAbout }: {
+  let { settings, onChange, onClose, onAbout, install = 'none', onInstall }: {
     settings: LayerSettings
     onChange: (s: LayerSettings) => void
     onClose: () => void
     onAbout?: () => void
+    /** 'prompt': the browser offers install; 'ios': show the Add to Home Screen hint */
+    install?: InstallState
+    onInstall?: () => void
   } = $props()
+
+  let iosHint = $state(false)
 </script>
 
 <Sheet title={$T('layers.title')} {onClose}>
@@ -32,6 +38,12 @@
         onclick={() => setLang(l)}>{$T(`lang.${l}`)}</button>
     {/each}
   </div>
+  {#if install !== 'none'}
+    <button type="button" class="about install" onclick={() => (install === 'ios' ? (iosHint = !iosHint) : onInstall?.())}>
+      {$T('layers.install')}
+    </button>
+    {#if install === 'ios' && iosHint}<p class="note">{$T('layers.installIos')}</p>{/if}
+  {/if}
   {#if onAbout}
     <button type="button" class="about" onclick={onAbout}>{$T('layers.about')}</button>
   {/if}

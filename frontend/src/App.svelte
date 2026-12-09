@@ -9,6 +9,7 @@
   import ZonePopup from './components/ZonePopup.svelte'
   import LayerMenu from './components/LayerMenu.svelte'
   import Disclaimer from './components/Disclaimer.svelte'
+  import { installer } from './lib/install'
   import AboutSheet from './components/AboutSheet.svelte'
   import { AppState, detailsStatus, rowColor } from './lib/state.svelte'
   import { barHeight, zonesAt } from './lib/altitude'
@@ -54,6 +55,7 @@
     app.locate()
     map?.recenter()
   }
+  const installState = installer.state
 </script>
 
 <svelte:window bind:innerHeight />
@@ -109,7 +111,8 @@
 {:else if sheet === 'categories'}
   <CategorySheet selected={app.categories} onChange={(ids) => app.setCategories(ids)} onClose={() => (sheet = null)} />
 {:else if sheet === 'layers'}
-  <LayerMenu settings={layers} onChange={changeLayers} onClose={() => (sheet = null)} onAbout={() => (sheet = 'about')} />
+  <LayerMenu settings={layers} onChange={changeLayers} onClose={() => (sheet = null)} onAbout={() => (sheet = 'about')}
+    install={$installState} onInstall={() => installer.install()} />
 {:else if sheet === 'about'}
   <AboutSheet onClose={() => (sheet = null)} />
 {/if}

@@ -41,3 +41,21 @@ describe('LayerMenu: about', () => {
     expect(onAbout).toHaveBeenCalled()
   })
 })
+
+describe('LayerMenu: install', () => {
+  it('no offer: no install row', () => {
+    render(LayerMenu, { settings: DEFAULT_LAYER_SETTINGS, onChange: vi.fn(), onClose: vi.fn() })
+    expect(screen.queryByRole('button', { name: 'Asenna sovellus' })).toBeNull()
+  })
+  it('browser offer: the button opens the install dialog', async () => {
+    const onInstall = vi.fn()
+    render(LayerMenu, { settings: DEFAULT_LAYER_SETTINGS, onChange: vi.fn(), onClose: vi.fn(), install: 'prompt', onInstall })
+    await fireEvent.click(screen.getByRole('button', { name: 'Asenna sovellus' }))
+    expect(onInstall).toHaveBeenCalled()
+  })
+  it('iPhone: the button shows how to add it to the home screen', async () => {
+    render(LayerMenu, { settings: DEFAULT_LAYER_SETTINGS, onChange: vi.fn(), onClose: vi.fn(), install: 'ios' })
+    await fireEvent.click(screen.getByRole('button', { name: 'Asenna sovellus' }))
+    expect(screen.getByText(/lisää sivu kotinäytölle/)).toBeTruthy()
+  })
+})
