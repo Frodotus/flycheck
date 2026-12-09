@@ -35,14 +35,14 @@
   .wrap { position: relative; flex: none; }
   .eye {
     width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
-    border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.05);
-    color: #9aa4b2; cursor: pointer; padding: 0; -webkit-tap-highlight-color: transparent;
+    border: 1px solid var(--line-strong); background: var(--fill);
+    color: var(--muted); cursor: pointer; padding: 0; -webkit-tap-highlight-color: transparent;
   }
-  .eye.on { background: rgba(74, 222, 128, 0.18); border-color: rgba(74, 222, 128, 0.6); color: #4ade80; }
-  .eye:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+  .eye.on { background: rgba(74, 222, 128, 0.18); border-color: rgba(74, 222, 128, 0.6); color: var(--ok-ink); }
+  .eye:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .flash { position: absolute; top: calc(100% + 6px); right: 0; z-index: 12; pointer-events: none; }
   .flash span {
     display: block; white-space: nowrap; padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 600;
-    color: #e8ecf1;
+    color: var(--fg);
   }
 </style>

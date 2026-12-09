@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Map as GlMap, Marker as GlMarker, AttributionControl, setWorkerUrl } from 'maplibre-gl'
   import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
-  import type { Map as MlMap, Marker } from 'maplibre-gl'
+  import type { Map as MlMap, Marker, StyleSpecification } from 'maplibre-gl'
   import 'maplibre-gl/dist/maplibre-gl.css'
   import { onMount } from 'svelte'
   import { lang } from '../lib/i18n'
@@ -14,12 +14,13 @@
   } from '../lib/layers'
   import { layerFilters, layerVisibility } from '../lib/layerFilter'
   import { droneImage } from '../lib/droneIcon'
+  import { BLANK_STYLE } from '../lib/basemap'
   import { DEFAULT_LAYER_SETTINGS, type LayerSettings } from '../lib/layerSettings'
 
   type Bbox = [number, number, number, number]
   type LatLon = { lat: number; lon: number }
   let {
-    position = null, checkPoint = null, aircraft = [], settings = DEFAULT_LAYER_SETTINGS, profileMax = null, edgeOrigin = null, edges = [], showLanduse = false, focusedAnnouncement = null, onTap, onBoundsChange, onAnnouncementClick,
+    position = null, checkPoint = null, aircraft = [], settings = DEFAULT_LAYER_SETTINGS, profileMax = null, edgeOrigin = null, edges = [], showLanduse = false, focusedAnnouncement = null, mapStyle = MAP_STYLE, lightMap = false, onBaseMapError, onTap, onBoundsChange, onAnnouncementClick,
   }: {
     position?: LatLon | null
     checkPoint?: LatLon | null
@@ -37,6 +38,12 @@
     onAnnouncementClick?: (props: Record<string, unknown>) => void
     /** id of the announcement whose popup is open: highlighted on the map */
     focusedAnnouncement?: string | null
+    /** Base map style (URL or inline style); a change swaps it under our layers. */
+    mapStyle?: string | StyleSpecification
+    /** The base map is light: overlays drawn in white switch to dark. */
+    lightMap?: boolean
+    /** The base map's tile server refused us (MML key invalid or revoked). */
+    onBaseMapError?: () => void
   } = $props()
 
   let el: HTMLDivElement
@@ -72,6 +79,7 @@
   }
 
   function setupLayers(m: MlMap) {
+    if (ready) return // the first style.load and load both arrive
     for (const [id, spec] of Object.entries(sourceSpecs())) m.addSource(id, spec)
     const img = planeImage()
     if (img && !m.hasImage(PLANE_IMAGE)) m.addImage(PLANE_IMAGE, img)
@@ -143,14 +151,27 @@
     // MapLibre 6 builds its worker file name at runtime, so Vite never emits it; point at it explicitly.
     setWorkerUrl(workerUrl)
     const m = new GlMap({
-      container: el, style: MAP_STYLE,
+      container: el, style: mapStyle,
       center: [position?.lon ?? 25.0, position?.lat ?? 60.2], zoom: 12,
       attributionControl: false,
     })
     map = m
+    appliedStyle = styleKey(mapStyle)
     centred = !!position
     m.addControl(new AttributionControl({ compact: true }))
     m.on('load', () => { setupLayers(m); scheduleReload(); collapseAttribution(m.getContainer()) })
+    m.on('error', (ev) => {
+      const e = ev as unknown as { sourceId?: string; error?: { status?: number } }
+      if (e.sourceId === 'mml' && (e.error?.status === 401 || e.error?.status === 403)) {
+        if (!keyRefused) { keyRefused = true; onBaseMapError?.() }
+        return
+      }
+      // the base style itself failed (offline, tile host down): without a style our layers never come
+      // back, so load a blank one and draw them on it; tile errors (sourceId) are not style failures
+      if (e.sourceId || ready) return
+      m.setStyle(BLANK_STYLE, { diff: false })
+      m.once('style.load', () => { setupLayers(m); scheduleReload() })
+    })
     let attribClosed = false // only the first time: later the user may open it with ⓘ
     m.on('idle', () => { if (!attribClosed) { attribClosed = true; collapseAttribution(m.getContainer()) } })
     m.on('moveend', () => scheduleReload())
@@ -172,6 +193,22 @@
       scheduleReload(what === 'feeds' ? [...FEED_LAYERS, ...failed] : null)
     })
     return () => { offData(); clearTimeout(timer); meMarker?.remove(); checkMarker?.remove(); m.remove(); map = undefined }
+  })
+
+  let appliedStyle = ''
+  let keyRefused = false // reported once per base map
+  const styleKey = (st: string | StyleSpecification) => typeof st === 'string' ? st : JSON.stringify(st)
+
+  // a new base map: swap the style, then put our sources, images and layers back with their data
+  $effect(() => {
+    const st = mapStyle, key = styleKey(st)
+    if (!map || key === appliedStyle) return
+    appliedStyle = key
+    keyRefused = false
+    const m = map
+    ready = false // filters, traffic and edges effects run again once the layers are back
+    m.setStyle(st, { diff: false })
+    m.once('style.load', () => { setupLayers(m); scheduleReload() })
   })
 
   $effect(() => {
@@ -208,6 +245,14 @@
     const f = announcementFocusFilter(focusedAnnouncement)
     map.setFilter('announcements-focus', f.point as never)
     map.setFilter('announcements-focus-line', f.line as never)
+  })
+
+  // white overlays vanish on a light base map
+  $effect(() => {
+    if (!ready || !map) return
+    const c = lightMap ? '#1f2937' : '#ffffff'
+    map.setPaintProperty('density-fill', 'fill-color', c)
+    map.setPaintProperty('announcements-focus-line', 'line-color', c)
   })
 
   // filters/visibility follow settings and profile max without re-creating the map

@@ -7,6 +7,10 @@ const COLORS: Record<Verdict, string> = { voit: '#4ade80', tarkista: '#facc15', 
 export const verdictLabel = (v: Verdict, lang?: Lang): string => t(`verdict.${v}`, {}, lang)
 export const verdictColor = (v: Verdict): string => COLORS[v]
 
+const INK: Record<string, string> = { '#4ade80': 'var(--ok-ink)', '#facc15': 'var(--warn-ink)', '#f87171': 'var(--bad-ink)' }
+/** A verdict colour used as text: darker shades on the light theme (the bright ones are unreadable on white). */
+export const ink = (colour: string): string => INK[colour] ?? colour
+
 export function formatDistance(m: number, lang?: Lang): string {
   if (m < 1000) return `${Math.round(m)} m`
   const km = (m / 1000).toFixed(1)

@@ -19,6 +19,9 @@ export class Map {
   addLayer() {}
   setFilter(id: string, f: unknown) { h.filters[id] = f }
   setLayoutProperty() {}
+  setPaintProperty() {}
+  setStyle() {}
+  once(ev: string, fn: (e?: unknown) => void) { h.handlers[ev] = fn }
   addImage() {}
   hasImage() { return false }
   getBounds() { return bounds }

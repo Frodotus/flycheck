@@ -72,10 +72,10 @@ def test_privacy_page_standalone_and_states_the_facts():
     pats = {
         "fi": [r"ei käyttäjätil", r"ei analytiikkaa", r"Open-Meteo", r"api\.flycheck\.fi", r"0,01",
                r"ei Flykille|Flykille ei|ilman sijaintiasi", r"ei tallenna", r"ei ole virallinen",
-               r"vastuu on lennättäjällä|lennättäjä", r"OpenFreeMap", r"data\.flycheck\.fi", r"IndexedDB"],
+               r"vastuu on lennättäjällä|lennättäjä", r"OpenFreeMap", r"Maanmittauslaitos", r"data\.flycheck\.fi", r"IndexedDB"],
         "en": [r"no accounts", r"no analytics", r"Open-Meteo", r"api\.flycheck\.fi", r"0\.01",
                r"never.*Flyk|not.*Flyk", r"FlyCheck itself stores", r"not an official authori[sz]ation",
-               r"pilot is responsible", r"OpenFreeMap", r"data\.flycheck\.fi", r"IndexedDB"],
+               r"pilot is responsible", r"OpenFreeMap", r"National Land Survey|Maanmittauslaitos", r"data\.flycheck\.fi", r"IndexedDB"],
     }
     for lang, ps in pats.items():
         t = page_text(lang)
@@ -160,7 +160,8 @@ def test_review_followups_wording_and_adsb_ip_claim():
 def test_data_safety_lists_every_https_host():
     ds = (STORE / "play-data-safety.md").read_text(encoding="utf-8")
     line = re.search(r"Encrypted in transit:[^\n]*", ds).group(0)
-    for host in ("Open-Meteo", "api.flycheck.fi", "data.flycheck.fi", "flycheck.fi", "flyk.com", "map tile"):
+    for host in ("Open-Meteo", "api.flycheck.fi", "data.flycheck.fi", "flycheck.fi", "flyk.com", "map tile",
+                 "Maanmittauslaitos"):
         assert host in line, host
 
 

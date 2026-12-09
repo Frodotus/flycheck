@@ -67,6 +67,7 @@ jobs:
             echo "No ANDROID_KEYSTORE_BASE64 secret: the APK is signed with the runner's debug key."
           fi
       - env:
+          VITE_MML_KEY: ${{ secrets.MML_API_KEY }}
           FLYCHECK_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
           if [ -f "$RUNNER_TEMP/flycheck-android.p12" ]; then
@@ -133,6 +134,7 @@ jobs:
           test -n "$ANDROID_KEYSTORE_BASE64" || { echo "the ANDROID_KEYSTORE_BASE64 secret is not set" >&2; exit 1; }
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/flycheck-android.p12"
       - env:
+          VITE_MML_KEY: ${{ secrets.MML_API_KEY }}
           FLYCHECK_ANDROID_KEYSTORE: ${{ runner.temp }}/flycheck-android.p12
           FLYCHECK_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: NDK_HOME="$ANDROID_NDK_LATEST_HOME" npm --prefix apps/tauri run tauri -- android build --aab --target aarch64 --target x86_64 --config "{\"bundle\":{\"android\":{\"versionCode\":$((100000 + GITHUB_RUN_NUMBER))}}}"
@@ -211,6 +213,7 @@ jobs:
           done
       # Team FD3HR66A69 is in tauri.conf.json (bundle.iOS.developmentTeam).
       - env:
+          VITE_MML_KEY: ${{ secrets.MML_API_KEY }}
           IOS_CERTIFICATE: ${{ secrets.IOS_CERTIFICATE }}
           IOS_CERTIFICATE_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
           IOS_MOBILE_PROVISION: ${{ secrets.IOS_MOBILE_PROVISION }}

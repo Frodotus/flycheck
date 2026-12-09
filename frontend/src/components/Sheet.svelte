@@ -30,9 +30,9 @@
     border-radius: 20px 20px 0 0; border-bottom: none; outline: none;
     padding: 10px 18px calc(36px + env(safe-area-inset-bottom));
   }
-  .grip { width: 40px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.25); margin: 0 auto 6px; }
+  .grip { width: 40px; height: 4px; border-radius: 2px; background: var(--line-bold); margin: 0 auto 6px; }
   .close {
     position: absolute; top: 8px; right: 8px; width: 44px; height: 44px;
-    background: none; border: none; color: #9aa4b2; font-size: 18px; cursor: pointer;
+    background: none; border: none; color: var(--muted); font-size: 18px; cursor: pointer;
   }
 </style>

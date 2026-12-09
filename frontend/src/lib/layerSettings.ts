@@ -25,6 +25,13 @@ export const DEFAULT_LAYER_SETTINGS: LayerSettings = {
 }
 
 /** Menu rows in display order; labels are fixed by design.md §13/§14. */
+/** Layer menu sections (i18n key `layers.group.<id>`); showAll sits below them. */
+export const LAYER_GROUPS: Array<['air' | 'ground' | 'flights', Array<keyof LayerSettings>]> = [
+  ['air', ['uas', 'pr', 'd', 'tsa', 'ctr', 'temporary']],
+  ['ground', ['aerodromes', 'obstacles', 'powerlines', 'landuse', 'density', 'aerial']],
+  ['flights', ['announcements', 'traffic']],
+]
+
 export const LAYER_LABELS: Array<[keyof LayerSettings, string]> = [
   ['uas', 'UAS-vyöhykkeet'],
   ['pr', 'P/R-alueet'],
@@ -40,7 +47,7 @@ export const LAYER_LABELS: Array<[keyof LayerSettings, string]> = [
   ['density', 'Tiheästi asutut'],
   ['announcements', 'Lennätysilmoitukset'],
   ['traffic', 'Liikenne'],
-  ['showAll', 'Näytä kaikki alueet'],
+  ['showAll', 'Näytä myös korkeutesi yläpuolella olevat alueet'],
 ]
 
 export function loadLayerSettings(): LayerSettings {

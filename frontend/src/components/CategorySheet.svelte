@@ -40,11 +40,11 @@
 
 <style>
   h2 { margin: 4px 0 4px; font-size: 20px; }
-  h3 { margin: 16px 0 4px; font-size: 13px; color: #9aa4b2; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-  .hint { margin: 0 0 4px; color: #9aa4b2; font-size: 13px; }
+  h3 { margin: 16px 0 4px; font-size: 13px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .hint { margin: 0 0 4px; color: var(--muted); font-size: 13px; }
   .opt {
     display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 0 6px; font-size: 16px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06); cursor: pointer;
+    border-bottom: 1px solid var(--line); cursor: pointer;
   }
   .opt input { width: 24px; height: 24px; accent-color: #4ade80; margin: 0; flex: none; }
   .opt input:disabled { opacity: 0.6; }

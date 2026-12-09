@@ -6,6 +6,10 @@ import { CATEGORY_IDS, CATEGORY_LABELS } from '../lib/categories'
 afterEach(cleanup)
 
 describe('CategorySheet', () => {
+  it('is titled like the "Tyypit" chip that opens it', () => {
+    render(CategorySheet, { selected: ['fpv_1_5'], onChange: vi.fn(), onClose: vi.fn() })
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('Lennokkityypit')
+  })
   it('lists 13 categories in canonical order under SIL16 and Avoin', () => {
     render(CategorySheet, { selected: ['fpv_1_5'], onChange: vi.fn(), onClose: vi.fn() })
     const boxes = screen.getAllByRole('checkbox')

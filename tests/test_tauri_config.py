@@ -50,8 +50,12 @@ def test_csp():
     assert sorted(p["connect-src"]) == sorted([
         "'self'", "https://data.flycheck.fi", "https://api.flycheck.fi",
         "https://api.open-meteo.com", "https://flyk.com",
-        "https://tiles.openfreemap.org", "ipc:", "https://ipc.localhost",
+        "https://tiles.openfreemap.org", "https://avoin-karttakuva.maanmittauslaitos.fi",
+        "ipc:", "https://ipc.localhost",
     ])
+    # raster base-map tiles (MML maastokartta / ortokuva) are fetched, then drawn from blobs
+    assert sorted(p["img-src"]) == sorted(["'self'", "data:", "blob:", "https://tiles.openfreemap.org",
+                                           "https://avoin-karttakuva.maanmittauslaitos.fi"])
     # MapLibre's worker is a same-origin module (setWorkerUrl); blob: is its cross-origin fallback.
     assert sorted(p["worker-src"]) == ["'self'", "blob:"]
     assert p["style-src"] == ["'self'"]

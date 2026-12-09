@@ -33,5 +33,5 @@
   li { display: flex; gap: 10px; align-items: flex-start; }
   .sw { width: 12px; height: 12px; border-radius: 3px; margin-top: 4px; flex: none; }
   .name { font-weight: 700; }
-  .muted { color: #9aa4b2; }
+  .muted { color: var(--muted); }
 </style>

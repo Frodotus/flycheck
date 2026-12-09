@@ -40,12 +40,12 @@
 </Sheet>
 
 <style>
-  h2 { margin: 4px 0 10px; font-size: 18px; color: #c4b5fd; }
+  h2 { margin: 4px 0 10px; font-size: 18px; color: var(--violet); }
   .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 0; }
-  .kv dt { color: #9aa4b2; }
+  .kv dt { color: var(--muted); }
   .kv dd { margin: 0; font-weight: 700; }
   .desc { margin: 12px 0; }
   .contact { margin-top: 12px; font-size: 16px; display: grid; gap: 6px; }
-  .contact a { color: #93c5fd; font-weight: 700; font-size: 18px; min-height: 44px; display: inline-flex; align-items: center; }
-  .err { color: #f87171; }
+  .contact a { color: var(--link); font-weight: 700; font-size: 18px; min-height: 44px; display: inline-flex; align-items: center; }
+  .err { color: var(--bad-ink); }
 </style>

@@ -61,3 +61,13 @@ describe('shortReason', () => {
     expect(shortReason(null)).toBe('')
   })
 })
+
+describe('ink: verdict colours as text follow the theme', () => {
+  it('maps the three verdict colours to theme variables, passes others through', async () => {
+    const { ink } = await import('./format')
+    expect(ink('#4ade80')).toBe('var(--ok-ink)')
+    expect(ink('#facc15')).toBe('var(--warn-ink)')
+    expect(ink('#f87171')).toBe('var(--bad-ink)')
+    expect(ink('#9aa4b2')).toBe('#9aa4b2')
+  })
+})

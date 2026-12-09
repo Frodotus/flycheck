@@ -50,9 +50,9 @@
   p { margin: 0 0 8px; line-height: 1.45; font-size: 14px; }
   .lead { opacity: 0.8; }
   ul { list-style: none; margin: 0; padding: 0; }
-  li { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-top: 1px solid rgba(255, 255, 255, 0.1);
+  li { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-top: 1px solid var(--line);
     font-size: 14px; }
-  a { color: #60a5fa; }
+  a { color: var(--accent); }
   .name { font-weight: 700; }
   .use, .licence { opacity: 0.8; }
 </style>

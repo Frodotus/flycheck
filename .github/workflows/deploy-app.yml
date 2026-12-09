@@ -37,6 +37,9 @@ jobs:
       - name: Production build (data.flycheck.fi, api.flycheck.fi/traffic)
         run: npm run build
         working-directory: frontend
+        env:
+          # Maanmittauslaitos open WMTS key (maastokartta, ortokuva); empty → the street map only
+          VITE_MML_KEY: ${{ secrets.MML_API_KEY }}
       - name: Tests (after the build, pwa.test reads dist/)
         run: npm test
         working-directory: frontend

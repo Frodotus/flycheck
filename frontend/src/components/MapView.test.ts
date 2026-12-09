@@ -13,18 +13,23 @@ const h = vi.hoisted(() => ({
   query: [] as unknown[],
   markers: [] as { lngLat?: number[]; removed: boolean }[],
   constructed: 0,
+  styles: [] as unknown[],
+  ctorStyle: undefined as unknown,
   hasLayer: true,
   workerUrl: undefined as string | undefined,
   workerSetBeforeMap: false,
   filters: {} as Record<string, unknown>,
   layout: {} as Record<string, unknown>,
+  paint: {} as Record<string, unknown>,
   attrOpts: undefined as unknown,
 }))
 
 vi.mock('maplibre-gl', () => {
   class Map {
-    constructor() { h.workerSetBeforeMap = h.workerUrl !== undefined; h.handlers = {}; h.sources = {}; h.markers = []; h.constructed++; h.mapRemove = vi.fn(); h.easeTo = vi.fn() }
+    constructor(o: { style: unknown }) { h.ctorStyle = o.style; h.styles = []; h.workerSetBeforeMap = h.workerUrl !== undefined; h.handlers = {}; h.sources = {}; h.markers = []; h.constructed++; h.mapRemove = vi.fn(); h.easeTo = vi.fn() }
     on(ev: string, fn: (e?: unknown) => void) { h.handlers[ev] = fn }
+    once(ev: string, fn: (e?: unknown) => void) { h.handlers[ev] = fn }
+    setStyle(s: unknown) { h.styles.push(s); h.sources = {} }
     getContainer() { return document.createElement("div") }
     off() {}
     addControl() {}
@@ -33,6 +38,7 @@ vi.mock('maplibre-gl', () => {
     addLayer() {}
     setFilter(id: string, f: unknown) { h.filters[id] = f }
     setLayoutProperty(id: string, k: string, v: unknown) { h.layout[id + ':' + k] = v }
+    setPaintProperty(id: string, k: string, v: unknown) { h.paint[id + ':' + k] = v }
     addImage() {}
     hasImage() { return false }
     getBounds() { return h.bounds }
@@ -336,5 +342,84 @@ describe('MapView', () => {
     h.handlers.moveend()
     vi.advanceTimersByTime(400)
     expect(vi.mocked(getLayer).mock.calls.map((c) => c[0])).not.toContain('landuse')
+  })
+
+  it('starts with the given base style and swaps it once when it changes, re-adding our layers and data', async () => {
+    const p = { ...props(), mapStyle: 'street-a', aircraft: [{ icao24: 'x', lat: 60, lon: 24 } as never] }
+    const r = render(MapView, p)
+    expect(h.ctorStyle).toBe('street-a')
+    h.handlers.load()
+    vi.advanceTimersByTime(400)
+    await tick()
+    vi.mocked(getLayer).mockClear()
+    await r.rerender({ ...p, mapStyle: 'topo-b' })
+    await tick()
+    expect(h.styles).toEqual(['topo-b'])
+    expect(h.sources).toEqual({}) // the old style's sources are gone until the new style loads
+    h.handlers['style.load']()
+    await tick()
+    expect(Object.keys(h.sources)).toContain('traffic')
+    expect(h.sources.traffic.setData).toHaveBeenCalled() // traffic re-drawn without waiting for new data
+    vi.advanceTimersByTime(400)
+    expect(vi.mocked(getLayer).mock.calls.map((c) => c[0])).toContain('uas') // fetched layers re-drawn
+    await r.rerender({ ...p, mapStyle: 'topo-b' })
+    await tick()
+    expect(h.styles).toEqual(['topo-b']) // same style: no swap
+  })
+
+  it('a base style that fails to load (offline): falls back to a blank style and brings our layers back', async () => {
+    const p = { ...props(), mapStyle: 'street-a' }
+    const r = render(MapView, p)
+    h.handlers.load()
+    await tick()
+    await r.rerender({ ...p, mapStyle: 'street-b' })
+    await tick()
+    h.handlers.error({ error: new Error('Failed to fetch') }) // style error: no sourceId
+    expect(h.styles).toHaveLength(2)
+    expect((h.styles[1] as { sources: object }).sources).toEqual({})
+    h.handlers['style.load']()
+    await tick()
+    expect(Object.keys(h.sources)).toContain('uas')
+  })
+
+  it('the first style failing before load also falls back', async () => {
+    render(MapView, { ...props(), mapStyle: 'street-a' })
+    h.handlers.error({ error: new Error('Failed to fetch') })
+    expect((h.styles[0] as { sources: object }).sources).toEqual({})
+    h.handlers['style.load']()
+    await tick()
+    expect(Object.keys(h.sources)).toContain('uas')
+  })
+
+  it('tile errors and errors once the layers are up do not swap the style', async () => {
+    render(MapView, { ...props(), mapStyle: 'street-a' })
+    h.handlers.error({ sourceId: 'density', error: new Error('x') })
+    h.handlers.load()
+    await tick()
+    h.handlers.error({ error: new Error('glyphs') })
+    expect(h.styles).toEqual([])
+  })
+
+  it('the MML server refusing the key reports it (once) so the app can go back to the street map', async () => {
+    const onBaseMapError = vi.fn()
+    render(MapView, { ...props(), mapStyle: 'topo', onBaseMapError })
+    h.handlers.load()
+    await tick()
+    h.handlers.error({ sourceId: 'mml', error: { status: 401, message: 'Unauthorized' } })
+    h.handlers.error({ sourceId: 'mml', error: { status: 401, message: 'Unauthorized' } })
+    h.handlers.error({ sourceId: 'mml', error: { status: 404, message: 'no tile here' } })
+    expect(onBaseMapError).toHaveBeenCalledTimes(1)
+  })
+
+  it('density shading and the focus outline are dark on a light base map, white on a dark one', async () => {
+    const p = { ...props(), lightMap: false }
+    const r = render(MapView, p)
+    h.handlers.load()
+    await tick()
+    expect(h.paint['density-fill:fill-color']).toBe('#ffffff')
+    await r.rerender({ ...p, lightMap: true })
+    await tick()
+    expect(h.paint['density-fill:fill-color']).toBe('#1f2937')
+    expect(h.paint['announcements-focus-line:line-color']).toBe('#1f2937')
   })
 })

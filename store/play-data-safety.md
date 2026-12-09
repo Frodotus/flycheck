@@ -5,7 +5,7 @@ App: FlyCheck (`fi.flycheck.app`). Free; no ads, no purchases, no account. Priva
 ## Overview
 
 - Does the app collect or share any of the required user data types? **Yes**: location, nothing else.
-- Encrypted in transit: **Yes** (HTTPS only; every request goes to Open-Meteo, api.flycheck.fi, data.flycheck.fi, flycheck.fi, flyk.com or the map tile server).
+- Encrypted in transit: **Yes** (HTTPS only; every request goes to Open-Meteo, api.flycheck.fi, data.flycheck.fi, flycheck.fi, flyk.com or the map tile servers: OpenFreeMap, Maanmittauslaitos).
 - Data deletion request: no mechanism is needed or offered, because there is no account or user database and FlyCheck stores no user data. Data held by third parties in their server logs expires under their policies (Open-Meteo: up to 90 days). Data on the device is removed by uninstalling the app or clearing its data.
 
 ## Location: Precise location

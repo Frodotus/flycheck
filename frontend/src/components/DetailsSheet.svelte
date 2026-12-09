@@ -1,6 +1,6 @@
 <script lang="ts">
   import Sheet from './Sheet.svelte'
-  import { formatTimeRange } from '../lib/format'
+  import { formatTimeRange, ink } from '../lib/format'
   import { T, categoryLabel, lang, reasonTexts } from '../lib/i18n'
   import type { Status } from '../lib/state.svelte'
   import type { Announcement, CategoryRow, MultiResult } from '../lib/types'
@@ -32,7 +32,7 @@
 </script>
 
 <Sheet title={$T('details.title')} {onClose}>
-  <h2 style="color: {status.color}">{status.label}</h2>
+  <h2 style="color: {ink(status.color)}">{status.label}</h2>
   {#if status.detail}<p class="detail">{status.detail}</p>{/if}
 
   {#if result}
@@ -93,17 +93,17 @@
 <style>
   .greyed { filter: grayscale(1); opacity: 0.65; }
   h2 { margin: 4px 0 6px; font-size: 20px; }
-  h3 { margin: 16px 0 6px; font-size: 13px; color: #9aa4b2; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-  .cat { margin: 0; color: #9aa4b2; font-size: 14px; }
+  h3 { margin: 16px 0 6px; font-size: 13px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .cat { margin: 0; color: var(--muted); font-size: 14px; }
   .detail { margin: 0 0 8px; }
   .reasons { margin: 8px 0; padding-left: 20px; line-height: 1.45; }
   .reasons li { margin-bottom: 4px; }
   .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 12px 0 0; }
-  .kv dt { color: #9aa4b2; }
+  .kv dt { color: var(--muted); }
   .kv dd { margin: 0; font-weight: 700; }
-  .note { margin: 8px 0 0; color: #facc15; }
+  .note { margin: 8px 0 0; color: var(--warn-ink); }
   .list { list-style: none; margin: 0; padding: 0; }
-  .list li { padding: 6px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
-  .muted { color: #9aa4b2; font-size: 13px; }
-  .warn { color: #facc15; margin: 0; }
+  .list li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .muted { color: var(--muted); font-size: 13px; }
+  .warn { color: var(--warn-ink); margin: 0; }
 </style>

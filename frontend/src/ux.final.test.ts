@@ -42,7 +42,7 @@ describe('I-1: dot never greener than the best row', () => {
     const v = viewOf(mixed())
     render(CategoryPanel, {
       view: v, mode: 'gps', spotter: false, selectedId: 'rc_1_5', onSelect: vi.fn(),
-      onToggleSpotter: vi.fn(), onOpenDetails: vi.fn(), onOpenCategories: vi.fn(),
+      onToggleSpotter: vi.fn(), onOpenDetails: vi.fn(), onOpenCategories: vi.fn(), onOpenMenu: vi.fn(),
     })
     expect(screen.getByTestId('status-dot').getAttribute('style')).toContain('#facc15')
   })
@@ -134,7 +134,7 @@ describe('M-10: a spotter-only change discards a matching-seq result', () => {
 const panel = (result: MultiResult, over: Record<string, unknown> = {}) => render(CategoryPanel, {
   view: { status: { verdict: 'voit', label: 'Voit lentää', detail: '', color: '#4ade80' }, result, offline: false, degraded: false },
   mode: 'gps', spotter: true, selectedId: null, onSelect: vi.fn(), onToggleSpotter: vi.fn(),
-  onOpenDetails: vi.fn(), onOpenCategories: vi.fn(), ...over,
+  onOpenDetails: vi.fn(), onOpenCategories: vi.fn(), onOpenMenu: vi.fn(), ...over,
 })
 
 describe('M-3: control-line row shows the line limit', () => {

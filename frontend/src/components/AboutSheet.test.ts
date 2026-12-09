@@ -12,6 +12,7 @@ const sources = () => within(screen.getByRole('list', { name: /Aineistot|Data/ }
 
 const LICENSED: [RegExp, string][] = [
   [/OpenAIP/, 'CC BY-NC 4.0'], [/OpenStreetMap/, 'ODbL 1.0'], [/Tilastokeskus|Statistics Finland/, 'CC BY 4.0'],
+  [/Maanmittauslaitos.*(Maastokartta|Topographic)/, 'CC BY 4.0'],
 ]
 const NAMED = [/Traficom/, /Fintraffic/, /Puolustusvoimat/, /Flyk/, /Open-Meteo/, /adsb\.lol/]
 
@@ -20,7 +21,7 @@ describe('AboutSheet', () => {
     lang.set(l)
     open()
     const items = sources()
-    expect(items).toHaveLength(9)
+    expect(items).toHaveLength(10)
     for (const [name, licence] of LICENSED) {
       const item = items.find((x) => name.test(x))
       expect(item, String(name)).toBeDefined()

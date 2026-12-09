@@ -21,6 +21,7 @@ export const SOURCES: DataSource[] = [
   { id: 'puolustusvoimat', provider: { key: 'about.provider.puolustusvoimat' }, url: 'https://puolustusvoimat.fi/',
     licence: null },
   { id: 'osm', provider: 'OpenStreetMap', url: 'https://www.openstreetmap.org/copyright', licence: ODBL },
+  { id: 'mml', provider: 'Maanmittauslaitos', url: 'https://www.maanmittauslaitos.fi/', licence: CC_BY },
   { id: 'statfi', provider: { key: 'about.provider.statfi' }, url: 'https://stat.fi/', licence: CC_BY },
   { id: 'flyk', provider: 'Flyk', url: 'https://flyk.com/', licence: null },
   { id: 'openmeteo', provider: 'Open-Meteo', url: 'https://open-meteo.com/', licence: CC_BY },

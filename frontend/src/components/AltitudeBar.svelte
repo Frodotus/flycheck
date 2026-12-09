@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { ink } from '../lib/format'
   // Right-edge gauge: free airspace in the verdict colour, the zones above the checked point drawn in their map colours,
   // their floor/ceiling heights as small labels, ONE marker + number for max_agl_m,
   // a hatch above the profile's own maximum, and a plane icon when traffic is near.
@@ -49,7 +50,7 @@
     {/each}
     {#if maxAgl != null}
       <div class="mk" data-testid="alt-marker" style="bottom: {pct}%">
-        <span class="n glass" style="color: {color}">{Math.round(maxAgl)} m</span>
+        <span class="n glass" style="color: {ink(color)}">{Math.round(maxAgl)} m</span>
       </div>
     {:else}
       <span class="n none glass">–</span>
@@ -74,7 +75,7 @@
   .track { position: absolute; left: 0; right: 0; top: 24px; bottom: 14px; }
   .gbar {
     position: absolute; left: 16px; top: 0; bottom: 0; width: 8px; border-radius: 4px; overflow: hidden;
-    background: rgba(255, 255, 255, 0.12);
+    background: var(--track);
   }
   .seg { position: absolute; left: 0; right: 0; opacity: 0.9; }
   .above {
@@ -86,15 +87,15 @@
     position: absolute; left: 0; right: 0; min-height: 16px;
     padding: 0; margin: 0; border: none; background: transparent; cursor: pointer; z-index: 2;
   }
-  .hit:focus-visible { outline: 2px solid #fff; border-radius: 4px; }
+  .hit:focus-visible { outline: 2px solid var(--sel); border-radius: 4px; }
   .zl {
     position: absolute; right: 2px; transform: translateY(50%);
-    font-size: 9px; line-height: 1; color: #cbd5e1; text-shadow: 0 1px 2px #000;
+    font-size: 9px; line-height: 1; color: var(--fg-soft); text-shadow: var(--label-shadow);
   }
-  .mk { position: absolute; left: 8px; right: 8px; height: 2px; background: #fff; transform: translateY(1px); z-index: 1; }
+  .mk { position: absolute; left: 8px; right: 8px; height: 2px; background: var(--sel); transform: translateY(1px); z-index: 1; }
   .n {
     position: absolute; right: 36px; top: 50%; transform: translateY(-50%);
     font-size: 12px; font-weight: 700; padding: 2px 6px; border-radius: 6px; white-space: nowrap;
   }
-  .none { top: 50%; color: #9aa4b2; }
+  .none { top: 50%; color: var(--muted); }
 </style>

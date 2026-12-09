@@ -6,6 +6,7 @@ import CategoryPanel from '../components/CategoryPanel.svelte'
 import CategorySheet from '../components/CategorySheet.svelte'
 import DetailsSheet from '../components/DetailsSheet.svelte'
 import LayerMenu from '../components/LayerMenu.svelte'
+import MainMenu from '../components/MainMenu.svelte'
 import SpotterToggle from '../components/SpotterToggle.svelte'
 import { DEFAULT_LAYER_SETTINGS } from './layerSettings'
 import { deriveView } from './state.svelte'
@@ -90,14 +91,15 @@ describe('English screens', () => {
     r.place = { density: { grid_id: 'g', residents: 5000 }, dense: true }
     const { container } = render(CategoryPanel, {
       view: view(r), mode: 'gps', spotter: true, selectedId: 'fpv_1_5',
-      onSelect: vi.fn(), onToggleSpotter: vi.fn(), onOpenDetails: vi.fn(), onOpenCategories: vi.fn(),
+      onSelect: vi.fn(), onToggleSpotter: vi.fn(), onOpenDetails: vi.fn(), onOpenCategories: vi.fn(), onOpenMenu: vi.fn(),
     })
     const text = container.textContent + [...container.querySelectorAll('[aria-label]')].map((e) => e.getAttribute('aria-label')).join(' ')
     expect(text).not.toMatch(FINNISH_WORDS)
     expect(text).toContain('Your position · densely populated')
     expect(text).toContain('Restrictive UAS geographical zone X')
     expect(screen.getByRole('button', { name: '1 not allowed' })).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Categories' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Menu' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Types' }).textContent?.trim()).toBe('Types')
     expect(screen.getByRole('button', { name: 'FPV / multirotor ≤ 1.5 kg: check, 120 m' })).toBeTruthy()
   })
 
@@ -159,7 +161,8 @@ describe('switching language', () => {
     expect(screen.getByRole('dialog').getAttribute('aria-label')).toBe('Details')
   })
 
-  it('the layer menu switches the language and stores it', async () => {
+  it('the main menu switches the language and stores it; the layer menu follows', async () => {
+    render(MainMenu, { theme: 'auto', onTheme: vi.fn(), onClose: vi.fn(), onAbout: vi.fn() })
     render(LayerMenu, { settings: DEFAULT_LAYER_SETTINGS, onChange: vi.fn(), onClose: vi.fn() })
     await fireEvent.click(screen.getByRole('radio', { name: 'English' }))
     expect(get(lang)).toBe('en')

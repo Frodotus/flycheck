@@ -241,7 +241,7 @@ describe('App', () => {
     await fireEvent.click(screen.getByRole('button', { name: 'Tarkkailija' })); await flush()
     expect(vi.mocked(checkMulti).mock.calls.at(-1)!.slice(2)).toEqual([['fpv_1_5'], false])
     expect(localStorage.getItem('lennatys.spotter')).toBe('false')
-    await fireEvent.click(screen.getByRole('button', { name: 'Kategoriat' }))
+    await fireEvent.click(screen.getByRole('button', { name: 'Tyypit' }))
     await fireEvent.click(screen.getByLabelText('RC-lennokki / helikopteri ≤ 1,5 kg')); await flush()
     expect(vi.mocked(checkMulti).mock.calls.at(-1)!.slice(2)).toEqual([['fpv_1_5', 'rc_1_5'], false])
   })
@@ -251,12 +251,12 @@ describe('App: about', () => {
   beforeEach(() => { vi.useFakeTimers(); localStorage.clear(); installGeo() })
   afterEach(() => { cleanup(); vi.useRealTimers() })
 
-  it('the layer menu opens the About sheet (privacy and licences)', async () => {
+  it('the main menu opens the About sheet (privacy and licences)', async () => {
     render(App)
-    await fireEvent.click(screen.getByRole('button', { name: 'Karttatasot' }))
-    await fireEvent.click(screen.getByRole('button', { name: 'Tietoja ja lisenssit' }))
+    await fireEvent.click(screen.getByRole('button', { name: 'Valikko' }))
+    await fireEvent.click(screen.getByRole('button', { name: 'Tietoja ja tietosuoja' }))
     expect(screen.getByRole('heading', { name: 'Tietoja' })).toBeTruthy()
     expect(screen.getByRole('region', { name: 'Yksityisyys' })).toBeTruthy()
-    expect(screen.queryByRole('checkbox')).toBeNull() // replaced the layer menu
+    expect(screen.queryByRole('radiogroup', { name: 'Teema' })).toBeNull() // replaced the main menu
   })
 })

@@ -26,7 +26,7 @@ function view(result: MultiResult | null, over: Partial<View> = {}): View {
 function props(result: MultiResult | null, over: Record<string, unknown> = {}) {
   return {
     view: view(result), mode: 'gps' as const, spotter: true, selectedId: 'rc_1_5',
-    onSelect: vi.fn(), onToggleSpotter: vi.fn(), onOpenDetails: vi.fn(), onOpenCategories: vi.fn(), ...over,
+    onSelect: vi.fn(), onToggleSpotter: vi.fn(), onOpenDetails: vi.fn(), onOpenCategories: vi.fn(), onOpenMenu: vi.fn(), ...over,
   }
 }
 
@@ -142,13 +142,29 @@ describe('CategoryPanel', () => {
     expect(screen.getByText('Tarkistetaan…')).toBeTruthy()
   })
 
-  it('Kategoriat button is in the header and opens the picker', async () => {
+  it('the ☰ button in the header opens the main menu', async () => {
     const p = props(makeMulti({ rows: [voit] }))
     const { container } = render(CategoryPanel, p)
-    const btn = screen.getByRole('button', { name: 'Kategoriat' })
+    const btn = screen.getByRole('button', { name: 'Valikko' })
     expect(container.querySelector('.hd')!.contains(btn)).toBe(true)
     await fireEvent.click(btn)
+    expect(p.onOpenMenu).toHaveBeenCalled()
+    expect(p.onOpenCategories).not.toHaveBeenCalled()
+  })
+
+  it('a "Tyypit" chip after the category chips opens the type picker', async () => {
+    const p = props(makeMulti({ rows: [voit] }))
+    const { container } = render(CategoryPanel, p)
+    const btn = screen.getByRole('button', { name: 'Tyypit' })
+    expect(btn.textContent?.trim()).toBe('Tyypit')
+    expect(container.querySelector('.chips')!.lastElementChild).toBe(btn)
+    await fireEvent.click(btn)
     expect(p.onOpenCategories).toHaveBeenCalled()
+  })
+
+  it('the "Tyypit" chip is there before the first answer too', () => {
+    render(CategoryPanel, props(null))
+    expect(screen.getByRole('button', { name: 'Tyypit' })).toBeTruthy()
   })
 
   it('spotter toggle is wired', async () => {
@@ -156,5 +172,12 @@ describe('CategoryPanel', () => {
     render(CategoryPanel, p)
     await fireEvent.click(screen.getByRole('button', { name: 'Tarkkailija' }))
     expect(p.onToggleSpotter).toHaveBeenCalled()
+  })
+
+  it('verdict colours used as text go through the theme ink (readable on the light theme)', () => {
+    const t = makeRow({ category: 'fpv_1_5', verdict: 'tarkista', reason: 'X', reasons: ['X'] })
+    render(CategoryPanel, props(makeMulti({ rows: [t] }), { selectedId: 'fpv_1_5' }))
+    expect(screen.getByTestId('why').getAttribute('style')).toContain('var(--warn-ink)')
+    expect(screen.getAllByTestId('chip')[0].getAttribute('style')).toContain('color: var(--warn-ink)')
   })
 })

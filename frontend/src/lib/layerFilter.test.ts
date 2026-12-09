@@ -1,7 +1,7 @@
 import { describe, expect, it, beforeEach } from 'vitest'
 import { featureFilter } from '@maplibre/maplibre-gl-style-spec'
 import { layerFilters, layerVisibility } from './layerFilter'
-import { DEFAULT_LAYER_SETTINGS, KEY, LAYER_LABELS, loadLayerSettings, saveLayerSettings } from './layerSettings'
+import { DEFAULT_LAYER_SETTINGS, KEY, LAYER_GROUPS, LAYER_LABELS, loadLayerSettings, saveLayerSettings } from './layerSettings'
 import type { LayerSettings } from './layerSettings'
 import { flattenFloor, flattenTemporary, allLayers } from './layers'
 
@@ -148,11 +148,16 @@ describe('persistence', () => {
     localStorage.setItem(KEY, '{"d":false,"pr":"x"}')
     expect(loadLayerSettings()).toEqual(S({ d: false }))
   })
+  it('groups cover every layer once, showAll outside them', () => {
+    const grouped = LAYER_GROUPS.flatMap(([, ks]) => ks)
+    expect(new Set(grouped).size).toBe(grouped.length)
+    expect([...grouped].sort()).toEqual(LAYER_LABELS.map(([k]) => k).filter((k) => k !== 'showAll').sort())
+  })
   it('exact labels', () => {
     expect(LAYER_LABELS.map(([, l]) => l)).toEqual([
       'UAS-vyöhykkeet', 'P/R-alueet', 'Vaara-alueet (D)', 'Varatut TSA/TRA',
       'Lennonjohtoalueet (CTR)', 'Väliaikaiset alueet', 'Ilmakuvausrajoitukset', 'Lentopaikat', 'Esteet',
-      'Voimalinjat', 'Asutusalueet (A3 150 m)', 'Tiheästi asutut', 'Lennätysilmoitukset', 'Liikenne', 'Näytä kaikki alueet',
+      'Voimalinjat', 'Asutusalueet (A3 150 m)', 'Tiheästi asutut', 'Lennätysilmoitukset', 'Liikenne', 'Näytä myös korkeutesi yläpuolella olevat alueet',
     ])
   })
 })

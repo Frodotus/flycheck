@@ -13,7 +13,7 @@ DATA = [WF / "data-hourly.yml", WF / "data-daily.yml", WF / "data-monthly.yml"]
 APPS = WF / "apps.yml"
 APP_SECRETS = {"ANDROID_KEYSTORE_BASE64", "ANDROID_KEYSTORE_PASSWORD", "PLAY_SERVICE_ACCOUNT_JSON", "IOS_CERTIFICATE",
                "IOS_CERTIFICATE_PASSWORD", "IOS_MOBILE_PROVISION", "APPLE_API_KEY_P8", "APPLE_API_KEY_ID",
-               "APPLE_API_ISSUER"}
+               "APPLE_API_ISSUER", "MML_API_KEY"}
 KNOWN_SECRETS = {"CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY"} | APP_SECRETS
 
 
@@ -160,3 +160,15 @@ def test_apps_store_runs_never_cancelled():
     assert "apps-release" in c["group"] and "workflow_dispatch" in c["group"]
     # as Voultti: only push/PR runs off main are cancelled; never main, never a dispatched release
     assert c["cancel-in-progress"] == "${{ github.ref != 'refs/heads/main' && github.event_name != 'workflow_dispatch' }}"
+
+
+def test_web_and_app_builds_get_the_mml_key_from_a_secret():
+    """VITE_MML_KEY is baked into the bundle at build time; it comes only from the MML_API_KEY secret."""
+    for name in ("deploy-app.yml", "apps.yml"):
+        text = (WF / name).read_text()
+        assert re.findall(r"VITE_MML_KEY:\s*(.+)", text), name
+        for v in re.findall(r"VITE_MML_KEY:\s*(.+)", text):
+            assert v.strip() == "${{ secrets.MML_API_KEY }}", (name, v)
+    app = load(WF / "deploy-app.yml")
+    build = next(s for j in app["jobs"].values() for s in j["steps"] if s.get("run") == "npm run build")
+    assert build["env"]["VITE_MML_KEY"] == "${{ secrets.MML_API_KEY }}"

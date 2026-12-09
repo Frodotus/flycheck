@@ -1,13 +1,13 @@
 <script lang="ts">
   import SpotterToggle from './SpotterToggle.svelte'
   import { CATEGORY_SHORT, FPV_CATEGORIES } from '../lib/categories'
-  import { shortReason } from '../lib/format'
+  import { ink, shortReason } from '../lib/format'
   import { T, categoryLabel, categoryShort, lang, reasonText } from '../lib/i18n'
   import { rowDisplay, type Mode, type View } from '../lib/state.svelte'
   import type { CategoryRow, MultiResult } from '../lib/types'
 
   let {
-    view, mode, spotter, selectedId, onSelect, onToggleSpotter, onOpenDetails, onOpenCategories,
+    view, mode, spotter, selectedId, onSelect, onToggleSpotter, onOpenDetails, onOpenCategories, onOpenMenu,
     categories, bottom = $bindable(0),
   }: {
     view: View
@@ -18,6 +18,7 @@
     onToggleSpotter: () => void
     onOpenDetails: () => void
     onOpenCategories: () => void
+    onOpenMenu: () => void
     /** Ticked categories: the spotter toggle is only shown with an FPV one (omitted: shown). */
     categories?: readonly string[]
     /** Viewport y of the panel's bottom edge (px), kept current for the altitude bar. */
@@ -94,7 +95,7 @@
         style="background: {view.status.color}; box-shadow: 0 0 10px {view.status.color}"></span>
       <span class="ptext">{place}</span>
     </button>
-    <button type="button" class="cats" aria-label={$T('panel.categories')} onclick={onOpenCategories}>
+    <button type="button" class="menu" aria-label={$T('panel.menu')} onclick={onOpenMenu}>
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor"
         stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
     </button>
@@ -102,18 +103,18 @@
   </div>
 
   {#if !result}
-    <div class="line" style="color: {view.status.color}">{view.status.label}</div>
+    <div class="line" style="color: {ink(view.status.color)}">{view.status.label}</div>
   {/if}
   {#if warning}
     <button type="button" class="line warn" onclick={onOpenDetails}><span aria-hidden="true">⚠</span> <span>{warning}</span></button>
   {/if}
 
-  {#if result}
-    <div class="chips">
+  <div class="chips">
+    {#if result}
       {#each [...flyable, ...shownBlocked] as r (r.category)}
         <button type="button" class="chip" class:ei={r.verdict === 'ei'} class:sel={r.category === selected?.category}
           data-testid="chip" aria-pressed={r.category === selected?.category} aria-label={ariaOf(r)}
-          style="color: {disp(r).colour}; border-color: {disp(r).colour}"
+          style="color: {ink(disp(r).colour)}; border-color: {disp(r).colour}"
           onclick={() => onSelect(r.category)}>
           <span class="nm">{short(r)}</span> <b>{chipValue(r)}</b>
         </button>
@@ -124,9 +125,14 @@
           <b>{unfolded ? '▴' : `✗ ${blocked.length}`}</b>
         </button>
       {/if}
-    </div>
+    {/if}
+    <button type="button" class="chip types" onclick={onOpenCategories}>
+      {$T('panel.types')}
+    </button>
+  </div>
+  {#if result}
     {#if why}
-      <button type="button" class="why" data-testid="why" style="color: {disp(selected!).colour}"
+      <button type="button" class="why" data-testid="why" style="color: {ink(disp(selected!).colour)}"
         onclick={onOpenDetails}>{why}</button>
     {/if}
   {/if}
@@ -138,32 +144,33 @@
     top: calc(10px + env(safe-area-inset-top)); left: calc(10px + env(safe-area-inset-left));
     right: calc(10px + env(safe-area-inset-right));
     border-radius: 18px; padding: 8px 10px 4px 12px;
-    background: rgba(18, 22, 28, 0.92); /* a touch more opaque than the other glass: readable in sunlight */
+    background: var(--glass-strong); /* a touch more opaque than the other glass: readable in sunlight */
   }
   .greyed { filter: grayscale(1); opacity: 0.7; }
   .hd { display: flex; align-items: center; gap: 8px; }
   button { font: inherit; color: inherit; background: none; border: none; text-align: left; cursor: pointer;
     -webkit-tap-highlight-color: transparent; }
-  button:focus-visible { outline: 2px solid #60a5fa; outline-offset: -2px; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   .place { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0; }
   .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
-  .ptext { font-size: 14px; color: #c3cbd6; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ptext { font-size: 14px; color: var(--fg-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .line { display: block; width: 100%; padding: 6px 2px 8px; font-size: 16px; font-weight: 600; line-height: 1.3; }
-  .line.warn { color: #facc15; font-size: 14px; padding: 2px 2px 6px; }
-  .cats {
+  .line.warn { color: var(--warn-ink); font-size: 14px; padding: 2px 2px 6px; }
+  .menu {
     flex: none; width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center;
-    justify-content: center; padding: 0; color: #c3cbd6; border: 1px solid rgba(255, 255, 255, 0.18);
-    background: rgba(255, 255, 255, 0.05);
+    justify-content: center; padding: 0; color: var(--fg-soft); border: 1px solid var(--line-strong);
+    background: var(--fill);
   }
   .chips { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 0 6px; }
   .chip {
     display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 10px;
-    border: 1.5px solid; border-radius: 999px; background: rgba(255, 255, 255, 0.04); font-size: 14px;
+    border: 1.5px solid; border-radius: 999px; background: var(--fill); font-size: 14px;
   }
-  .chip.fold { color: #f87171; border-color: rgba(248, 113, 113, 0.6); }
-  .chip .nm { color: #e8ecf1; font-weight: 500; }
+  .chip.fold { color: var(--bad-ink); border-color: rgba(248, 113, 113, 0.6); }
+  .chip .nm { color: var(--fg); font-weight: 500; }
   .chip b { font-weight: 800; }
   .chip.ei { opacity: 0.75; background: rgba(248, 113, 113, 0.06); }
-  .chip.sel { background: rgba(255, 255, 255, 0.14); box-shadow: 0 0 0 2px #fff inset; }
+  .chip.types { color: var(--fg-soft); border: 1.5px dashed var(--line-bold); font-weight: 600; }
+  .chip.sel { background: var(--fill-strong); box-shadow: 0 0 0 2px var(--sel) inset; }
   .why { display: block; width: 100%; font-size: 14px; line-height: 1.35; padding: 0 2px 8px; }
 </style>

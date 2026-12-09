@@ -22,7 +22,7 @@ Mitä sovellus tekee
 Yksityisyys
 - Ei käyttäjätiliä, ei analytiikkaa, ei mainoksia.
 - Tarkistus tehdään puhelimessa. Jokaisen tarkistamasi pisteen (GPS-sijaintisi tai napauttamasi paikka) tarkka sijainti lähtee Open-Meteolle (maaston korkeus). Sama piste pyöristettynä 0,01 asteen tarkkuuteen (noin 1 km) lähtee FlyCheck-välittäjälle api.flycheck.fi (lähellä oleva lentoliikenne, adsb.lol).
-- Sijaintiasi ei lähetetä Flykille. FlyCheck itse ei tallenna sijaintia millekään palvelimelle, eikä välittäjä kirjaa sijainteja. Kolmannen osapuolen palvelut (Open-Meteo, OpenFreeMap, Cloudflare) saavat pyynnön IP-osoitteesi kanssa ja voivat säilyttää palvelinlokeja omien käytäntöjensä mukaan (Open-Meteo: enintään 90 vuorokautta). adsb.lol saa välittäjältä vain pyöristetyn pisteen, ei IP-osoitettasi.
+- Sijaintiasi ei lähetetä Flykille. FlyCheck itse ei tallenna sijaintia millekään palvelimelle, eikä välittäjä kirjaa sijainteja. Kolmannen osapuolen palvelut (Open-Meteo, OpenFreeMap, Maanmittauslaitos, Cloudflare) saavat pyynnön IP-osoitteesi kanssa ja voivat säilyttää palvelinlokeja omien käytäntöjensä mukaan (Open-Meteo: enintään 90 vuorokautta). adsb.lol saa välittäjältä vain pyöristetyn pisteen, ei IP-osoitettasi.
 - Kartta- ja aineistopalvelimet näkevät suunnilleen katsomasi ja tarkistamasi alueet.
 - Ladattu aineisto ja tarkistettujen pisteiden korkeudet (enintään 30 vuorokautta) säilyvät vain laitteella; sovelluksen poistaminen poistaa ne.
 
@@ -59,7 +59,7 @@ Mitä sovellus tekee
 Yksityisyys
 - Ei käyttäjätiliä, ei analytiikkaa, ei mainoksia.
 - Tarkistus tehdään puhelimessa. Jokaisen tarkistamasi pisteen (GPS-sijaintisi tai napauttamasi paikka) tarkka sijainti lähtee Open-Meteolle (maaston korkeus). Sama piste pyöristettynä 0,01 asteen tarkkuuteen (noin 1 km) lähtee FlyCheck-välittäjälle api.flycheck.fi (lähellä oleva lentoliikenne, adsb.lol).
-- Sijaintiasi ei lähetetä Flykille. FlyCheck itse ei tallenna sijaintia millekään palvelimelle, eikä välittäjä kirjaa sijainteja. Kolmannen osapuolen palvelut (Open-Meteo, OpenFreeMap, Cloudflare) saavat pyynnön IP-osoitteesi kanssa ja voivat säilyttää palvelinlokeja omien käytäntöjensä mukaan (Open-Meteo: enintään 90 vuorokautta). adsb.lol saa välittäjältä vain pyöristetyn pisteen, ei IP-osoitettasi.
+- Sijaintiasi ei lähetetä Flykille. FlyCheck itse ei tallenna sijaintia millekään palvelimelle, eikä välittäjä kirjaa sijainteja. Kolmannen osapuolen palvelut (Open-Meteo, OpenFreeMap, Maanmittauslaitos, Cloudflare) saavat pyynnön IP-osoitteesi kanssa ja voivat säilyttää palvelinlokeja omien käytäntöjensä mukaan (Open-Meteo: enintään 90 vuorokautta). adsb.lol saa välittäjältä vain pyöristetyn pisteen, ei IP-osoitettasi.
 - Kartta- ja aineistopalvelimet näkevät suunnilleen katsomasi ja tarkistamasi alueet.
 - Ladattu aineisto ja tarkistettujen pisteiden korkeudet (enintään 30 vuorokautta) säilyvät vain laitteella; sovelluksen poistaminen poistaa ne.
 

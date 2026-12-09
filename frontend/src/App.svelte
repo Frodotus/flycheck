@@ -8,8 +8,11 @@
   import AnnouncementPopup from './components/AnnouncementPopup.svelte'
   import ZonePopup from './components/ZonePopup.svelte'
   import LayerMenu from './components/LayerMenu.svelte'
+  import MainMenu from './components/MainMenu.svelte'
   import Disclaimer from './components/Disclaimer.svelte'
   import { installer } from './lib/install'
+  import { MML_KEY, availableBasemaps, prefs } from './lib/prefs'
+  import { mapStyle } from './lib/basemap'
   import AboutSheet from './components/AboutSheet.svelte'
   import { AppState, detailsStatus, rowColor } from './lib/state.svelte'
   import { barHeight, zonesAt } from './lib/altitude'
@@ -20,7 +23,7 @@
 
   const app = new AppState()
   let map = $state<ReturnType<typeof MapView>>()
-  let sheet = $state<'details' | 'layers' | 'categories' | 'about' | null>(null)
+  let sheet = $state<'details' | 'layers' | 'categories' | 'menu' | 'about' | null>(null)
   let layers = $state<LayerSettings>(loadLayerSettings())
   function changeLayers(s: LayerSettings) {
     layers = s
@@ -56,6 +59,8 @@
     map?.recenter()
   }
   const installState = installer.state
+  const { theme, effective, basemap } = prefs
+  const baseStyle = $derived(mapStyle($basemap, $effective, MML_KEY))
 </script>
 
 <svelte:window bind:innerHeight />
@@ -72,6 +77,9 @@
   showLanduse={row?.category === 'a3_c3'}
   onTap={(lat, lon) => app.tapPoint(lat, lon)}
   focusedAnnouncement={announcement ? String(announcement.id) : null}
+  mapStyle={baseStyle}
+  lightMap={$basemap !== 'street' || $effective === 'light'}
+  onBaseMapError={() => prefs.setBasemap('street')}
   onAnnouncementClick={(p) => { sheet = null; zonePopup = null; announcement = p }}
 />
 <CategoryPanel
@@ -85,6 +93,7 @@
   onToggleSpotter={() => app.toggleSpotter()}
   onOpenDetails={() => (sheet = 'details')}
   onOpenCategories={() => (sheet = 'categories')}
+  onOpenMenu={() => (sheet = 'menu')}
 />
 <AltitudeBar
   maxAgl={row?.max_agl_m ?? null}
@@ -111,7 +120,10 @@
 {:else if sheet === 'categories'}
   <CategorySheet selected={app.categories} onChange={(ids) => app.setCategories(ids)} onClose={() => (sheet = null)} />
 {:else if sheet === 'layers'}
-  <LayerMenu settings={layers} onChange={changeLayers} onClose={() => (sheet = null)} onAbout={() => (sheet = 'about')}
+  <LayerMenu settings={layers} onChange={changeLayers} onClose={() => (sheet = null)}
+    basemap={$basemap} basemaps={availableBasemaps(MML_KEY !== '')} onBasemap={(b) => prefs.setBasemap(b)} />
+{:else if sheet === 'menu'}
+  <MainMenu theme={$theme} onTheme={(t) => prefs.setTheme(t)} onClose={() => (sheet = null)} onAbout={() => (sheet = 'about')}
     install={$installState} onInstall={() => installer.install()} />
 {:else if sheet === 'about'}
   <AboutSheet onClose={() => (sheet = null)} />
@@ -130,14 +142,14 @@
     right: calc(10px + env(safe-area-inset-right));
     bottom: calc(52px + env(safe-area-inset-bottom));
     width: 52px; height: 52px; border-radius: 14px; font-size: 22px;
-    color: #9aa4b2; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center;
   }
   .layers {
     position: absolute; z-index: 5;
     right: calc(70px + env(safe-area-inset-right)); /* beside the locate button: the altitude bar sits above it */
     bottom: calc(52px + env(safe-area-inset-bottom));
-    width: 52px; height: 52px; border-radius: 14px; color: #9aa4b2; cursor: pointer;
+    width: 52px; height: 52px; border-radius: 14px; color: var(--muted); cursor: pointer;
     display: flex; align-items: center; justify-content: center;
   }
-  .locate.active { color: #60a5fa; }
+  .locate.active { color: var(--accent); }
 </style>
