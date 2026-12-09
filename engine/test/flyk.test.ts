@@ -147,6 +147,22 @@ describe('temporaryActivity over parsed areas', () => {
 })
 
 describe('unreadable features fail safe', () => {
+  it("broken shape, but the NOTAM's own polygon is good: a normal area named after the NOTAM, no warning", () => {
+    const notamRing = ring().slice(0, 4) // open ring: closed by the parser
+    const f = broken('LATERAL', 'Other', { notams: [{ id: 'B2064/26', coordinates: notamRing }] })
+    const r = parseTemporary(fc(f))
+    expect(r.unreadable).toEqual([])
+    expect(r.skipped).toEqual([])
+    expect(r.areas.map((a) => [a.id, a.name, a.kind, a.activation, a.geom.type]))
+      .toEqual([['temp-LATERAL', 'B2064/26', 'OTHER', 'active', 'Polygon']])
+    expect((r.areas[0].geom as { coordinates: number[][][] }).coordinates[0]).toEqual([...notamRing, notamRing[0]])
+  })
+  it('a NOTAM polygon that is broken too (or outside Finland) still fails safe', () => {
+    for (const coordinates of [[[LON, LAT], [LON + 0.01, LAT]], [[10, 0], [11, 0], [11, 1], [10, 0]], 'x']) {
+      const r = parseTemporary(fc(broken('LATERAL', 'Other', { notams: [{ id: 'B1', coordinates }] })))
+      expect(r.unreadable).toEqual(['LATERAL'])
+    }
+  })
   it('records code and builds hull', () => {
     const stray = [...STRAY, [10.0, 0.0]]
     const r = parseTemporary(fc(broken('EFR1919', 'TEMPO R', {}, stray), feat('OK')))

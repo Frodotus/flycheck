@@ -146,6 +146,26 @@ def _relevant_unreadable(p: dict) -> bool:
     return p.get("active") is not False or p.get("becomingActive") is True
 
 
+def _notam_polygon(p: dict):
+    """Flyk sometimes garbles a feature's shape while the NOTAM it came from carries the right
+    polygon (seen: "AREA LATERAL LIMITS" read as an area named LATERAL with text coordinates).
+    (polygon, NOTAM id or None) of the first usable ring in Finland, else None."""
+    notams = p.get("notams")
+    if not isinstance(notams, list):
+        return None
+    for n in notams:
+        if not isinstance(n, dict) or not isinstance(n.get("coordinates"), list):
+            continue
+        try:
+            g = _areal(shape({"type": "Polygon", "coordinates": [n["coordinates"]]}))
+        except Exception:  # malformed: try the next NOTAM
+            continue
+        if g is not None and not g.is_empty and _in_finland(g):
+            nid = n.get("id")
+            return g, nid if isinstance(nid, str) and nid.strip() else None
+    return None
+
+
 def parse_temporary(data: bytes) -> ParseResult:
     """Areas from the feed. Raises ValueError if the body is not a GeoJSON FeatureCollection.
     A feature with a vertex outside Finland (or otherwise unusable) is dropped and its code
@@ -174,6 +194,11 @@ def parse_temporary(data: bytes) -> ParseResult:
         except Exception as e:  # malformed feature: drop it, keep the rest
             log.warning("temporary: dropped %s (%s)", ident, type(e).__name__)
             geom = None
+        notam_name = None
+        if geom is None:
+            found = _notam_polygon(p)
+            if found is not None:
+                geom, notam_name = found
         if geom is None:
             skipped.append((ident, "unreadable"))
             if _relevant_unreadable(p):
@@ -190,7 +215,7 @@ def parse_temporary(data: bytes) -> ParseResult:
             unreadable.append(ident)  # point/line: kept as an area, but every answer must warn
         cls = p.get("airspaceclass")
         kind = _KIND.get(cls, AreaKind.NOTAM)
-        name = p.get("name") if isinstance(p.get("name"), str) and p["name"].strip() else ident
+        name = notam_name or (p.get("name") if isinstance(p.get("name"), str) and p["name"].strip() else ident)
         flag = p.get("active")
         out.append(Area(
             id=f"temp-{ident}", name=name, kind=kind, geom=geom,

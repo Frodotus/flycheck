@@ -403,6 +403,22 @@ function relevantUnreadable(p: Obj): boolean {
   return p.active !== false || p.becomingActive === true
 }
 
+/**
+ * Flyk sometimes garbles a feature's shape while the NOTAM it came from carries the right polygon
+ * (seen: "AREA LATERAL LIMITS" read as an area named LATERAL with text coordinates). The first NOTAM
+ * polygon that is a usable ring in Finland, with that NOTAM's id as the name; else null.
+ */
+function notamPolygon(p: Obj): { geom: PolygonalGeom; name: string | null } | null {
+  if (!Array.isArray(p.notams)) return null
+  for (const n of p.notams) {
+    if (!isObj(n) || !Array.isArray(n.coordinates)) continue
+    const g = readGeometry({ type: 'Polygon', coordinates: [n.coordinates] })
+    if (g !== null && isPolygonal(g) && inFinland(g))
+      return { geom: g, name: typeof n.id === 'string' && n.id.trim() ? n.id : null }
+  }
+  return null
+}
+
 /** Feed identity of a parsed area (its code, or #n for a feature without one). */
 export function temporaryIdent(a: Area): string {
   return a.code || a.id.replace(/^temp-unreadable-/, '').replace(/^temp-/, '')
@@ -443,6 +459,11 @@ export function parseTemporary(json: unknown): ParsedTemporary {
     idents.push(ident)
     let geom = isObj(f) && !badProps ? readGeometry(f.geometry) : null
     if (geom !== null && !inFinland(geom)) geom = null
+    let notamName: string | null = null
+    if (geom === null && !badProps) {
+      const n = notamPolygon(p)
+      if (n !== null) [geom, notamName] = [n.geom, n.name]
+    }
     if (geom === null) {
       skipped.push([ident, 'unreadable'])
       if (relevantUnreadable(p)) {
@@ -462,7 +483,7 @@ export function parseTemporary(json: unknown): ParsedTemporary {
     // a point/line cannot bound an area: kept (10 m tolerance) but the answer must still warn
     if (!isPolygonal(geom) && relevantUnreadable(p)) unreadable.push(ident)
     const cls = p.airspaceclass
-    const name = typeof p.name === 'string' && p.name.trim() ? p.name : ident
+    const name = notamName ?? (typeof p.name === 'string' && p.name.trim() ? p.name : ident)
     areas.push({
       id: `temp-${ident}`, name,
       kind: typeof cls === 'string' && Object.hasOwn(KIND, cls) ? KIND[cls] : 'NOTAM',

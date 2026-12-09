@@ -312,6 +312,22 @@ def broken(code="LAT", cls="TEMPO R", active=True, verts=(), **kw):
     return f
 
 
+def test_broken_shape_uses_the_notams_own_polygon():
+    notam_ring = ring()[:4]  # open ring: closed by the parser
+    r = parse_temporary(fc(broken("LATERAL", "Other", notams=[{"id": "B2064/26", "coordinates": notam_ring}])))
+    assert r.unreadable == [] and r.skipped == []
+    (a,) = r
+    assert (a.id, a.name, a.kind, a.activation, a.geom.geom_type) == \
+        ("temp-LATERAL", "B2064/26", AreaKind.OTHER, "active", "Polygon")
+    assert [list(c) for c in a.geom.exterior.coords] == [*notam_ring, notam_ring[0]]
+
+
+def test_broken_notam_polygon_still_fails_safe():
+    for coords in ([[LON, LAT], [LON + 0.01, LAT]], [[10, 0], [11, 0], [11, 1], [10, 0]], "x"):
+        r = parse_temporary(fc(broken("LATERAL", "Other", notams=[{"id": "B1", "coordinates": coords}])))
+        assert r.unreadable == ["LATERAL"]
+
+
 def test_unreadable_recorded_and_hull_built():
     stray = [LON - 0.01, LAT - 0.01], [LON + 0.01, LAT - 0.01], [LON, LAT + 0.01], [10.0, 0.0]
     r = parse_temporary(fc(broken("EFR1919", verts=stray), feat("OK")))
