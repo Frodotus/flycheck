@@ -33,6 +33,7 @@ vi.mock('maplibre-gl', () => {
     setStyle(s: unknown) { h.styles.push(s); h.sources = {} }
     getContainer() { return document.createElement("div") }
     off() {}
+    setMissingStyleImageResolver() { return this }
     addControl() {}
     addSource(id: string) { h.sources[id] = { setData: vi.fn() } }
     getSource(id: string) { return h.sources[id] }

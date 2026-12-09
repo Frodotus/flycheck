@@ -14,6 +14,7 @@ export class Map {
   on(ev: string, fn: (e?: unknown) => void) { h.handlers[ev] = fn }
   getContainer() { return document.createElement("div") }
   off() {}
+  setMissingStyleImageResolver() { return this }
   addControl() {}
   addSource() {}
   getSource() { return { setData() {} } }

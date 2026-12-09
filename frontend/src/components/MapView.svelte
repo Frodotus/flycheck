@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fillMissingImage } from '../lib/missingImage'
   import { Map as GlMap, Marker as GlMarker, AttributionControl, setWorkerUrl } from 'maplibre-gl'
   import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
   import type { Map as MlMap, Marker, StyleSpecification } from 'maplibre-gl'
@@ -208,6 +209,7 @@
     let attribClosed = false // only the first time: later the user may open it with ⓘ
     m.on('idle', () => { if (!attribClosed) { attribClosed = true; collapseAttribution(m.getContainer()) } })
     m.on('moveend', () => scheduleReload())
+    m.setMissingStyleImageResolver((id) => fillMissingImage(m, id))
     m.on('click', (e: { lngLat: { lat: number; lng: number }; point: { x: number; y: number } }) => {
       // a finger is not a pixel: anything drawn within TAP_PX of the tap counts, the most important first
       const layers = CLICKABLE.map(([id]) => id).filter((id) => m.getLayer(id))
