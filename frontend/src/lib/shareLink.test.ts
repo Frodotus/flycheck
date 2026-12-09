@@ -20,6 +20,17 @@ describe('parseLocation', () => {
     for (const u of ['/', '/#', '/#abc', '/#61.0', '/#61,25,x,y', '/?lat=61', '/#91,25', '/#48.85,2.35', '/#61,NaN', '/?q=Helsinki'])
       expect(p(u), u).toBeNull()
   })
+  it('toimintailmoitus circle: r + metres, with or without a zoom', () => {
+    expect(p('/#61.0136,25.465,r1300')).toEqual({ lat: 61.0136, lon: 25.465, zoom: null, radiusM: 1300 })
+    expect(p('/#61.0136,25.465,14,r1300')).toEqual({ lat: 61.0136, lon: 25.465, zoom: 14, radiusM: 1300 })
+    expect(p('/#61.0136,25.465,r1349')).toMatchObject({ radiusM: 1300 }) // 100 m steps
+  })
+  it('a circle out of range (or unreadable) is dropped, not the point', () => {
+    expect(p('/#61,25,r50')).toEqual({ lat: 61, lon: 25, zoom: null })
+    expect(p('/#61,25,r20000')).toEqual({ lat: 61, lon: 25, zoom: null })
+    expect(p('/#61,25,rx')).toEqual({ lat: 61, lon: 25, zoom: null })
+    expect(p('/#61,25,14,r1000,9')).toBeNull()
+  })
   it('zoom out of range is dropped, not the point', () => {
     expect(p('/#61,25,40')).toEqual({ lat: 61, lon: 25, zoom: null })
   })
@@ -29,6 +40,11 @@ describe('link building', () => {
   it('5 decimals (~1 m), in the hash so it never reaches a server', () => {
     expect(linkHash(61.0136, 25.465)).toBe('#61.01360,25.46500')
     expect(shareUrl('https://flycheck.fi', 61.013604, 25.4649999)).toBe('https://flycheck.fi/#61.01360,25.46500')
+  })
+  it('the circle rides along as r + metres', () => {
+    expect(linkHash(61.0136, 25.465, 1300)).toBe('#61.01360,25.46500,r1300')
+    expect(linkHash(61.0136, 25.465, null)).toBe('#61.01360,25.46500')
+    expect(shareUrl('https://flycheck.fi', 61.0136, 25.465, 500)).toBe('https://flycheck.fi/#61.01360,25.46500,r500')
   })
 })
 
@@ -49,6 +65,11 @@ describe('shareLocation', () => {
     const writeText = vi.fn(async () => {})
     expect(await shareLocation(at, 'https://flycheck.fi', { clipboard: { writeText } } as unknown as Navigator)).toBe('copied')
     expect(writeText).toHaveBeenCalledWith('https://flycheck.fi/#61.01360,25.46500')
+  })
+  it('a drawn circle is shared too', async () => {
+    const writeText = vi.fn(async () => {})
+    await shareLocation({ ...at, radiusM: 1300 }, 'https://flycheck.fi', { clipboard: { writeText } } as unknown as Navigator)
+    expect(writeText).toHaveBeenCalledWith('https://flycheck.fi/#61.01360,25.46500,r1300')
   })
   it('share fails for another reason: fall back to copying; neither works: failed', async () => {
     const writeText = vi.fn(async () => {})

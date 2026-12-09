@@ -61,14 +61,17 @@
 
   onMount(() => {
     app.start(linked ? { point: linked } : {})
+    if (linked?.radiusM) app.setCircle(linked.radiusM, true)
     // Only the #hash changing (a link pasted or clicked while the app is open) reloads nothing: follow it here.
     const onHash = () => {
       const l = parseLocation(new URL(location.href))
       if (!l) return
       const p = app.mode === 'point' ? app.point : null
-      if (p && linkHash(p.lat, p.lon) === linkHash(l.lat, l.lon)) return // already there (or our own address-bar update)
+      if (p && linkHash(p.lat, p.lon, app.circleRadius) === linkHash(l.lat, l.lon, l.radiusM)) return // already there (or our own address-bar update)
       mapItem = null
       app.tapPoint(l.lat, l.lon)
+      if (l.radiusM) app.setCircle(l.radiusM, true)
+      else app.clearCircle()
       map?.showPoint(l.lat, l.lon, l.zoom)
     }
     window.addEventListener('hashchange', onHash)
@@ -84,7 +87,7 @@
     const p = app.mode === 'point' ? app.point : null
     const u = new URL(location.href)
     for (const k of LINK_PARAMS) u.searchParams.delete(k)
-    u.hash = p ? linkHash(p.lat, p.lon) : ''
+    u.hash = p ? linkHash(p.lat, p.lon, app.circleRadius) : ''
     const next = u.pathname + u.search + u.hash
     if (next !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', next)
   })
@@ -99,7 +102,7 @@
   async function share() {
     const t = app.target
     if (!t) return
-    const r = await shareLocation(t, location.origin)
+    const r = await shareLocation({ ...t, radiusM: app.circleRadius }, location.origin)
     if (r === 'copied') say($T('share.copied'))
     else if (r === 'failed') say($T('share.failed'))
   }

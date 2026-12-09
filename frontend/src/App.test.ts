@@ -56,6 +56,14 @@ describe('App', () => {
       expect(screen.getByRole('button', { name: /^Valittu piste/ })).toBeTruthy()
       expect(location.hash).toBe('#61.01360,25.46500')
     })
+    it('a link with a circle opens with that circle drawn and keeps it in the address bar', async () => {
+      history.replaceState(null, '', '/#61.01360,25.46500,r1300')
+      render(App); await flush()
+      expect(screen.getByTestId('circle-text').textContent).toBe('1,3 km – ei rajoittavia alueita')
+      expect(location.hash).toBe('#61.01360,25.46500,r1300')
+      screen.getByRole('button', { name: 'Poista ympyrä' }).click(); await flush()
+      expect(location.hash).toBe('#61.01360,25.46500')
+    })
     it('a new link while the app is open (only the #hash changes): moves to that point', async () => {
       history.replaceState(null, '', '/#61.01360,25.46500')
       render(App); await flush()
