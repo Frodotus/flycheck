@@ -483,7 +483,7 @@ export function createChecker(opts: CheckerOptions = {}): Checker {
       case 'obstacles':
         for (const o of s.obstacles())
           if (inBox(o.lon, o.lat, bbox))
-            add({ type: 'Point', coordinates: [o.lon, o.lat] }, { id: o.id, type: o.type, height_agl_m: o.heightAglM, lit: o.lit })
+            add({ type: 'Point', coordinates: [o.lon, o.lat] }, { id: o.id, type: o.type, height_agl_m: o.heightAglM, elev_msl_m: o.elevMslM, lit: o.lit })
         break
       case 'powerlines':
       case 'density':

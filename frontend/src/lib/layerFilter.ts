@@ -131,6 +131,7 @@ export function layerVisibility(s: LayerSettings, a3Selected = false): Record<st
     'aerodromes-circle': s.aerodromes,
     'aerodromes-label': s.aerodromes,
     'obstacles-point': s.obstacles,
+    'obstacles-label': s.obstacles,
     'powerlines-line': s.powerlines,
   }
 }

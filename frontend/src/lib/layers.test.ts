@@ -3,7 +3,7 @@ import { expression } from '@maplibre/maplibre-gl-style-spec'
 import {
   airspaceLayers, announcementLayers, announcementCollection, announcementFocusFilter, ART16_IMAGE, DRONE_IMAGE, bboxString, circlePolygon,
   densityLayers, trafficLayers, uasLayers, AIRSPACE_COLOURS, UAS_COLOURS, DENSITY_MIN_ZOOM,
-  temporaryLayers, aerialLayers, aerodromeLayers, obstacleLayers, powerlineLayers, allLayers, onLightMap, LIGHT_MAP_COLOURS,
+  temporaryLayers, aerialLayers, aerodromeLayers, obstacleLayers, OBSTACLE_KINDS, powerlineLayers, allLayers, onLightMap, LIGHT_MAP_COLOURS,
   layersToFetch, sourceSpecs, POWERLINES_ATTRIBUTION, SOURCES, LANDUSE_EDGE_COLOUR,
 } from './layers'
 
@@ -136,12 +136,27 @@ describe('new layer specs (design §14)', () => {
     expect(json(label.layout)).toContain('icao')
     expect(json(label.layout)).toContain('coalesce')
   })
-  it('obstacles minzoom 10, #fb923c, radius by height', () => {
-    const l = obstacleLayers()[0]
+  it('obstacles minzoom 10: an icon per type (lit variant), sized by height, never hidden by collisions', () => {
+    const l = obstacleLayers().find((x) => x.id === 'obstacles-point')!
+    expect(l.type).toBe('symbol')
     expect(l.minzoom).toBe(10)
-    expect(json(l.paint)).toContain('#fb923c')
-    expect(json(l.paint)).toContain('height_agl_m')
-    expect(json(l.paint)).toContain('lit')
+    const lay = json(l.layout)
+    for (const t of ['Wind turbine', 'Mast', 'Tower', 'Pylon', 'Pole', 'Chimney', 'Crane']) expect(lay).toContain(`"${t}"`)
+    for (const k of OBSTACLE_KINDS) expect(lay).toContain(`"${k}"`)
+    expect(lay).toContain('-lit')
+    expect(lay).toContain('height_agl_m')
+    expect(l.layout).toMatchObject({ 'icon-allow-overlap': true })
+  })
+  it('obstacle label: "130 m AGL" and "212 m MSL" from zoom 14, above the icon', () => {
+    const l = obstacleLayers().find((x) => x.id === 'obstacles-label')!
+    expect(l.type).toBe('symbol')
+    expect(l.minzoom).toBe(14)
+    const lay = json(l.layout)
+    expect(lay).toContain(' m AGL')
+    expect(lay).toContain(' m MSL')
+    expect(lay).toContain('elev_msl_m')
+    expect(l.layout).toMatchObject({ 'text-anchor': 'bottom' })
+    expect(l.paint).toMatchObject({ 'text-color': '#ffffff', 'text-halo-color': '#000000' })
   })
   it('powerlines minzoom 11, yellow, widths 1.5 / 1', () => {
     const l = powerlineLayers()[0]

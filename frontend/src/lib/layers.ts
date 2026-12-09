@@ -9,6 +9,7 @@
 //   `track`.
 // - "Hatch" for UAS prohibiting is approximated by a stronger red fill + outline
 //   (fill-pattern would need a sprite image).
+import { OBSTACLE_KINDS } from './obstacleIcons'
 import type { LayerSpecification } from 'maplibre-gl'
 import type { Edge, FeatureCollection, LayerName } from './types'
 import { formatDistance } from './format'
@@ -192,15 +193,38 @@ export function aerodromeLayers(): LayerSpecification[] {
   ]
 }
 
+export { OBSTACLE_KINDS }
+export const OBSTACLE_LABEL_MIN_ZOOM = 14
+
+/** AIS obstacle TYPE → icon kind; anything else (Building, Built structure, …) is 'other'. */
+const OBSTACLE_KIND_BY_TYPE = ['match', ['get', 'type'],
+  'Wind turbine', 'turbine',
+  ['Mast', 'Tower', 'Pylon', 'Pole'], 'mast',
+  'Chimney', 'chimney',
+  'Crane', 'crane',
+  'other']
+
 export function obstacleLayers(): LayerSpecification[] {
   return [{
-    id: 'obstacles-point', type: 'circle', source: SOURCES.obstacles, minzoom: OBSTACLES_MIN_ZOOM,
-    paint: {
-      'circle-color': ['case', ['==', ['get', 'lit'], true], OBSTACLE_LIT_COLOUR, OBSTACLE_COLOUR] as never,
-      'circle-radius': ['interpolate', ['linear'], ['coalesce', ['get', 'height_agl_m'], 100],
-        100, 3, 200, 4.5, 300, 6] as never,
-      'circle-stroke-color': '#000000', 'circle-stroke-width': 0.5, 'circle-opacity': 0.9,
+    id: 'obstacles-point', type: 'symbol', source: SOURCES.obstacles, minzoom: OBSTACLES_MIN_ZOOM,
+    layout: {
+      'icon-image': ['concat', 'obstacle-', OBSTACLE_KIND_BY_TYPE,
+        ['case', ['==', ['get', 'lit'], true], '-lit', '']] as never,
+      'icon-size': ['interpolate', ['linear'], ['coalesce', ['get', 'height_agl_m'], 100],
+        100, 0.8, 200, 1, 300, 1.2] as never,
+      'icon-allow-overlap': true, 'icon-ignore-placement': true,
     },
+  }, {
+    id: 'obstacles-label', type: 'symbol', source: SOURCES.obstacles, minzoom: OBSTACLE_LABEL_MIN_ZOOM,
+    layout: {
+      'text-field': ['concat',
+        ['to-string', ['get', 'height_agl_m']], ' m AGL',
+        ['case', ['==', ['typeof', ['get', 'elev_msl_m']], 'number'],
+          ['concat', '\n', ['to-string', ['get', 'elev_msl_m']], ' m MSL'], '']] as never,
+      'text-font': ['Noto Sans Regular'], 'text-size': 11,
+      'text-anchor': 'bottom', 'text-offset': [0, -1.1],
+    },
+    paint: { 'text-color': '#ffffff', 'text-halo-color': '#000000', 'text-halo-width': 1.2 },
   }]
 }
 

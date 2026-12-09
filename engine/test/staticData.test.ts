@@ -639,7 +639,7 @@ describe('bbox feature queries (map layers; never rule inputs)', () => {
     const obs = s.obstacles()
     expect(obs).toHaveLength(50)
     expect(obs.find((o) => o.id === 'EFINOB 10031')).toEqual({
-      id: 'EFINOB 10031', type: 'Mast', heightAglM: 108, lit: true, lat: 61.9308305888, lon: 25.7317584521,
+      id: 'EFINOB 10031', type: 'Mast', heightAglM: 108, elevMslM: 300, lit: true, lat: 61.9308305888, lon: 25.7317584521,
     })
     const bad = await open(disk({ [`${BASE}/obstacles.json`]: (o) => o.replace('Mast', 'Mest') }))
     expect(bad.obstacles()).toEqual([])

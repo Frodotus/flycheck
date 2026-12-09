@@ -140,6 +140,7 @@ export interface Obstacle {
   id: string
   type: string | null
   heightAglM: number | null
+  elevMslM: number | null
   lit: boolean | null
   lat: number
   lon: number
@@ -508,7 +509,7 @@ export class StaticData {
       const [lon, lat] = f.geometry.coordinates as number[]
       const num = (v: unknown) => (typeof v === 'number' ? v : null)
       return {
-        id: String(p.id), type: (p.type ?? null) as string | null, heightAglM: num(p.height_agl_m),
+        id: String(p.id), type: (p.type ?? null) as string | null, heightAglM: num(p.height_agl_m), elevMslM: num(p.elev_msl_m),
         lit: typeof p.lit === 'boolean' ? p.lit : null, lat, lon,
       }
     })

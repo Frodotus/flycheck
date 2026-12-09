@@ -7,7 +7,7 @@ and population density. Everything is computed on the device from published stat
 server-side piece is a small relay for air traffic. It is advisory, not a legal authority: always
 check the official sources before flying.
 
-Production: app `https://flycheck.fi`, data `https://data.flycheck.fi`, traffic relay
+Production: app [flycheck.fi](https://flycheck.fi), data `https://data.flycheck.fi`, traffic relay
 `https://api.flycheck.fi/traffic`.
 
 ## Local development

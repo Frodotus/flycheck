@@ -660,7 +660,9 @@ describe('country layers never draw empty for missing data', () => {
     await c.ready()
     expect(changes).toEqual([1])
     expect((await c.layer('airspace', [25.0, 59.9, 28.6, 62.4])).features.length).toBeGreaterThan(0)
-    expect((await c.layer('obstacles', [25.7, 61.9, 25.75, 61.95])).features.length).toBeGreaterThan(0)
+    const obs = (await c.layer('obstacles', [25.7, 61.9, 25.75, 61.95])).features
+    expect(obs.find((f) => f.properties?.id === 'EFINOB 10031')?.properties)
+      .toMatchObject({ type: 'Mast', height_agl_m: 108, elev_msl_m: 300, lit: true })
   })
 
   it('a set that does not match its manifest digest rejects (stays unavailable), the others draw', async () => {
@@ -692,7 +694,7 @@ describe('grid and obstacle layers (lazy cells; never rule inputs)', () => {
     const fc = await c.layer('obstacles', [25.7, 61.9, 25.75, 61.95])
     const o = fc.features.find((f) => f.properties!.id === 'EFINOB 10031')!
     expect(o.geometry).toEqual({ type: 'Point', coordinates: [25.7317584521, 61.9308305888] })
-    expect(o.properties).toEqual({ id: 'EFINOB 10031', type: 'Mast', height_agl_m: 108, lit: true })
+    expect(o.properties).toEqual({ id: 'EFINOB 10031', type: 'Mast', elev_msl_m: 300, height_agl_m: 108, lit: true })
     for (const f of fc.features) {
       const [lon, lat] = (f.geometry as { coordinates: number[] }).coordinates
       expect(lon >= 25.7 && lon <= 25.8 && lat >= 61.9 && lat <= 62.0).toBe(true)
