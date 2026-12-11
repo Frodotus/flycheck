@@ -48,3 +48,17 @@ describe('AnnouncementPopup', () => {
     expect(screen.queryByText(/Art\. 16/)).toBeNull()
   })
 })
+
+describe('AnnouncementPopup share', () => {
+  it('a share button next to ✕ calls onShare', async () => {
+    const onShare = vi.fn()
+    render(AnnouncementPopup, { announcement: ann, onClose: vi.fn(), onShare })
+    const b = screen.getByRole('button', { name: 'Jaa sijainti' })
+    b.click()
+    expect(onShare).toHaveBeenCalledOnce()
+  })
+  it('no onShare → no share button', () => {
+    render(AnnouncementPopup, { announcement: ann, onClose: vi.fn() })
+    expect(screen.queryByRole('button', { name: 'Jaa sijainti' })).toBeNull()
+  })
+})

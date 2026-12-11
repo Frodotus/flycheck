@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { linkHash, parseLocation, shareLocation, shareUrl } from './shareLink'
+import { announcementPoint, linkHash, parseLocation, shareLocation, shareUrl } from './shareLink'
 
 describe('parseLocation', () => {
   const p = (u: string) => parseLocation(new URL(u, 'https://flycheck.fi/'))
@@ -76,5 +76,21 @@ describe('shareLocation', () => {
     const share = vi.fn(async () => { throw new TypeError('not allowed') })
     expect(await shareLocation(at, 'https://flycheck.fi', { share, clipboard: { writeText } } as unknown as Navigator)).toBe('copied')
     expect(await shareLocation(at, 'https://flycheck.fi', {} as Navigator)).toBe('failed')
+  })
+})
+
+describe('announcementPoint', () => {
+  it('the centre of an announcement in Finland, nothing else', () => {
+    expect(announcementPoint({ id: 'n1', lat: 65.0121, lon: 25.4651, radius_m: 500, description: 'x' }))
+      .toEqual({ lat: 65.0121, lon: 25.4651 })
+  })
+  it('missing, non-numeric or outside Finland → null', () => {
+    expect(announcementPoint({ id: 'n1' })).toBeNull()
+    expect(announcementPoint({ lat: 'x', lon: 25 })).toBeNull()
+    expect(announcementPoint({ lat: null, lon: 25 })).toBeNull()
+    expect(announcementPoint({ lat: 48.85, lon: 2.35 })).toBeNull()
+  })
+  it('accepts numeric strings (map feature properties)', () => {
+    expect(announcementPoint({ lat: '61.5', lon: '23.75' })).toEqual({ lat: 61.5, lon: 23.75 })
   })
 })

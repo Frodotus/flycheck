@@ -22,7 +22,7 @@
   import type { ZoneBand } from './lib/types'
   import { disposeAppChecker } from './lib/local/app'
   import { T } from './lib/i18n'
-  import { linkHash, parseLocation, shareLocation } from './lib/shareLink'
+  import { announcementPoint, linkHash, parseLocation, shareLocation } from './lib/shareLink'
   import { loadLayerSettings, saveLayerSettings, type LayerSettings } from './lib/layerSettings'
 
   /** The web build's new-version check (main.ts); absent in tests. */
@@ -99,13 +99,17 @@
     clearTimeout(toastTimer)
     toastTimer = setTimeout(() => (toast = null), 2500)
   }
-  async function share() {
-    const t = app.target
-    if (!t) return
-    const r = await shareLocation({ ...t, radiusM: app.circleRadius }, location.origin)
+  async function shareAt(at: { lat: number; lon: number; radiusM?: number | null }) {
+    const r = await shareLocation(at, location.origin)
     if (r === 'copied') say($T('share.copied'))
     else if (r === 'failed') say($T('share.failed'))
   }
+  function share() {
+    const t = app.target
+    if (t) void shareAt({ ...t, radiusM: app.circleRadius })
+  }
+  // an announcement is shared as a plain location link to its centre (never its id or contact)
+  const announcementAt = $derived(announcement ? announcementPoint(announcement) : null)
 
   function locate() {
     app.locate()
@@ -192,7 +196,8 @@
   <AboutSheet onClose={() => (sheet = null)} />
 {/if}
 {#if announcement}
-  <AnnouncementPopup {announcement} onClose={() => (announcement = null)} />
+  <AnnouncementPopup {announcement} onClose={() => (announcement = null)}
+    onShare={announcementAt ? () => announcementAt && shareAt(announcementAt) : undefined} />
 {/if}
 {#if mapItem}
   <MapItemPopup item={mapItem} onClose={() => (mapItem = null)} />

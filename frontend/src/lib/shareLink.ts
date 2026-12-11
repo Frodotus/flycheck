@@ -49,6 +49,13 @@ export function parseLocation(url: URL): LinkedLocation | null {
   return null
 }
 
+/** Where an announcement (map feature properties) is, for a location link: its centre only, never its id or contact. */
+export function announcementPoint(props: Record<string, unknown>): { lat: number; lon: number } | null {
+  const n = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : typeof v === 'string' ? num(v) : null)
+  const at = located(n(props.lat), n(props.lon), null)
+  return at && { lat: at.lat, lon: at.lon }
+}
+
 /** "#61.01360,25.46500": 5 decimals is about 1 m. */
 export function linkHash(lat: number, lon: number, radiusM: number | null = null): string {
   return `#${lat.toFixed(5)},${lon.toFixed(5)}${radiusM ? `,r${Math.round(radiusM)}` : ''}`
