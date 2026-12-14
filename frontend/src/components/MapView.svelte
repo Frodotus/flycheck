@@ -26,7 +26,7 @@
   type Bbox = [number, number, number, number]
   type LatLon = { lat: number; lon: number }
   let {
-    position = null, initialView = null, checkPoint = null, aircraft = [], settings = DEFAULT_LAYER_SETTINGS, profileMax = null, edgeOrigin = null, edges = [], showLanduse = false, focusedAnnouncement = null, mapStyle = MAP_STYLE, lightMap = false, circle = null, onCircleDraw, onBaseMapError, onTap, onBoundsChange, onAnnouncementClick, onItemClick,
+    position = null, initialView = null, checkPoint = null, aircraft = [], settings = DEFAULT_LAYER_SETTINGS, profileMax = null, edgeOrigin = null, edges = [], showLanduse = false, focusedAnnouncement = null, hideCheckPin = false, mapStyle = MAP_STYLE, lightMap = false, circle = null, onCircleDraw, onBaseMapError, onTap, onBoundsChange, onAnnouncementClick, onItemClick,
   }: {
     position?: LatLon | null
     /** Opening view from a shared link (centre, optional zoom); the first GPS fix does not move it. */
@@ -48,6 +48,8 @@
     onItemClick?: (item: MapItem) => void
     /** id of the announcement whose popup is open: highlighted on the map */
     focusedAnnouncement?: string | null
+    /** hide the orange check marker (an announcement's sheet is open on the checked point) */
+    hideCheckPin?: boolean
     /** Base map style (URL or inline style); a change swaps it under our layers. */
     mapStyle?: string | StyleSpecification
     /** The base map is light: overlays drawn in white switch to dark. */
@@ -310,7 +312,7 @@
   $effect(() => {
     if (!map) return
     checkMarker?.remove(); checkMarker = undefined
-    if (!checkPoint) return
+    if (!checkPoint || hideCheckPin) return
     const elm = dot('check-pin')
     checkMarker = new GlMarker({ element: elm }).setLngLat([checkPoint.lon, checkPoint.lat]).addTo(map)
     return radiusDrag(elm)

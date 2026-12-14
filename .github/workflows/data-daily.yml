@@ -36,11 +36,26 @@ jobs:
           restore-keys: data-out-
       - name: Pull the published tree (fails clearly when nothing is published yet, the first publish is done locally)
         run: python -m lennatys.build.pull --base "$DATA_BASE" --out data-out
-      - name: Build airspace, aerial, aerodromes, obstacles
-        run: python -m lennatys.build --out data-out --no-legacy --only airspace,aerial,aerodromes,obstacles
+      # One build per set: a failing source (e.g. a site refusing GitHub's runners) keeps that set's last good
+      # copy (its own age; the app marks it stale after its MAX_AGE_S) instead of holding back every other set.
+      - name: Build airspace, aerial, aerodromes, obstacles (each on its own)
+        id: build
+        run: |
+          ok=(); failed=()
+          for s in airspace aerial aerodromes obstacles; do
+            if python -m lennatys.build --out data-out --no-legacy --only "$s"; then ok+=("$s"); else failed+=("$s"); fi
+          done
+          echo "ok=$(IFS=,; echo "${ok[*]}")" >> "$GITHUB_OUTPUT"
+          echo "failed=$(IFS=,; echo "${failed[*]}")" >> "$GITHUB_OUTPUT"
       - name: Publish to R2 (blobs, indexes, current.json last)
+        if: steps.build.outputs.ok != ''
         env:
           R2_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-        run: python -m lennatys.build.publish --data data-out --target r2 --only airspace,aerial,aerodromes,obstacles
+        run: python -m lennatys.build.publish --data data-out --target r2 --only "${{ steps.build.outputs.ok }}"
+      - name: Fail the run when a set could not be rebuilt (it stays at its last good copy)
+        if: steps.build.outputs.failed != ''
+        run: |
+          echo "::error::not rebuilt: ${{ steps.build.outputs.failed }}"
+          exit 1

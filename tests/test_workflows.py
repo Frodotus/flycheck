@@ -54,9 +54,10 @@ def test_data_workflows_own_group_and_publish(p):
     text = p.read_text()
     assert "lennatys.build.pull" in text and "--no-legacy" in text
     assert "python -m lennatys.build.publish --data data-out --target r2" in text
-    only = re.search(r"build --out data-out --no-legacy --only (\S+)", text)
-    want = only.group(1) if only else "landuse,powerlines,population"  # monthly: the pbf/population sets
-    assert "publish --data data-out --target r2 --only " + want in text
+    only = re.search(r"build --out data-out --no-legacy (?:--pbf \S+ )?--only (\S+)", text)
+    assert only, "every data job rebuilds only the sets it publishes"
+    if not only.group(1).startswith('"$s"'):  # the daily job builds one set at a time (test_daily_sets_fail_alone)
+        assert "publish --data data-out --target r2 --only " + only.group(1) in text
     for env in ("R2_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}", "R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}",
                 "R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}"):
         assert env in text
@@ -65,10 +66,25 @@ def test_data_workflows_own_group_and_publish(p):
 
 def test_data_sets_per_schedule():
     assert "--only uas" in (WF / "data-hourly.yml").read_text()
-    assert "--only airspace,aerial,aerodromes,obstacles" in (WF / "data-daily.yml").read_text()
+    assert "for s in airspace aerial aerodromes obstacles; do" in (WF / "data-daily.yml").read_text()
     m = (WF / "data-monthly.yml").read_text()
     assert "publish --data data-out --target r2 --only landuse,powerlines,population" in m
-    assert "finland-latest.osm.pbf" in m and "--population" in m and "--pbf" in m and not re.search(r"run: .*lennatys.build --.*--only", m)
+    # only its own sets: a failing daily source (aerial: 403 to GitHub's runners) must not hold these back
+    assert "--pbf finland-latest.osm.pbf --only landuse,powerlines,population" in m
+
+
+def test_daily_sets_fail_alone():
+    """One failing source keeps its last good copy; the other sets still publish; the run still fails."""
+    wf = yaml.safe_load((WF / "data-daily.yml").read_text())
+    steps = wf["jobs"]["publish"]["steps"]
+    build = next(s for s in steps if s.get("id") == "build")
+    assert 'python -m lennatys.build --out data-out --no-legacy --only "$s"; then ok+=("$s"); else failed+=("$s"); fi' in build["run"]
+    assert '>> "$GITHUB_OUTPUT"' in build["run"]
+    pub = next(s for s in steps if "build.publish" in s.get("run", ""))
+    assert pub["if"] == "steps.build.outputs.ok != ''"
+    assert '--only "${{ steps.build.outputs.ok }}"' in pub["run"]
+    fail = steps[steps.index(pub) + 1]
+    assert fail["if"] == "steps.build.outputs.failed != ''" and "exit 1" in fail["run"]
 
 
 def test_deploy_app_tests_before_deploy_and_pins_wrangler():

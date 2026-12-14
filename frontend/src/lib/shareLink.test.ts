@@ -31,6 +31,15 @@ describe('parseLocation', () => {
     expect(p('/#61,25,rx')).toEqual({ lat: 61, lon: 25, zoom: null })
     expect(p('/#61,25,14,r1000,9')).toBeNull()
   })
+  it('an announcement: a + its Flyk id, last', () => {
+    expect(p('/#61.0136,25.465,a5f3c9e01ab')).toEqual({ lat: 61.0136, lon: 25.465, zoom: null, announcementId: '5f3c9e01ab' })
+    expect(p('/#61,25,14,r500,aX_1-2')).toEqual({ lat: 61, lon: 25, zoom: 14, radiusM: 500, announcementId: 'X_1-2' })
+  })
+  it('an unreadable announcement id is dropped, not the point', () => {
+    expect(p('/#61,25,a')).toEqual({ lat: 61, lon: 25, zoom: null })
+    expect(p('/#61,25,a<b>')).toEqual({ lat: 61, lon: 25, zoom: null })
+    expect(p(`/#61,25,a${'x'.repeat(65)}`)).toEqual({ lat: 61, lon: 25, zoom: null })
+  })
   it('zoom out of range is dropped, not the point', () => {
     expect(p('/#61,25,40')).toEqual({ lat: 61, lon: 25, zoom: null })
   })
@@ -45,6 +54,10 @@ describe('link building', () => {
     expect(linkHash(61.0136, 25.465, 1300)).toBe('#61.01360,25.46500,r1300')
     expect(linkHash(61.0136, 25.465, null)).toBe('#61.01360,25.46500')
     expect(shareUrl('https://flycheck.fi', 61.0136, 25.465, 500)).toBe('https://flycheck.fi/#61.01360,25.46500,r500')
+  })
+  it('an announcement id rides along last as a + id', () => {
+    expect(linkHash(61.0136, 25.465, null, 'abc123')).toBe('#61.01360,25.46500,aabc123')
+    expect(shareUrl('https://flycheck.fi', 61.0136, 25.465, null, 'abc123')).toBe('https://flycheck.fi/#61.01360,25.46500,aabc123')
   })
 })
 
@@ -82,7 +95,10 @@ describe('shareLocation', () => {
 describe('announcementPoint', () => {
   it('the centre of an announcement in Finland, nothing else', () => {
     expect(announcementPoint({ id: 'n1', lat: 65.0121, lon: 25.4651, radius_m: 500, description: 'x' }))
-      .toEqual({ lat: 65.0121, lon: 25.4651 })
+      .toEqual({ lat: 65.0121, lon: 25.4651, announcementId: 'n1' })
+  })
+  it('an id that cannot go into a link is left out (the place still can)', () => {
+    expect(announcementPoint({ id: 'a b', lat: 65.0121, lon: 25.4651 })).toEqual({ lat: 65.0121, lon: 25.4651 })
   })
   it('missing, non-numeric or outside Finland → null', () => {
     expect(announcementPoint({ id: 'n1' })).toBeNull()
@@ -92,5 +108,10 @@ describe('announcementPoint', () => {
   })
   it('accepts numeric strings (map feature properties)', () => {
     expect(announcementPoint({ lat: '61.5', lon: '23.75' })).toEqual({ lat: 61.5, lon: 23.75 })
+  })
+  it('shareLocation puts the id in the link', async () => {
+    const writeText = vi.fn(async () => {})
+    await shareLocation({ lat: 65.0121, lon: 25.4651, announcementId: 'n1' }, 'https://flycheck.fi', { clipboard: { writeText } } as unknown as Navigator)
+    expect(writeText).toHaveBeenCalledWith('https://flycheck.fi/#65.01210,25.46510,an1')
   })
 })

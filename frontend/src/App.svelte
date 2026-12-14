@@ -20,7 +20,8 @@
   import { AppState, detailsStatus, rowColor } from './lib/state.svelte'
   import { barHeight, zonesAt } from './lib/altitude'
   import type { ZoneBand } from './lib/types'
-  import { disposeAppChecker } from './lib/local/app'
+  import { disposeAppChecker, getLayer, onDataChange } from './lib/local/app'
+  import { findAnnouncement } from './lib/linkedAnnouncement'
   import { T } from './lib/i18n'
   import { announcementPoint, linkHash, parseLocation, shareLocation } from './lib/shareLink'
   import { loadLayerSettings, saveLayerSettings, type LayerSettings } from './lib/layerSettings'
@@ -59,14 +60,32 @@
     return gauge ? barHeight(gauge.getBoundingClientRect().bottom, panelBottom, innerHeight) : null
   })
 
+  // A shared announcement link: open its sheet once our own Flyk feed has it; else the place and a note.
+  let linkSeq = 0
+  async function openLinkedAnnouncement(id: string, lat: number, lon: number) {
+    const mine = ++linkSeq
+    const found = await findAnnouncement(id, lat, lon, { getLayer, onDataChange })
+    if (mine !== linkSeq) return // another link followed
+    if (!found) return say($T('ann.ended'))
+    sheet = null; zonePopup = null; mapItem = null
+    announcement = found
+  }
+
   onMount(() => {
     app.start(linked ? { point: linked } : {})
     if (linked?.radiusM) app.setCircle(linked.radiusM, true)
+    if (linked?.announcementId) void openLinkedAnnouncement(linked.announcementId, linked.lat, linked.lon)
     // Only the #hash changing (a link pasted or clicked while the app is open) reloads nothing: follow it here.
     const onHash = () => {
       const l = parseLocation(new URL(location.href))
       if (!l) return
       const p = app.mode === 'point' ? app.point : null
+      if (l.announcementId) {
+        announcement = null // a sheet from an earlier link or tap belongs elsewhere
+        void openLinkedAnnouncement(l.announcementId, l.lat, l.lon)
+        // the address bar keeps the point only (as on start-up)
+        history.replaceState(history.state, '', location.pathname + location.search + linkHash(l.lat, l.lon, l.radiusM))
+      }
       if (p && linkHash(p.lat, p.lon, app.circleRadius) === linkHash(l.lat, l.lon, l.radiusM)) return // already there (or our own address-bar update)
       mapItem = null
       app.tapPoint(l.lat, l.lon)
@@ -108,8 +127,12 @@
     const t = app.target
     if (t) void shareAt({ ...t, radiusM: app.circleRadius })
   }
-  // an announcement is shared as a plain location link to its centre (never its id or contact)
+  // an announcement is shared as a link to its centre with its Flyk id (never its contact)
   const announcementAt = $derived(announcement ? announcementPoint(announcement) : null)
+  const pinUnderAnnouncement = $derived.by(() => {
+    const p = app.mode === 'point' ? app.point : null
+    return !!(p && announcementAt && linkHash(p.lat, p.lon) === linkHash(announcementAt.lat, announcementAt.lon))
+  })
 
   function locate() {
     app.locate()
@@ -127,6 +150,7 @@
   initialView={linked}
   position={app.gps}
   checkPoint={app.mode === 'point' ? app.point : null}
+  hideCheckPin={pinUnderAnnouncement}
   aircraft={app.aircraft}
   settings={layers}
   {profileMax}

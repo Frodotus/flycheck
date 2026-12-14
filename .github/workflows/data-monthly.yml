@@ -38,8 +38,9 @@ jobs:
         run: python -m lennatys.build.pull --base "$DATA_BASE" --out data-out
       - name: Download the Geofabrik Finland extract
         run: curl -fsSL -o finland-latest.osm.pbf https://download.geofabrik.de/europe/finland-latest.osm.pbf
-      - name: Full rebuild (landuse and powerlines from the pbf, population grid)
-        run: python -m lennatys.build --out data-out --no-legacy --pbf finland-latest.osm.pbf --population
+      # only the sets this job publishes: a failing daily source (aerial etc.) must not hold these back
+      - name: Rebuild landuse and powerlines (from the pbf) and the population grid
+        run: python -m lennatys.build --out data-out --no-legacy --pbf finland-latest.osm.pbf --only landuse,powerlines,population
       - name: Publish to R2 (blobs, indexes, current.json last)
         env:
           R2_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

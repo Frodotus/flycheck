@@ -84,6 +84,42 @@ describe('App', () => {
       expect(h.easeTo).toEqual([])
       expect(vi.mocked(checkMulti).mock.calls.length).toBe(n)
     })
+    it('an announcement link opens its sheet once the feed has it; the address bar keeps the point', async () => {
+      vi.mocked(getLayer).mockImplementation(async (name) => ({ type: 'FeatureCollection', features: name !== 'announcements' ? [] : [
+        { type: 'Feature', geometry: { type: 'Point', coordinates: [25.465, 61.0136] }, properties: {
+          id: 'n1', start: '2026-01-01T08:00:00Z', end: '2099-01-01T10:00:00Z', lat: 61.0136, lon: 25.465,
+          max_alt_m: 150, radius_m: 500, description: 'Kuvauslento', type: 'drone' } }] }) as never)
+      onTestFinished(() => { vi.mocked(getLayer).mockReset().mockResolvedValue({ type: 'FeatureCollection', features: [] } as never) })
+      history.replaceState(null, '', '/#61.01360,25.46500,an1')
+      render(App); await flush(); await flush()
+      expect(vi.mocked(checkMulti).mock.calls.at(-1)!.slice(0, 2)).toEqual([61.0136, 25.465])
+      expect(screen.getByText('Kuvauslento')).toBeTruthy()
+      expect(location.hash).toBe('#61.01360,25.46500')
+    })
+    it('an announcement link whose announcement has ended: the place, and a note', async () => {
+      history.replaceState(null, '', '/#61.01360,25.46500,agone')
+      render(App); await flush()
+      await vi.advanceTimersByTimeAsync(10_000)
+      expect(screen.getByText('Ilmoitus on päättynyt')).toBeTruthy()
+      expect(screen.queryByText('Kuvauslento')).toBeNull()
+      expect(vi.mocked(checkMulti).mock.calls.at(-1)!.slice(0, 2)).toEqual([61.0136, 25.465])
+    })
+    it('a new announcement link while one is open: the old sheet closes; an ended one leaves a note and a clean address', async () => {
+      vi.mocked(getLayer).mockImplementation(async (name) => ({ type: 'FeatureCollection', features: name !== 'announcements' ? [] : [
+        { type: 'Feature', geometry: { type: 'Point', coordinates: [25.465, 61.0136] }, properties: {
+          id: 'n1', start: '2026-01-01T08:00:00Z', end: '2099-01-01T10:00:00Z', lat: 61.0136, lon: 25.465,
+          max_alt_m: 150, radius_m: 500, description: 'Kuvauslento', type: 'drone' } }] }) as never)
+      onTestFinished(() => { vi.mocked(getLayer).mockReset().mockResolvedValue({ type: 'FeatureCollection', features: [] } as never) })
+      history.replaceState(null, '', '/#61.01360,25.46500,an1')
+      render(App); await flush(); await flush()
+      expect(screen.getByText('Kuvauslento')).toBeTruthy()
+      history.replaceState(null, '', '/#61.02000,25.47000,agone')
+      window.dispatchEvent(new HashChangeEvent('hashchange')); await flush()
+      expect(screen.queryByText('Kuvauslento')).toBeNull()
+      expect(location.hash).toBe('#61.02000,25.47000')
+      await vi.advanceTimersByTimeAsync(10_000)
+      expect(screen.getByText('Ilmoitus on päättynyt')).toBeTruthy()
+    })
     it('a tapped point goes into the address bar; back to GPS clears it', async () => {
       render(App)
       fix(60, 24); await flush()

@@ -372,6 +372,19 @@ describe('MapView', () => {
     expect(last().features).toEqual([])
   })
 
+  it('hideCheckPin: no orange marker while set (an announcement sheet open on the checked point); back when cleared', async () => {
+    const r = render(MapView, { ...props(), checkPoint: { lat: 62, lon: 25 }, hideCheckPin: true })
+    h.handlers.load(); await tick()
+    const pins = () => h.markerEls.filter((e) => e.classList.contains('check-pin')).length
+    // every marker here has an element, so markers[i] is markerEls[i]
+    const live = () => h.markerEls.filter((e, i) => e.classList.contains('check-pin') && !h.markers[i].removed).length
+    expect(pins()).toBe(0)
+    await r.rerender({ ...props(), checkPoint: { lat: 62, lon: 25 }, hideCheckPin: false })
+    expect(pins()).toBe(1)
+    await r.rerender({ ...props(), checkPoint: { lat: 62, lon: 25 }, hideCheckPin: true })
+    expect(live()).toBe(0)
+  })
+
   it('dragging from the check pin calls onCircleDraw with the radius, done on release', async () => {
     const onCircleDraw = vi.fn()
     const onTap = vi.fn()
