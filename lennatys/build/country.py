@@ -11,6 +11,7 @@ from shapely.geometry import Point, mapping
 from lennatys.jsonable import to_jsonable
 from lennatys.models import Aerodrome, AerialArea, Alt, Area, AreaKind, Obstacle
 from lennatys.sources.aerial import PAGE_URL as AERIAL_URL, fetch_aerial, parse_aerial
+from lennatys.sources.aerial_relay import fetch_relay, relay_fetched_at
 from lennatys.sources.aerodromes import AERODROMES_URL, fetch_aerodromes, parse_aerodromes
 from lennatys.sources.ed269 import ED269_URL, fetch_ed269, parse_ed269
 from lennatys.sources.obstacles import PAGE_URL as OBSTACLES_URL, fetch_obstacles, parse_obstacles
@@ -65,7 +66,18 @@ class CountrySpec:
     source_url: str
     max_drop: float
     check_skips: bool
-    produce: Callable[[httpx.Client], tuple[list[dict], float]]  # features, skip ratio
+    # features, skip ratio[, as of: when the data was really fetched (a relay copy); None/absent = now]
+    produce: Callable[[httpx.Client], tuple[list[dict], float] | tuple[list[dict], float, datetime | None]]
+
+
+def _aerial(client: httpx.Client) -> tuple[list[dict], float, datetime | None]:
+    """The source first; if it refuses (403 to GitHub's runners), the owner's relay copy, through the same parser."""
+    try:
+        data, as_of = fetch_aerial(client), None
+    except Exception:
+        data = fetch_relay(client)
+        as_of = relay_fetched_at(data)
+    return [_aerial_feature(a) for a in parse_aerial(data)], 0.0, as_of
 
 
 def _areas(fetch, parse, client):
@@ -79,7 +91,7 @@ SPECS = {s.name: s for s in (
     CountrySpec("uas", "see source terms", ED269_URL, MAX_DROP_AREAS, True,
                 lambda c: _areas(fetch_ed269, lambda b: parse_ed269(b, datetime.now(UTC)), c)),
     CountrySpec("aerial", "see source terms", AERIAL_URL, MAX_DROP_OTHER, False,
-                lambda c: ([_aerial_feature(a) for a in parse_aerial(fetch_aerial(c))], 0.0)),
+                _aerial),
     CountrySpec("aerodromes", "CC BY-NC 4.0", AERODROMES_URL, MAX_DROP_OTHER, False,
                 lambda c: ([_aerodrome_feature(a) for a in parse_aerodromes(fetch_aerodromes(c))], 0.0)),
     CountrySpec("obstacles", "see source terms", OBSTACLES_URL, MAX_DROP_OTHER, False,

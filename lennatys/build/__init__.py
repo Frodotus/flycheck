@@ -68,9 +68,13 @@ def _build_grid(name: str, client: httpx.Client, pbf: Path | None, prev: Manifes
 def _build_country(name: str, client: httpx.Client, prev: Manifest | None, tmp: Path, now: str) -> SetInfo:
     spec = SPECS[name]
     try:
-        features, skip_ratio = spec.produce(client)
+        features, skip_ratio, *rest = spec.produce(client)
     except Exception as exc:  # source failed or unparseable: never log URL/message
         raise BuildRejected(f"{name}: source failed ({type(exc).__name__})") from None
+    as_of = rest[0].strftime("%Y-%m-%dT%H:%M:%SZ") if rest and rest[0] is not None else None
+    old = prev.sets.get(name) if prev else None
+    if as_of is not None and old is not None and old.generated_at >= as_of:
+        raise BuildRejected(f"{name}: relay copy not newer than the published set")
     if not features:
         raise BuildRejected(f"{name}: empty set")
     if spec.check_skips and skip_ratio > MAX_SKIP_RATIO:
@@ -78,7 +82,7 @@ def _build_country(name: str, client: httpx.Client, prev: Manifest | None, tmp: 
     _gate_drop(name, len(features), prev, spec.max_drop)
     fname = f"{name}.json"
     (tmp / fname).write_bytes(feature_collection_bytes(features))
-    return SetInfo(generated_at=now, count=len(features), files=[fname],
+    return SetInfo(generated_at=as_of or now, count=len(features), files=[fname],
                    sha256={fname: sha256_file(tmp / fname)}, licence=spec.licence, source_url=spec.source_url)
 
 
